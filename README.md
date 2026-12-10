@@ -149,7 +149,7 @@ The current recommended agent examples in this repo are:
   - Best for showing stateful workflows and safe write actions
 - `app-harness-minimal-agent`
   - Minimal `agentpm harness` workspace
-  - Generated from the `@zack/harness-minimal-agent` workflow template once the cleaned `@zack/devwork-copilot@0.1.6` package is published
+  - Generated from the `@zack/harness-minimal-agent` workflow template; this workspace retains its own exact published Agent pin until its separately tested update
   - Best for learning the shortest Harness path: install one Agent package, check preflight, open the TUI, or run one headless prompt with a report
 - `app-harness-sdk-host-node`
   - Node SDK-hosted Harness workspace
@@ -289,15 +289,15 @@ The point here is the same: publish the thing you actually want executed. That k
 ```bash
 cd tools-node/web-page-extract && npm test
 cd tools-python/markdown-chunk && python -m unittest discover -s tests -p 'test_*.py'
-cd tools-python/csv-query && python -m unittest discover -s tests -p 'test_*.py'
-cd tools-python/json-transform && python -m unittest discover -s tests -p 'test_*.py'
+cd tools-python/csv-query && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py'
+cd tools-python/json-transform && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ### Running the integration tool tests
 
 ```bash
 cd tools-node/github-issues && npm test
-cd tools-node/slack-post-message && npm test
+cd tools-node/slack-post-message && pnpm test
 ```
 
 ### Running the retrieval and document tests

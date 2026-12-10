@@ -6,31 +6,31 @@
   },
   "kind": "agent",
   "name": "devwork-copilot",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Interactive GitHub maintainer copilot with explicit approval gates for write actions, packaged maintainer-review orchestration, workflow continuity, and a durable maintainer behavior profile.",
-  "loop": "@zack/devwork-triage-loop@0.1.0",
+  "loop": "@zack/devwork-triage-loop@0.1.1",
   "tools": [
     {
       "name": "@zack/summarize-text",
-      "version": "0.1.10"
+      "version": "0.1.11"
     }
   ],
   "knowledge": [
     {
       "name": "@zack/devwork-maintainer-guide",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "memory": [
     {
       "name": "@zack/devwork-maintainer-state",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "profiles": [
     {
       "name": "@zack/devwork-maintainer-style",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "skills": [

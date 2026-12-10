@@ -1,5 +1,7 @@
 # json-transform
 
+Version **0.1.2** declares APDS **agentpm / 1.0.0**. The Tool uses Python 3.11+ and has no third-party Python dependencies.
+
 Apply deterministic transformation operations to JSON objects and arrays.
 
 ## Why install it
@@ -27,23 +29,16 @@ Agents constantly need to reshape API responses and intermediate data. This tool
 - `pluck`: extract a single value from a dot-path into a new object
 - `filter_array`: keep only array items whose field matches a given value
 
-## Local development
+## Develop and test
 
-The source code for this tool can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-python/json-transform)
-
-Test:
+From this package directory, use uv for the local Python environment. The module entrypoint uses normal package imports; no path bootstrap is required.
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
+uv sync --python 3.11
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-## Example invocation
-
-```bash
-python -u json_transform/__main__.py < input.json
-```
-
-With input.json containing:
+Create `input.json`:
 
 ```json
 {
@@ -62,3 +57,23 @@ With input.json containing:
   ]
 }
 ```
+
+```bash
+uv run python -u -m json_transform < input.json
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine --output /tmp/json-transform-build
+```
+
+## Install and run
+
+After this version is published, run from a consumer workspace:
+
+```bash
+agentpm install @zack/json-transform@0.1.2
+agentpm run @zack/json-transform@0.1.2 --input-file input.json
+```
+
+The CLI runs the installed Tool in its own directory. No model key or network service is needed for this Tool. Operation validation issues appear in `validation_errors` and can accompany `ok: true`. Unexpected failures emit `ok: false` with a structured error and a nonzero process status; inspect both the JSON response and the exit status.
+
+[Source](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-python/json-transform). Published older versions remain unchanged. Installing this Tool does not run it or update other workspaces' pinned versions.

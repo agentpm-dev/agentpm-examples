@@ -24,14 +24,16 @@ Research workflows frequently encounter useful data trapped in tables. This tool
 
 ## Local development
 
+Requires Python **3.11 or newer**, `uv`, and an APDS-aware AgentPM CLI. From this directory, `uv run` prepares the local development environment. The installed Tool uses Python's module entrypoint from its package root and has no third-party Python dependencies.
+
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ## Example invocation
 
 ```bash
-python -u table_extract/__main__.py < input.json
+uv run python -u -m table_extract < input.json
 ```
 
 With input.json containing:
@@ -42,3 +44,29 @@ With input.json containing:
   "source_type": "html"
 }
 ```
+
+## Validate and package
+
+From this directory:
+
+```bash
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine
+```
+
+The archive includes this README and the declared runtime files. Packaging does
+not publish or execute the Tool.
+
+## Install and run
+
+From a consumer workspace after publication:
+
+```bash
+agentpm install @zack/table-extract@0.1.1
+agentpm run @zack/table-extract@0.1.1 --input-file input.json
+```
+
+Use input matching the example above. Provide inline content as above, or use an absolute local file path as supported by the input schema.
+
+[Source package](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-python/table-extract)

@@ -1,19 +1,19 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "agent",
   "name": "research-console",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Research assistant for crawling public sources, extracting structured content, and producing concise summaries.",
   "skills": [
     {
       "name": "@zack/research-brief-playbook",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "tools": [
     {
       "name": "@zack/translate-text",
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ],
   "examples": [
@@ -29,5 +29,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

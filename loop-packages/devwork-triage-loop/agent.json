@@ -1,8 +1,8 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "loop",
   "name": "devwork-triage-loop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable maintainer-review loop for inspecting issues, drafting follow-up comments, and deciding whether to resolve, revise, or hand off.",
   "readme": "README.md",
   "license": {
@@ -130,5 +130,9 @@
         "action": "abort"
       }
     }
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

@@ -10,6 +10,7 @@ Use this Skill when an agent should move from raw sources to a concise research 
 ## When to use this Skill
 
 Use it when:
+
 - the user wants a brief grounded in public sources
 - there may be multiple source pages or supporting documents
 - the agent should gather evidence first and summarize second
@@ -27,6 +28,7 @@ Do not use it for speculative brainstorming without source collection.
 ## Output standard
 
 Every brief should include:
+
 - the main answer
 - the most relevant evidence
 - source caveats or missing context
@@ -46,16 +48,17 @@ Fetch one page:
 Crawl a small site section:
 
 ```bash
-./scripts/crawl-site.sh '{"url":"https://example.com/research","max_pages":5}'
+./scripts/crawl-site.sh '{"start_urls":["https://example.com/research"],"max_pages":5}'
 ```
 
 Summarize assembled notes:
 
 ```bash
-./scripts/summarize-brief.sh '{"text":"<assembled research notes>","style":"concise brief"}'
+./scripts/summarize-brief.sh '{"text":"<assembled research notes>","max_words":120}'
 ```
 
 Each helper also accepts:
+
 - `--input-file payload.json`
 - no args to fall through to the underlying `agentpm run` command
 

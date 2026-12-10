@@ -1,18 +1,18 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "agent",
   "name": "ops-console",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Operations assistant for incident assessment, execution, and review workflows, with packaged continuity memory, incident-response orchestration, and durable incident-operator communication style.",
   "loop": "@zack/incident-response-loop@0.1.0",
   "tools": [
     {
       "name": "@zack/csv-query",
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     {
       "name": "@zack/json-transform",
-      "version": "0.1.0"
+      "version": "0.1.2"
     }
   ],
   "skills": [
@@ -22,11 +22,11 @@
     },
     {
       "name": "@zack/slack-status-update",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "@zack/issue-triage-playbook",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "memory": [
@@ -46,9 +46,7 @@
       "file": "ops-context.md"
     },
     "global": {
-      "profiles": [
-        "@zack/incident-operator-style"
-      ],
+      "profiles": ["@zack/incident-operator-style"],
       "memory": [
         {
           "package": "@zack/conversation-continuity",
@@ -62,50 +60,31 @@
     },
     "phases": {
       "assess": {
-        "tools": [
-          "@zack/csv-query"
-        ],
-        "skills": [
-          "@zack/issue-triage-playbook"
-        ],
+        "tools": ["@zack/csv-query"],
+        "skills": ["@zack/issue-triage-playbook"],
         "memory": [
           {
             "package": "@zack/conversation-continuity",
-            "spaces": [
-              "conversation_state"
-            ]
+            "spaces": ["conversation_state"]
           }
         ]
       },
       "execute": {
-        "tools": [
-          "@zack/csv-query",
-          "@zack/json-transform"
-        ],
-        "skills": [
-          "@zack/slack-status-update"
-        ],
+        "tools": ["@zack/csv-query", "@zack/json-transform"],
+        "skills": ["@zack/slack-status-update"],
         "memory": [
           {
             "package": "@zack/conversation-continuity",
-            "spaces": [
-              "recent_interactions",
-              "saved_notes"
-            ]
+            "spaces": ["recent_interactions", "saved_notes"]
           }
         ]
       },
       "review": {
-        "skills": [
-          "@zack/incident-handoff-checklist"
-        ],
+        "skills": ["@zack/incident-handoff-checklist"],
         "memory": [
           {
             "package": "@zack/conversation-continuity",
-            "spaces": [
-              "conversation_state",
-              "saved_notes"
-            ]
+            "spaces": ["conversation_state", "saved_notes"]
           }
         ]
       }
@@ -113,15 +92,11 @@
     "mcp": [
       {
         "id": "incident-data",
-        "tools": [
-          "@zack/csv-query"
-        ]
+        "tools": ["@zack/csv-query"]
       },
       {
         "id": "incident-updates",
-        "tools": [
-          "@zack/json-transform"
-        ]
+        "tools": ["@zack/json-transform"]
       }
     ]
   },
@@ -150,5 +125,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

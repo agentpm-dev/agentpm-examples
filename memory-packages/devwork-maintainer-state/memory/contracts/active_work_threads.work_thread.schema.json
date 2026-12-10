@@ -1,5 +1,5 @@
 {
-  "$id": "agentpm://memory/devwork-maintainer-state/0.1.0/active_work_threads/work_thread/1.0.0",
+  "$id": "agentpm://memory/devwork-maintainer-state/0.1.1/active_work_threads/work_thread/1.0.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "Resolved Memory record contract for package `devwork-maintainer-state` space `active_work_threads` and record type `work_thread`.",

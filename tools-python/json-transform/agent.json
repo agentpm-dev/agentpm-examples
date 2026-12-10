@@ -1,18 +1,13 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "tool",
   "name": "json-transform",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Apply deterministic transformation operations to JSON objects and arrays.",
-  "files": [
-    "json_transform/"
-  ],
+  "files": ["json_transform/", "README.md"],
   "entrypoint": {
     "command": "python",
-    "args": [
-      "-u",
-      "json_transform/__main__.py"
-    ],
+    "args": ["-u", "-m", "json_transform"],
     "timeout_ms": 30000
   },
   "runtime": {
@@ -34,10 +29,7 @@
         }
       }
     },
-    "required": [
-      "input",
-      "operations"
-    ],
+    "required": ["input", "operations"],
     "additionalProperties": false
   },
   "outputs": {
@@ -69,12 +61,7 @@
             }
           }
         },
-        "required": [
-          "ok",
-          "result",
-          "applied_operations",
-          "validation_errors"
-        ],
+        "required": ["ok", "result", "applied_operations", "validation_errors"],
         "additionalProperties": false
       },
       {
@@ -97,17 +84,11 @@
                 "description": "Human-readable explanation of the failure."
               }
             },
-            "required": [
-              "code",
-              "message"
-            ],
+            "required": ["code", "message"],
             "additionalProperties": true
           }
         },
-        "required": [
-          "ok",
-          "error"
-        ],
+        "required": ["ok", "error"],
         "additionalProperties": false
       }
     ]
@@ -115,5 +96,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

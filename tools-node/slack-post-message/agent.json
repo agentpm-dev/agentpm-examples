@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "tool",
   "name": "slack-post-message",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Post or update Slack messages using a compact action surface for agent notifications.",
-  "files": ["dist/"],
+  "files": ["dist/", "README.md"],
   "entrypoint": {
     "command": "node",
     "args": ["dist/index.js"],
@@ -136,5 +136,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

@@ -158,15 +158,21 @@ they do not initialize or save a separate `setup-uv` cache.
 
 ## Prepare a maintained release
 
-The next prepared versions are `summarize-text` **0.1.11** and
+Prepared Agent source versions are `devwork-copilot` **0.1.11**, `ops-console` **0.1.6**, and `research-console` **0.1.3**. Publish each new version once through the owner CLI flow, using its current validated saved descriptor. Ops and Research now pass full publication validation against the actual repaired published dependencies; their current handoff uses the `retry-build` descriptors. Each README contains the detail-generated latest-stable Card and exact-version consumer commands. Do not reuse the superseded blocked Agent builds, push tags for previously published versions or edit consumer locks by hand.
+
+The current published versions are `summarize-text` **0.1.11** and
 `devwork-copilot` **0.1.10**, which retains its existing pin to
 `@zack/summarize-text@0.1.10`. Both new manifests declare APDS `agentpm / 1.0.0`.
 Use CLI **0.1.46** for these authoring checks and set the repository variable
 `AGENTPM_CLI_VERSION` accordingly before tagging. The native example below has
 not been migrated in this change; prepare a new declared version before trying
 to publish it under the current Registry requirements.
-Publish and verify the Tool first, then publish the Agent. Before the Agent
-release, also publish `tools-node/github-issues` **0.1.2**, then
+Those releases and `github-issues` **0.1.2** / `issue-triage-playbook` **0.1.1**
+are already public. Do not push their release tags again. M15A.1 verification
+found the summarizer and triage Skill source archives identical to their
+published artifacts, so neither needs a new version just for this milestone.
+For a future changed release, publish and verify its dependencies first. The
+original Agent release required `tools-node/github-issues` **0.1.2**, then
 `skill-packages/issue-triage-playbook` **0.1.1**, with CLI **0.1.46**; the Agent
 selects that corrected Skill/Tool chain. Use normal signed `agentpm publish`
 for those dependencies; the maintained tag workflow selects only the tagged
@@ -185,8 +191,9 @@ agentpm publish --dry-run --refresh-python
 agentpm lint --strict
 ```
 
-Review and commit the source, version and lock changes, then push a tag matching
-that version. For example, after preparing version `0.1.11`:
+For a genuinely changed package, review and commit its source, unused version
+and lock changes, then push the matching tag. The commands below document the
+completed **0.1.11** Tool release; do not run them for an unchanged package:
 
 ```bash
 git tag summarize-text/v0.1.11
@@ -196,8 +203,9 @@ git push origin summarize-text/v0.1.11
 That command publishes a real version after the environment permits it. Existing
 published versions cannot be replaced; do not tag an unchanged already-published
 version. An Agent release uses `devwork-copilot/v<agent-version>` independently.
-After the Tool workflow's publication and verification jobs pass, release the
-prepared Agent version:
+The following similarly documents the completed **0.1.10** Agent release,
+not a pending publication. Use a new Agent version only when that package's
+own work is prepared and its dependency releases are available:
 
 ```bash
 git tag devwork-copilot/v0.1.10

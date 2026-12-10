@@ -1,38 +1,48 @@
 # ops-console
 
-`ops-console` is a published AgentPM agent package for operational review, execution, and incident-update workflows in Python.
+[![@zack/ops-console - Agent Package Card](https://agentpackagemanager.com/packages/7d07cc2a-4a6f-4b38-8726-f06dc5ca9c67/latest/card.png)](https://agentpackagemanager.com/agents/7d07cc2a-4a6f-4b38-8726-f06dc5ca9c67/vlatest/overview)
 
-It includes a Loop for:
-- assess -> execute -> review orchestration with a reachable revision cycle and handoff path
+`ops-console` is an Agent Package for incident assessment, execution and review. Version **0.1.6** declares APDS **agentpm / 1.0.0** and selects `@zack/issue-triage-playbook@0.1.1`, which inherits `@zack/github-issues@0.1.2`.
 
-It composes skills for:
-- incident handoff structure
-- Slack status update workflow
-- issue triage workflow
+## Composition and workflow
 
-It includes Memory for:
-- continuity across active operational conversations, incident threads, and handoff context
+- `incident-response-loop@0.1.0` declares assess → execute → review, with revision and handoff paths.
+- Direct Tools are `csv-query@0.1.5` and `json-transform@0.1.2`.
+- Skills are `incident-handoff-checklist@0.1.0`, `slack-status-update@0.1.1`, and the corrected `issue-triage-playbook@0.1.1`. Their inherited Tools include `github-issues@0.1.2` and `slack-post-message@0.1.3`.
+- `conversation-continuity@0.1.0` describes conversation state, recent interactions and saved notes.
+- `incident-operator-style@0.1.0` provides authored communication guidance and boundaries.
 
-It includes a Profile for:
-- calm, precise incident-operator tone, risk framing, and explicit handoff communication
+The existing bindings retain global Profile and Memory-operation capabilities, phase-specific Tools/Skills/Memory spaces, and named `incident-data` / `incident-updates` MCP surfaces. `ops-context.md` is context supplied by the consuming workspace. A binding is not authorization, and an MCP grouping does not itself start a server.
 
-It includes authored bindings for:
-- global and phase-scoped package surfaces
-- real Memory Blueprint spaces and operations
-- named MCP tool groupings for incident data vs. incident updates
-- a consumer-context filename that documents the expected local incident context convention
+Example prompts include reviewing local incident data, preparing a status update, assessing the next incident step, and drafting an operator handoff. Review and authorize live GitHub/Slack actions separately.
 
-And it keeps direct agent-level tools for:
-- querying CSV data
-- transforming JSON payloads
+## Install and inspect
 
-Example prompts:
-- Query recent operational data, transform it into a clean summary, and draft a Slack update for the team.
-- Inspect recent issues, combine them with structured data, and produce a short operational briefing with next steps.
-- Review the current incident state, identify the active owner and open risks, and decide whether the next step is active execution or handoff.
-- Review the current incident thread, use the installed continuity memory contract, and summarize what should persist into the next operator handoff.
-- Review the current execution result and decide whether the incident can close, needs another execution pass, or should hand off.
+Use the current released AgentPM CLI, Python **3.11+** and Node **20+** for the selected Tools. After this release is published:
 
-## Local development
+```bash
+mkdir ops-check
+cd ops-check
+agentpm init --name ops-check
+agentpm install @zack/ops-console@0.1.6
+agentpm install --frozen
+agentpm harness @zack/ops-console@0.1.6 --json
+```
 
-The source code for this agent package can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/agent-packages/ops-python)
+Review the installed manifests and generated `agent.lock`. Harness preflight does not execute a Run; missing local setup is reported separately from definition conformance. Execution requires a compatible configured Runner/model, appropriate user/conversation scopes, and supported Memory/provider capabilities. Supply `ops-context.md` with the intended local incident context; it does not grant capabilities. Installing a Memory Blueprint does not create stored conversations or schedule lifecycle operations.
+
+The [Python operations consumer](../../agent-app-ops-python/README.md) documents its LangChain runtime, local incident fixture and provider setup. It retains its own pinned release until its separate update. Model requests can incur charges. `GITHUB_TOKEN` and `SLACK_BOT_TOKEN` are needed only for their respective live actions; published metadata does not authorize them.
+
+## Develop and publish
+
+[Source](https://github.com/agentpm-dev/agentpm-examples/tree/main/agent-packages/ops-python)
+
+From this package directory:
+
+```bash
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine --output /tmp/ops-console-build
+```
+
+Publish the new prepared version through the normal namespace/signing flow after dependency-content checks pass. Preserve existing published releases and regenerate consumer locks through real installs after publication. Publishing does not execute operations or establish local runtime readiness.

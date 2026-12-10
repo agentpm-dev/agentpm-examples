@@ -1,17 +1,13 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "tool",
   "name": "web-page-extract",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Fetch a web page and return cleaned content, metadata, and discovered links.",
-  "files": [
-    "dist/"
-  ],
+  "files": ["dist/", "README.md"],
   "entrypoint": {
     "command": "node",
-    "args": [
-      "dist/index.js"
-    ],
+    "args": ["dist/index.js"],
     "timeout_ms": 30000
   },
   "runtime": {
@@ -28,10 +24,7 @@
       },
       "format": {
         "type": "string",
-        "enum": [
-          "markdown",
-          "text"
-        ],
+        "enum": ["markdown", "text"],
         "default": "markdown",
         "description": "Preferred output format for the extracted page body."
       },
@@ -55,9 +48,7 @@
         "description": "Maximum number of characters to return in the cleaned content."
       }
     },
-    "required": [
-      "url"
-    ],
+    "required": ["url"],
     "additionalProperties": false
   },
   "outputs": {
@@ -120,9 +111,7 @@
                   "description": "Absolute URL for the discovered link."
                 }
               },
-              "required": [
-                "href"
-              ],
+              "required": ["href"],
               "additionalProperties": false
             }
           },
@@ -132,14 +121,7 @@
             "additionalProperties": true
           }
         },
-        "required": [
-          "ok",
-          "url",
-          "final_url",
-          "format",
-          "content",
-          "metadata"
-        ],
+        "required": ["ok", "url", "final_url", "format", "content", "metadata"],
         "additionalProperties": false
       },
       {
@@ -167,17 +149,11 @@
                 "additionalProperties": true
               }
             },
-            "required": [
-              "code",
-              "message"
-            ],
+            "required": ["code", "message"],
             "additionalProperties": true
           }
         },
-        "required": [
-          "ok",
-          "error"
-        ],
+        "required": ["ok", "error"],
         "additionalProperties": false
       }
     ]
@@ -185,5 +161,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

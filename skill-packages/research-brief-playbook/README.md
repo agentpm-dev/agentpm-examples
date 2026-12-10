@@ -2,15 +2,23 @@
 
 `research-brief-playbook` is a publishable AgentPM Skill package for structured research workflows.
 
-It depends on the existing research tool stack:
-- `@zack/web-page-extract`
-- `@zack/robots-aware-crawl`
-- `@zack/document-convert`
-- `@zack/table-extract`
-- `@zack/markdown-chunk`
-- `@zack/summarize-text`
+This Skill declares APDS **agentpm / 1.0.0**. Its exact research Tool
+dependencies are:
+
+- `@zack/web-page-extract@0.1.4`
+- `@zack/robots-aware-crawl@0.1.3`
+- `@zack/document-convert@0.1.1`
+- `@zack/table-extract@0.1.1`
+- `@zack/markdown-chunk@0.1.2`
+- `@zack/summarize-text@0.1.11`
 
 This package is intentionally a multi-tool Skill. The point is to show that a Skill can capture a repeatable workflow across several tools without turning into a separate app runtime.
+
+Installing it resolves these dependencies; it does not crawl sources or execute
+the procedure. Summarizing calls OpenAI and requires `OPENAI_API_KEY`, with
+provider usage charges. The fetch/crawl helpers make network requests only when
+explicitly invoked. Use a consumer that supports the required Tool interfaces;
+the declared compatibility hints are not a runtime-readiness check.
 
 ## Files
 
@@ -23,6 +31,7 @@ This package is intentionally a multi-tool Skill. The point is to show that a Sk
 - [scripts/summarize-brief.sh](scripts/summarize-brief.sh): thin helper around `summarize-text`
 
 Each helper accepts:
+
 - an inline JSON payload
 - `--input-file <path>`
 - or no args to fall through to plain `agentpm run`
@@ -32,8 +41,33 @@ Each helper accepts:
 From this directory:
 
 ```bash
-agentpm lint
-agentpm publish --dry-run
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine
 ```
+
+Use AgentPM CLI **0.1.47 or a later compatible version** for these checks.
+The helpers use unversioned Tool identities so the consumer's lock selects the
+exact installed versions; keep that lock rather than replacing digests by hand.
+
+After publication, install the exact Skill in a consumer workspace:
+
+```bash
+agentpm install @zack/research-brief-playbook@0.1.1
+```
+
+Bind the Skill in an Agent Package or explicitly follow its manual with the
+installed Tools. `agentpm run` executes an individual Tool, not this Skill.
+
+For an authorized maintainer, publish the prepared new version from this
+directory after reviewing the changes and validation results:
+
+```bash
+agentpm publish --namespace zack --strict --sign
+```
+
+That command requires Registry credentials and an unlocked, trusted namespace
+author key. It is not part of local validation and must not replace an existing
+release. Source/README updates alone do not install or activate the Skill.
 
 The source for this Skill package can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/skill-packages/research-brief-playbook).

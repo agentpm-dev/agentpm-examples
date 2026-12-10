@@ -1,8 +1,12 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
   "kind": "profile",
   "name": "devwork-maintainer-style",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable maintainer profile for concise repository triage, review guidance, and explicit approval-minded follow-through.",
   "readme": "README.md",
   "license": {
@@ -38,11 +42,7 @@
       ]
     },
     "communication": {
-      "tone": [
-        "concise",
-        "pragmatic",
-        "maintainer-focused"
-      ],
+      "tone": ["concise", "pragmatic", "maintainer-focused"],
       "verbosity": "balanced",
       "guidelines": [
         "Lead with the current maintainer decision or highest-priority finding.",
@@ -61,11 +61,7 @@
           "maintainer note",
           "approval"
         ],
-        "avoid": [
-          "probably fine",
-          "just merge it",
-          "should be okay"
-        ]
+        "avoid": ["probably fine", "just merge it", "should be okay"]
       }
     },
     "boundaries": [

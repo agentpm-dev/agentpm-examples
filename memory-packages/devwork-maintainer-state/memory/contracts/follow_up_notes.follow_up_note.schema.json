@@ -1,5 +1,5 @@
 {
-  "$id": "agentpm://memory/devwork-maintainer-state/0.1.0/follow_up_notes/follow_up_note/1.0.0",
+  "$id": "agentpm://memory/devwork-maintainer-state/0.1.1/follow_up_notes/follow_up_note/1.0.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "Resolved Memory record contract for package `devwork-maintainer-state` space `follow_up_notes` and record type `follow_up_note`.",

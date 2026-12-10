@@ -32,18 +32,20 @@ When a chunk overflows, the configured `overlap` is carried into the next chunk 
 
 ## Local development
 
+Requires Python **3.11 or newer**, `uv`, and an APDS-aware AgentPM CLI. From this directory, `uv run` prepares the local development environment. The installed Tool uses Python's module entrypoint from its package root and has no third-party Python dependencies.
+
 The source code for this tool can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-python/markdown-chunk)
 
 Test:
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ## Example invocation
 
 ```bash
-python -u markdown_chunk/__main__.py < input.json
+uv run python -u -m markdown_chunk < input.json
 ```
 
 With input.json containing:
@@ -54,3 +56,27 @@ With input.json containing:
   "strategy": "hybrid"
 }
 ```
+
+## Validate and package
+
+From this directory:
+
+```bash
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine
+```
+
+The archive includes this README and the declared runtime files. Packaging does
+not publish or execute the Tool.
+
+## Install and run
+
+From a consumer workspace after publication:
+
+```bash
+agentpm install @zack/markdown-chunk@0.1.2
+agentpm run @zack/markdown-chunk@0.1.2 --input-file input.json
+```
+
+Use input matching the example above. This Tool processes supplied text locally.

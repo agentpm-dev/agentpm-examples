@@ -21,25 +21,51 @@ Knowledge workflows need a common representation for mixed source files. This to
 
 ## Local development
 
+Requires Python **3.11 or newer**, `uv`, and an APDS-aware AgentPM CLI. From this directory, `uv run` prepares the local development environment. The installed Tool uses Python's module entrypoint from its package root and has no third-party Python dependencies.
+
 The source code for this tool can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-python/document-convert)
 
 Test:
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ## Example invocation
 
 ```bash
-python -u document_convert/__main__.py < input.json
+uv run python -u -m document_convert < input.json
 ```
 
-With input.json containing:
+Create a local `sample.html` file, then use an `input.json` containing:
 
 ```json
- {
-    "path": "fixtures/sample.html",
-    "to_format": "markdown"
-  }
+{
+  "path": "sample.html",
+  "to_format": "markdown"
+}
 ```
+
+## Validate and package
+
+From this directory:
+
+```bash
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine
+```
+
+The archive includes this README and the declared runtime files. Packaging does
+not publish or execute the Tool.
+
+## Install and run
+
+From a consumer workspace after publication:
+
+```bash
+agentpm install @zack/document-convert@0.1.1
+agentpm run @zack/document-convert@0.1.1 --input-file input.json
+```
+
+Use input matching the example above, changing `path` to the document's absolute path for `agentpm run`. The installed Tool executes from its package directory.

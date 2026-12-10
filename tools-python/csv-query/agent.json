@@ -1,18 +1,13 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "tool",
   "name": "csv-query",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Query CSV data with structured filter, sort, select, and aggregate operations.",
-  "files": [
-    "csv_query/"
-  ],
+  "files": ["csv_query/", "README.md"],
   "entrypoint": {
     "command": "python",
-    "args": [
-      "-u",
-      "csv_query/__main__.py"
-    ],
+    "args": ["-u", "-m", "csv_query"],
     "timeout_ms": 30000
   },
   "runtime": {
@@ -113,13 +108,7 @@
             "additionalProperties": true
           }
         },
-        "required": [
-          "ok",
-          "columns",
-          "rows",
-          "row_count",
-          "summary"
-        ],
+        "required": ["ok", "columns", "rows", "row_count", "summary"],
         "additionalProperties": false
       },
       {
@@ -142,20 +131,18 @@
                 "description": "Human-readable explanation of the failure."
               }
             },
-            "required": [
-              "code",
-              "message"
-            ],
+            "required": ["code", "message"],
             "additionalProperties": true
           }
         },
-        "required": [
-          "ok",
-          "error"
-        ],
+        "required": ["ok", "error"],
         "additionalProperties": false
       }
     ]
   },
-  "readme": "README.md"
+  "readme": "README.md",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  }
 }
