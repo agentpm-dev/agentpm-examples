@@ -304,7 +304,6 @@ its published retry build replaces the earlier held archive.
 
 Retain the exact tested descriptor and archive for each release.
 
-The complete 28-package publication/verification phase and owner web acceptance
-are recorded in the workspace CLI repository’s
-`specs/2026-10-09-category-hardening/m15a1-package-closeout.md`. Existing checked-in
-consumer apps keep their current pins until their separately verified updates.
+Republishing a Template does not update existing generated apps. Update each
+consumer’s authored requests, run `agentpm install`, and verify its tests and
+SDK usage. Keep historical package versions and their artifacts unchanged.
