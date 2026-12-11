@@ -13,7 +13,7 @@ from agentpm import load, load_agent, load_skill
 def main() -> None:
     if len(sys.argv) > 1:
         os.chdir(Path(sys.argv[1]).resolve())
-    agent = load_agent("@zack/devwork-copilot@0.1.8")
+    agent = load_agent("@zack/devwork-copilot@0.1.11")
     refs = list(agent["resolvedTools"])
     for entry in agent["resolvedSkills"]:
         skill = load_skill(f"{entry['name']}@{entry['version']}")

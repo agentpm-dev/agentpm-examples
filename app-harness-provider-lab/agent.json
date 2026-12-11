@@ -8,7 +8,7 @@
     },
     {
       "name": "@zack/devwork-maintainer-guide",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "loop": {
@@ -29,19 +29,19 @@
   "bindings": {
     "phases": {
       "reason": {
-        "knowledge": [
-          "@zack/agentpm-docs",
-          "@zack/devwork-maintainer-guide"
-        ],
+        "knowledge": ["@zack/agentpm-docs", "@zack/devwork-maintainer-guide"],
         "memory": [
           {
             "package": "@zack/support-customer-state",
-            "spaces": [
-              "customer_state"
-            ]
+            "spaces": ["customer_state"]
           }
         ]
       }
     }
+  },
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

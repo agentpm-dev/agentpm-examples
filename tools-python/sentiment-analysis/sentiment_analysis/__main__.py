@@ -1,15 +1,9 @@
-import sys, json, pathlib
+from __future__ import annotations
 
-here = pathlib.Path(__file__).resolve().parent
-pkg_root = here.parent
-# ensure "summarize_text" is importable as a package
-sys.path.insert(0, str(pkg_root))
-# vendored pure-Python deps (optional)
-_vendor = here / "_vendor"
-if _vendor.exists():
-    sys.path.insert(0, str(_vendor))
+import json
+import sys
 
-from sentiment_analysis import analyze, ToolError  # absolute import now works
+from . import analyze, ToolError
 
 
 def main():
@@ -25,12 +19,14 @@ def main():
         # value-level error -> exit code 0
         sys.exit(0)
     except Exception as e:
-        sys.stdout.write(json.dumps({
-            "ok": False,
-            "error": {"code": "UNEXPECTED", "message": str(e)}
-        }))
+        sys.stdout.write(
+            json.dumps(
+                {"ok": False, "error": {"code": "UNEXPECTED", "message": str(e)}}
+            )
+        )
         # unexpected/transport error -> non-zero
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

@@ -15,13 +15,12 @@ from agentpm import (
     load_profile,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env.local", override=False)
 
 WORKSPACE_LABEL = "zack-workspace"
 SAMPLE_THREAD_PATH = ROOT / "sample-inputs/support-thread.md"
-SUMMARY_SPEC = "@zack/summarize-text@0.1.8"
+SUMMARY_SPEC = "@zack/summarize-text@0.1.11"
 SUPPORT_ESCALATION_LOOP_SPEC = "@zack/support-escalation-loop@0.1.0"
 SUPPORT_HANDBOOK_SPEC = "@zack/support-response-handbook@0.1.0"
 SUPPORT_CUSTOMER_STATE_SPEC = "@zack/support-customer-state@0.1.0"
@@ -29,11 +28,7 @@ SUPPORT_RESPONSE_STYLE_SPEC = "@zack/support-response-style@0.1.0"
 
 
 def collect_string_env() -> dict[str, str]:
-    return {
-        key: value
-        for key, value in os.environ.items()
-        if isinstance(value, str)
-    }
+    return {key: value for key, value in os.environ.items() if isinstance(value, str)}
 
 
 def read_workspace_file() -> dict:
@@ -115,7 +110,9 @@ def main() -> None:
         support_memory = load_memory(SUPPORT_CUSTOMER_STATE_SPEC)
         print("\nInstalled memory details:")
         print(f"- Package: {SUPPORT_CUSTOMER_STATE_SPEC}")
-        print(f"- Spaces: {', '.join(sorted(support_memory['memory']['spaces'].keys()))}")
+        print(
+            f"- Spaces: {', '.join(sorted(support_memory['memory']['spaces'].keys()))}"
+        )
         print(f"- Operations: {len(support_memory['memory'].get('operations', {}))}")
         print(f"- Contracts: {len(support_memory['contracts'])}")
         customer_state_contract = load_memory_contract(

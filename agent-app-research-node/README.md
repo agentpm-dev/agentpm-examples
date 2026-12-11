@@ -99,7 +99,7 @@ pnpm start
 
 - This checked-in example was originally scaffolded with `agentpm new`.
 - `agentpm new` already installed the declared tool dependencies and wrote `agent.lock`.
-- The current local app manifest depends on `@zack/research-brief-playbook@0.1.0` plus a direct `@zack/translate-text` tool.
+- The current local app manifest depends on `@zack/research-brief-playbook@0.1.1` plus a direct `@zack/translate-text` tool.
 - If you later edit `agent.json`, rerun `agentpm install` to regenerate `agent.lock`.
 - This app keeps conversational history across prompts until you run `/reset`.
 
@@ -109,21 +109,43 @@ Use Node SDK **0.1.17+** and AgentPM CLI **0.1.43+**. Every Tool call goes
 through `agentpm run --machine`; CLI install provisions Python dependencies.
 The app's normal Node Tool calls use the same bridge.
 
-To verify installed Agent composition and a Python Tool without a model request,
-install the published Agent in a separate consumer directory:
+To verify this app’s installed research Skill and a Python Tool without a model
+request, install the authored app dependencies and run:
 
 ```bash
-mkdir -p /tmp/agentpm-node-sdk-consumer
-cd /tmp/agentpm-node-sdk-consumer
-agentpm install @zack/devwork-copilot@0.1.8 --require-signature --require-attestation
-cd /absolute/path/to/agentpm-examples/agent-app-research-node
-pnpm install
-pnpm sdk:smoke /tmp/agentpm-node-sdk-consumer
+cd agent-app-research-node
+agentpm install --require-signature --require-attestation
+pnpm sdk:smoke
 ```
 
-The smoke reads the real v4 lock, loads the installed Agent and Skill Tool refs,
+The smoke reads the real v4 lock, verifies all six installed research Skill Tool refs,
 and calls summarize-text through the SDK with an explicitly empty model key.
 The expected Tool result is `INPUT_MISSING_API_KEY`; dependencies are imported
 but no model request occurs. This does not alter this app's authored manifest
 or invent lock integrity values. Reinstall explicitly if the managed runtime
 is missing/stale; SDK calls never provision it.
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/research-brief-playbook@0.1.1`
+- `@zack/translate-text@0.1.5`

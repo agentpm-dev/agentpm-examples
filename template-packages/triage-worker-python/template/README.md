@@ -20,7 +20,7 @@ This scaffold is designed around two progressively richer paths:
 
 - fixture-first triage:
   - start with the bundled local incident file at `{{ input_path }}`
-  - verify the worker can summarize, prioritize, and draft updates without any external credentials
+  - verify the worker can summarize, prioritize, and draft updates without GitHub or Slack credentials (a configured model and `OPENAI_API_KEY` are still required)
 - GitHub and Slack follow-on:
   - once `GITHUB_TOKEN` and optionally `SLACK_BOT_TOKEN` are set, ask the same worker to compare the local incident picture with live GitHub issues or draft/send Slack-ready updates
 
@@ -97,3 +97,12 @@ When using `csv-query` against this fixture:
 ```bash
 uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Release dependency pins
+
+- `@zack/summarize-text@0.1.11`
+- `@zack/ops-console@0.1.6`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

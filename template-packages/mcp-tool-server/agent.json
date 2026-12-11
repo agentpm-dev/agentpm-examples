@@ -1,18 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "mcp-tool-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Starter MCP tool server backed by a curated local AgentPM tool set.",
   "template": {
     "display_name": "MCP Tool Server",
     "use_case": "mcp",
-    "execution_surfaces": [
-      "agentpm-serve-mcp"
-    ],
-    "stack": [
-      "mcp"
-    ],
+    "execution_surfaces": ["agentpm-serve-mcp"],
+    "stack": ["mcp"],
     "files_root": "template",
     "variables": [
       {
@@ -37,15 +33,15 @@
       "tools": [
         {
           "name": "@zack/document-convert",
-          "version": "0.1.0"
+          "version": "0.1.1"
         },
         {
           "name": "@zack/summarize-text",
-          "version": "0.1.8"
+          "version": "0.1.11"
         },
         {
           "name": "@zack/translate-text",
-          "version": "0.1.4"
+          "version": "0.1.5"
         }
       ],
       "agents": []
@@ -64,5 +60,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

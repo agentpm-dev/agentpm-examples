@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import json
 import unittest
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,9 +20,13 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_scaffold_keeps_template_variables_meaningful(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("{{ workflow_label }}", readme)
-        self.assertIn("{{ source_path }}", readme)
-        self.assertIn("{{ output_path }}", readme)
+        metadata = ROOT / ".agentpm" / "template.json"
+        variables = (
+            json.loads(metadata.read_text())["variables"] if metadata.exists() else {}
+        )
+        self.assertIn(variables.get("workflow_label", "{{ workflow_label }}"), readme)
+        self.assertIn(variables.get("source_path", "{{ source_path }}"), readme)
+        self.assertIn(variables.get("output_path", "{{ output_path }}"), readme)
 
     def test_sample_input_and_json_payload_exist(self) -> None:
         self.assertTrue((ROOT / "sample-inputs" / "daily-notes.md").exists())

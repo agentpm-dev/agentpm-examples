@@ -72,3 +72,17 @@ pnpm start
 - `agentpm new` already installed the declared tool dependencies and wrote `agent.lock`.
 - If you later edit `agent.json`, rerun `agentpm install` to regenerate `agent.lock`.
 - This app keeps conversational history across prompts until you run `/reset`.
+
+## Release dependency pins
+
+- `@zack/web-page-extract@0.1.4`
+- `@zack/robots-aware-crawl@0.1.3`
+- `@zack/document-convert@0.1.1`
+- `@zack/table-extract@0.1.1`
+- `@zack/markdown-chunk@0.1.2`
+- `@zack/summarize-text@0.1.11`
+- `@zack/translate-text@0.1.5`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

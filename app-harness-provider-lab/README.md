@@ -12,7 +12,7 @@ The generated workspace runs directly through `agentpm harness`; no SDK host app
 
 The deterministic model intentionally calls each provider path during a normal run so the resulting report and trace prove the wiring.
 
-This checked-in app was generated from the published `harness-provider-lab` workflow template and then kept in this repo as the canonical Harness provider-lab example. To create your own copy, run `agentpm new @zack/harness-provider-lab <target-dir>` instead of copying this directory.
+This checked-in app was generated from the published `harness-provider-lab` workflow template and then kept in this repo as the canonical Harness provider-lab example. To create your own copy, run `agentpm new @zack/harness-provider-lab@0.1.2 <target-dir>` instead of copying this directory.
 
 Template source:
 
@@ -24,7 +24,7 @@ This template does not install a published Agent package. `agentpm new` creates 
 
 - `@zack/react-loop@0.1.0`
 - `@zack/agentpm-docs@0.1.1`
-- `@zack/devwork-maintainer-guide@0.1.0`
+- `@zack/devwork-maintainer-guide@0.1.1`
 - `@zack/support-customer-state@0.1.0`
 
 The generated workspace then runs `scripts/configure-agent-bindings.mjs` to bind both Knowledge packages and the Memory package into the `reason` phase. They are intentionally not bound into every phase, so later phases can use the prior phase output instead of repeating provider calls.
@@ -121,3 +121,30 @@ The TUI requires a real interactive terminal. In CI, prefer `agentpm harness --h
 ```bash
 pnpm test
 ```
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/agentpm-docs@0.1.1`
+- `@zack/devwork-maintainer-guide@0.1.1`
+- `@zack/react-loop@0.1.0`
+- `@zack/support-customer-state@0.1.0`

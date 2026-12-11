@@ -156,3 +156,13 @@ The exact client-side config format depends on the MCP client, so this scaffold 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Release dependency pins
+
+- `@zack/document-convert@0.1.1`
+- `@zack/summarize-text@0.1.11`
+- `@zack/translate-text@0.1.5`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

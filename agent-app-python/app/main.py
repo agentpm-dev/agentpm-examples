@@ -13,10 +13,17 @@ from agentpm import load
 # Tool specs: namespace/name@version
 print("Loading tools from AgentPM…")
 scrape_tool = load("@zack/wikipedia-scrape@0.1.5", with_meta=True)
-summarize_tool = load("@zack/summarize-text@0.1.8", with_meta=True, env={ "OPENAI_API_KEY": OPENAI_API_KEY })
-translate_tool = load("@zack/translate-text@0.1.4", with_meta=True, env={ "OPENAI_API_KEY": OPENAI_API_KEY })
-sentiment_tool = load("@zack/sentiment-analysis@0.1.4", with_meta=True)
+summarize_tool = load(
+    "@zack/summarize-text@0.1.11",
+    with_meta=True,
+    env={"OPENAI_API_KEY": OPENAI_API_KEY},
+)
+translate_tool = load(
+    "@zack/translate-text@0.1.5", with_meta=True, env={"OPENAI_API_KEY": OPENAI_API_KEY}
+)
+sentiment_tool = load("@zack/sentiment-analysis@0.1.6", with_meta=True)
 resize_tool = load("@zack/resize-image@0.1.7", with_meta=True)
+
 
 # Map AgentPM callables to LangChain Tools
 def make_tool(name: str, fn, description: str):
@@ -26,8 +33,10 @@ def make_tool(name: str, fn, description: str):
         func=lambda s: fn(json.loads(s)),
     )
 
+
 def _fmt(x):
     return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+
 
 tool_objs = [scrape_tool, summarize_tool, translate_tool, sentiment_tool, resize_tool]
 
@@ -35,17 +44,21 @@ tools = [
     make_tool(
         t["meta"]["name"],
         t["func"],
-        f"{t['meta']['description']} - Inputs: {_fmt(t['meta']['inputs'])}. Outputs: {_fmt(t['meta']['outputs'])}."
+        f"{t['meta']['description']} - Inputs: {_fmt(t['meta']['inputs'])}. Outputs: {_fmt(t['meta']['outputs'])}.",
     )
     for t in tool_objs
 ]
 
 # --- 2) Build a ReAct agent with verbose callbacks ---
-llm = ChatOpenAI(model_name="gpt-4o-mini", temperature=0.2, openai_api_key=OPENAI_API_KEY)
+llm = ChatOpenAI(
+    model_name="gpt-4o-mini", temperature=0.2, openai_api_key=OPENAI_API_KEY
+)
 prompt = hub.pull("hwchase17/react")  # stock ReAct prompt is fine for demo
 
 agent = create_react_agent(llm, tools, prompt)
-executor = AgentExecutor(agent=agent, tools=tools, verbose=True, callbacks=[VerboseHandler()])
+executor = AgentExecutor(
+    agent=agent, tools=tools, verbose=True, callbacks=[VerboseHandler()]
+)
 
 if __name__ == "__main__":
     # Demo task: end-to-end flow on a Wikipedia URL.

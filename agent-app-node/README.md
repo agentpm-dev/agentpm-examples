@@ -1,5 +1,8 @@
 ## Node Agent
 
+This is a **legacy app example**. Use `agent-app-research-node`,
+`agent-app-ops-python` or `agent-app-devwork-python` for the maintained patterns.
+
 ### SDK and CLI prerequisites
 
 Use AgentPM SDK **0.1.17 or newer** and install AgentPM CLI **0.1.43 or newer**
@@ -31,11 +34,7 @@ A **LangChain (Node)** agent that loads tools from AgentPM and orchestrates a â€
 Example install:
 
 ```bash
-agentpm install @zack/wikipedia-scrape@0.1.1
-agentpm install @zack/summarize-text@0.1.3
-agentpm install @zack/translate-text@0.1.0
-agentpm install @zack/sentiment-analysis@0.1.1
-agentpm install @zack/resize-image@0.1.4
+agentpm install --require-signature --require-attestation
 ```
 
 or
@@ -56,9 +55,7 @@ agentpm install
 ```bash
 pnpm --dir agent-app-node install
 
-pnpm -w add langchain@^0.2 @langchain/core@^0.2 @langchain/openai@^0.3 -F agent-app-node
 
-pnpm --dir agent-app-node add -D dotenv-cli
 
 # load env inline and run
 pnpm --dir agent-app-node exec dotenv -e .env.local -- pnpm  dev
@@ -103,3 +100,40 @@ Human: Given this Wikipedia URL, scrape it, summarize in <= 150 words, translate
   "resized_image_base64_prefix": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCE.../2Q=="
 }
 ````
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/wikipedia-scrape@0.1.5`
+- `@zack/translate-text@0.1.5`
+- `@zack/resize-image@0.1.7`
+- `@zack/sentiment-analysis@0.1.6`
+- `@zack/summarize-text@0.1.11`
+
+The manifest now matches the five Tools this app actually loads. Unused
+`html-to-markdown`, `http-fetch` and `pdf-to-text` declarations were removed;
+the historical HTML archive has unsupported links and blocked real CLI installs.
+The five-Tool runtime flow is unchanged. This does not repair or republish those
+unselected Tool artifacts.
+
+This legacy app keeps LangChain 0.2 with its compatible OpenAI adapter and an
+explicit `@langchain/core` dependency for the modules it imports directly.

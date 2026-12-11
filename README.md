@@ -149,7 +149,7 @@ The current recommended agent examples in this repo are:
   - Best for showing stateful workflows and safe write actions
 - `app-harness-minimal-agent`
   - Minimal `agentpm harness` workspace
-  - Generated from the `@zack/harness-minimal-agent` workflow template; this workspace retains its own exact published Agent pin until its separately tested update
+  - Generated from the `@zack/harness-minimal-agent` workflow template; this checked-in workspace now selects the verified `@zack/devwork-copilot@0.1.11` release
   - Best for learning the shortest Harness path: install one Agent package, check preflight, open the TUI, or run one headless prompt with a report
 - `app-harness-sdk-host-node`
   - Node SDK-hosted Harness workspace
@@ -314,7 +314,7 @@ cd tools-python/table-extract && python -m unittest discover -s tests -p 'test_*
 cd agent-app-research-node && pnpm dev
 cd agent-app-ops-python && agentpm install && uv sync && uv run python -m dotenv -f .env.local run -- python -m app.main
 cd agent-app-support-assistant-workspace && cp .env.example .env.local && agentpm install && uv sync && uv run python app/main.py
-cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.8 && uv run python -m dotenv -f .env.local run -- python -m app.main
+cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.11 && uv run python -m dotenv -f .env.local run -- python -m app.main
 cd app-cli-automation-worker && cp .env.example .env.local && agentpm install && bash scripts/run-daily-brief.sh
 cd app-mcp-tool-server && cp .env.example .env.local && agentpm install && set -a && source .env.local && set +a && agentpm serve --mcp
 ```
@@ -346,3 +346,35 @@ language SDK dependencies through uv/pnpm. Do not hand-edit installed state or
 consumer locks to simulate an update. Templates publish their own versions and
 generate editable app source; republishing a template does not update an existing
 app automatically.
+
+### Declared Template release updates
+
+The seven Templates below declare APDS `agentpm / 1.0.0` and request the repaired
+published Component/Agent versions. All seven Template versions are now published and verified, including support
+`0.1.9` with the repaired `sentiment-analysis@0.1.6` dependency. Previously generated apps keep their
+existing versions until updated independently.
+
+- `@zack/cli-automation-worker@0.1.1`
+- `@zack/harness-minimal-agent@0.1.2`
+- `@zack/harness-provider-lab@0.1.2`
+- `@zack/mcp-tool-server@0.1.1`
+- `@zack/research-assistant-node@0.1.2`
+- `@zack/support-assistant-workspace@0.1.9`
+- `@zack/triage-worker-python@0.1.4`
+
+Generation does not execute authored entrypoints. Follow each generated README
+for SDK/runtime dependencies, model credentials and preflight requirements.
+
+The published `sentiment-analysis@0.1.6` repairs the support Template’s nested
+Tool packaging, declares its VADER runtime dependency and uses normal Python
+module execution. Its actual artifact, Registry results, trusted install and
+module runs are verified. Support’s source now selects that exact Tool version.
+
+The ten selected consumer workspaces now use the verified published releases.
+Their locks were produced by actual `agentpm install`, with signature and
+attestation checks and byte-identical frozen replay. Existing app orchestration
+is preserved; `agent-app-node` and `agent-app-python` remain legacy examples.
+Native tests, Node builds/typechecks, SDK loading, local MCP discovery and the
+CLI worker pipeline were checked without live model or SaaS calls. Running
+model-backed workflows still requires the documented credentials and runtime
+configuration. These consumer updates require no Registry publication.

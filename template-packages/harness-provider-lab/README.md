@@ -6,7 +6,7 @@ Generated apps use a local root `agent.json` that depends on published packages:
 
 - `@zack/react-loop@0.1.0`
 - `@zack/agentpm-docs@0.1.1`
-- `@zack/devwork-maintainer-guide@0.1.0`
+- `@zack/devwork-maintainer-guide@0.1.1`
 - `@zack/support-customer-state@0.1.0`
 
 The generated `agentpm.harness.json` wires process-hosted ModelRuntime, EmbeddingProvider, external KnowledgeRuntime, external MemoryRuntime, and approval controller services.
@@ -41,3 +41,18 @@ agentpm publish --dry-run
 ```
 
 The source for this Template package can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/template-packages/harness-provider-lab).
+
+## Release dependency pins
+
+- `@zack/agentpm-docs@0.1.1`
+- `@zack/devwork-maintainer-guide@0.1.1`
+- `@zack/support-customer-state@0.1.0`
+- `@zack/react-loop@0.1.0`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.
+
+This Template declares APDS `agentpm / 1.0.0`. Generated root and packaged local
+Agent definitions retain their own identities; scaffolding does not make them
+Runner-ready. Existing generated projects are updated separately.

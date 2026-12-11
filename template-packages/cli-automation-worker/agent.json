@@ -1,18 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "cli-automation-worker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shell-first automation starter that chains AgentPM tools with agentpm run --input-file.",
   "template": {
     "display_name": "CLI Automation Worker",
     "use_case": "automation",
-    "execution_surfaces": [
-      "agentpm-run"
-    ],
-    "stack": [
-      "shell"
-    ],
+    "execution_surfaces": ["agentpm-run"],
+    "stack": ["shell"],
     "files_root": "template",
     "variables": [
       {
@@ -43,11 +39,11 @@
       "tools": [
         {
           "name": "@zack/document-convert",
-          "version": "0.1.0"
+          "version": "0.1.1"
         },
         {
           "name": "@zack/summarize-text",
-          "version": "0.1.8"
+          "version": "0.1.11"
         }
       ],
       "agents": []
@@ -70,5 +66,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

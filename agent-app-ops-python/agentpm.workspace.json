@@ -1,12 +1,10 @@
 {
-  "manifests": [
-    "agent.json"
-  ],
+  "manifests": ["agent.json"],
   "package_roots": {
     "agents": [
       {
         "name": "@zack/ops-console",
-        "version": "0.1.5"
+        "version": "0.1.6"
       }
     ],
     "tools": []

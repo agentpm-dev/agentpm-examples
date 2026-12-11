@@ -12,16 +12,12 @@ from pydantic.fields import PydanticUndefined
 
 JsonValue = Any
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_SPEC = "@zack/ops-console@0.1.1"
+AGENT_SPEC = "@zack/ops-console@0.1.6"
 EXTRA_TOOL_NAME = "@zack/summarize-text"
 
 
 def collect_string_env() -> dict[str, str]:
-    return {
-        key: value
-        for key, value in os.environ.items()
-        if isinstance(value, str)
-    }
+    return {key: value for key, value in os.environ.items() if isinstance(value, str)}
 
 
 def read_local_manifest_tools() -> list[str]:
@@ -43,7 +39,9 @@ def resolve_extra_tool_spec() -> str:
     for spec in read_local_manifest_tools():
         if spec == EXTRA_TOOL_NAME or spec.startswith(f"{EXTRA_TOOL_NAME}@"):
             return spec
-    raise RuntimeError(f"Generated manifest is missing expected direct tool {EXTRA_TOOL_NAME}.")
+    raise RuntimeError(
+        f"Generated manifest is missing expected direct tool {EXTRA_TOOL_NAME}."
+    )
 
 
 def _spec_from_entry(entry: dict[str, Any]) -> str:
@@ -104,8 +102,12 @@ def _stringify_result(value: JsonValue, max_chars: int = 8000) -> str:
     else:
         text = json.dumps(value, ensure_ascii=False)
 
-    return text if len(text) <= max_chars else json.dumps(
-        {"truncated": True, "result_preview": text[:max_chars]}, ensure_ascii=False
+    return (
+        text
+        if len(text) <= max_chars
+        else json.dumps(
+            {"truncated": True, "result_preview": text[:max_chars]}, ensure_ascii=False
+        )
     )
 
 
@@ -120,7 +122,9 @@ def _rich_description(meta: dict[str, Any]) -> str:
     return description
 
 
-def _normalize_csv_query_payload(tool_name: str, payload: dict[str, Any]) -> dict[str, Any]:
+def _normalize_csv_query_payload(
+    tool_name: str, payload: dict[str, Any]
+) -> dict[str, Any]:
     if tool_name != "csv-query":
         return payload
 
@@ -158,7 +162,9 @@ def _normalize_csv_query_payload(tool_name: str, payload: dict[str, Any]) -> dic
     return normalized
 
 
-def _wrap_loaded_tool(func: Any, tool_name: str, meta: dict[str, Any]) -> StructuredTool:
+def _wrap_loaded_tool(
+    func: Any, tool_name: str, meta: dict[str, Any]
+) -> StructuredTool:
     args_model = build_args_model(tool_name, meta.get("inputs"))
 
     def _invoke_tool(_func=func, _tool_name=tool_name, **kwargs: Any) -> str:
@@ -184,7 +190,9 @@ def _wrap_loaded_tool(func: Any, tool_name: str, meta: dict[str, Any]) -> Struct
     )
 
 
-def load_langchain_tools() -> tuple[dict[str, Any], list[StructuredTool], list[dict[str, Any]]]:
+def load_langchain_tools() -> (
+    tuple[dict[str, Any], list[StructuredTool], list[dict[str, Any]]]
+):
     loaded_agent = load_agent(AGENT_SPEC)
     loaded_tools: list[StructuredTool] = []
     metas: list[dict[str, Any]] = []
@@ -218,7 +226,9 @@ def load_langchain_tools() -> tuple[dict[str, Any], list[StructuredTool], list[d
     extra_loaded = load(extra_spec, with_meta=True, env=env)
     extra_meta = extra_loaded["meta"]
     if extra_spec not in seen_specs:
-        loaded_tools.append(_wrap_loaded_tool(extra_loaded["func"], extra_meta["name"], extra_meta))
+        loaded_tools.append(
+            _wrap_loaded_tool(extra_loaded["func"], extra_meta["name"], extra_meta)
+        )
         metas.append(extra_meta)
 
     return loaded_agent, loaded_tools, metas

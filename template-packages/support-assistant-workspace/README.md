@@ -17,9 +17,8 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.8** generates apps with SDK **0.1.17+** and requires AgentPM CLI
-**0.1.43+** on PATH (or configured through `AGENTPM`). Publish this version to
-make the updated scaffold available through `agentpm new`.
+Version **0.1.9** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+**0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Workspace shape
 
@@ -46,7 +45,7 @@ This template intentionally combines:
 - a published Instruction Profile package:
   - `@zack/support-response-style@0.1.0`
 - a published agent root:
-  - `@zack/ops-console@0.1.1`
+  - `@zack/ops-console@0.1.6`
 - local generated agents:
   - `answer-drafter`
   - `escalation-reviewer`
@@ -83,5 +82,31 @@ agentpm new . ../support-assistant-workspace-test --var workspace_label="Support
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/support-assistant-workspace my-support-workspace --var workspace_label="Support Workspace"
+agentpm new @zack/support-assistant-workspace@0.1.9 my-support-workspace --var workspace_label="Support Workspace"
 ```
+
+## Release dependency pins
+
+- `@zack/summarize-text@0.1.11`
+- `@zack/support-response-handbook@0.1.0`
+- `@zack/support-customer-state@0.1.0`
+- `@zack/support-escalation-loop@0.1.0`
+- `@zack/support-response-style@0.1.0`
+- `@zack/ops-console@0.1.6`
+
+The packaged local Agent definitions also select:
+
+- `answer-drafter`: `@zack/translate-text@0.1.5`
+- `escalation-reviewer`: `@zack/sentiment-analysis@0.1.6`
+
+The local role definitions retain their own `0.1.0` versions. Workspace
+installation resolves these Tools alongside the root and published Agent graph;
+including local roles does not execute or recursively orchestrate them.
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.
+
+This Template declares APDS `agentpm / 1.0.0`. Generated root and packaged local
+Agent definitions retain their own identities; scaffolding does not make them
+Runner-ready. Existing generated projects are updated separately.

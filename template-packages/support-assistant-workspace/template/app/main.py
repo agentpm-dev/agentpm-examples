@@ -8,22 +8,17 @@ from dotenv import load_dotenv
 
 from agentpm import load, load_loop
 
-
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env.local", override=False)
 
 WORKSPACE_LABEL = "{{ workspace_label }}"
 SAMPLE_THREAD_PATH = ROOT / "{{ sample_thread_path }}"
-SUMMARY_SPEC = "@zack/summarize-text@0.1.8"
+SUMMARY_SPEC = "@zack/summarize-text@0.1.11"
 SUPPORT_LOOP_SPEC = "@zack/support-escalation-loop@0.1.0"
 
 
 def collect_string_env() -> dict[str, str]:
-    return {
-        key: value
-        for key, value in os.environ.items()
-        if isinstance(value, str)
-    }
+    return {key: value for key, value in os.environ.items() if isinstance(value, str)}
 
 
 def read_workspace_file() -> dict:
