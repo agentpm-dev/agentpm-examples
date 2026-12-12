@@ -12,9 +12,8 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.3** generates apps with SDK **0.1.17+** and requires AgentPM CLI
-**0.1.43+** on PATH (or configured through `AGENTPM`). Publish this version to
-make the updated scaffold available through `agentpm new`.
+Version **0.1.4** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+**0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Runtime story
 
@@ -22,7 +21,7 @@ The intended flow for this template is:
 
 - first run:
   - start with the local incidents fixture included in the scaffold
-  - prove the worker can do useful triage without any external credentials
+  - prove the worker can do useful triage without GitHub or Slack credentials (a configured model and `OPENAI_API_KEY` are still required)
 - second step:
   - add `GITHUB_TOKEN` and optionally `SLACK_BOT_TOKEN`
   - let the same worker compare the local incident picture to live GitHub issues or draft Slack-ready updates
@@ -60,9 +59,9 @@ This template currently uses:
 This template intentionally demonstrates both dependency paths:
 
 - published agent root:
-  - `@zack/ops-console@0.1.1`
+  - `@zack/ops-console@0.1.6`
 - extra direct tool:
-  - `@zack/summarize-text@0.1.8`
+  - `@zack/summarize-text@0.1.11`
 
 That means the published agent package still matters here:
 
@@ -82,11 +81,24 @@ agentpm lint
 To verify the scaffold locally before publish:
 
 ```bash
-agentpm new . ../triage-worker-python-test
+agentpm new . ../triage-worker-python-test --var worker_label="Local Triage Worker"
 ```
 
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/triage-worker-python my-triage-app
+agentpm new @zack/triage-worker-python@0.1.4 my-triage-app --var worker_label="Local Triage Worker"
 ```
+
+## Release dependency pins
+
+- `@zack/summarize-text@0.1.11`
+- `@zack/ops-console@0.1.6`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.
+
+This Template declares APDS `agentpm / 1.0.0`. Generated root and packaged local
+Agent definitions retain their own identities; scaffolding does not make them
+Runner-ready. Existing generated projects are updated separately.

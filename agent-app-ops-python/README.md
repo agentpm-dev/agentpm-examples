@@ -20,7 +20,7 @@ This scaffold is designed around two progressively richer paths:
 
 - fixture-first triage:
   - start with the bundled local incident file at `fixtures/incidents.csv`
-  - verify the worker can summarize, prioritize, and draft updates without any external credentials
+  - verify the worker can summarize, prioritize, and draft updates without GitHub or Slack credentials (a configured model and `OPENAI_API_KEY` are still required)
 - GitHub and Slack follow-on:
   - once `GITHUB_TOKEN` and optionally `SLACK_BOT_TOKEN` are set, ask the same worker to compare the local incident picture with live GitHub issues or draft/send Slack-ready updates
 
@@ -120,3 +120,28 @@ When using `csv-query` against this fixture:
 agentpm install
 uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/summarize-text@0.1.11`
+- `@zack/ops-console@0.1.6`

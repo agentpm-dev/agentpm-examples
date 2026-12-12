@@ -11,9 +11,8 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.1** generates apps with SDK **0.1.17+** and requires AgentPM CLI
-**0.1.43+** on PATH (or configured through `AGENTPM`). Publish this version to
-make the updated scaffold available through `agentpm new`.
+Version **0.1.2** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+**0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Generated project shape
 
@@ -57,5 +56,23 @@ agentpm new . ../research-assistant-node-test
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/research-assistant-node my-research-app
+agentpm new @zack/research-assistant-node@0.1.2 my-research-app
 ```
+
+## Release dependency pins
+
+- `@zack/web-page-extract@0.1.4`
+- `@zack/robots-aware-crawl@0.1.3`
+- `@zack/document-convert@0.1.1`
+- `@zack/table-extract@0.1.1`
+- `@zack/markdown-chunk@0.1.2`
+- `@zack/summarize-text@0.1.11`
+- `@zack/translate-text@0.1.5`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.
+
+This Template declares APDS `agentpm / 1.0.0`. Generated root and packaged local
+Agent definitions retain their own identities; scaffolding does not make them
+Runner-ready. Existing generated projects are updated separately.

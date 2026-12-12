@@ -2,7 +2,7 @@
 
 {{ workspace_label }} is a minimal AgentPM Harness workspace.
 
-It installs one published Agent package, `@zack/devwork-copilot@0.1.6`, then lets the AgentPM reference Harness run that Agent from the terminal.
+It installs one published Agent package, `@zack/devwork-copilot@0.1.11`, then lets the AgentPM reference Harness run that Agent from the terminal.
 
 ## What this workspace shows
 
@@ -16,18 +16,18 @@ It installs one published Agent package, `@zack/devwork-copilot@0.1.6`, then let
 
 The Template depends directly on:
 
-- `@zack/devwork-copilot@0.1.6`
+- `@zack/devwork-copilot@0.1.11`
 
 That Agent package brings in the broader package graph:
 
-- Loop: `@zack/devwork-triage-loop@0.1.0`
-- Skill: `@zack/issue-triage-playbook@0.1.0`
-- Tool through the Skill: `@zack/github-issues@0.1.1`
-- Knowledge: `@zack/devwork-maintainer-guide@0.1.0`
-- Memory: `@zack/devwork-maintainer-state@0.1.0`
-- Profile: `@zack/devwork-maintainer-style@0.1.0`
+- Loop: `@zack/devwork-triage-loop@0.1.1`
+- Skill: `@zack/issue-triage-playbook@0.1.1`
+- Tool through the Skill: `@zack/github-issues@0.1.2`
+- Knowledge: `@zack/devwork-maintainer-guide@0.1.1`
+- Memory: `@zack/devwork-maintainer-state@0.1.1`
+- Profile: `@zack/devwork-maintainer-style@0.1.1`
 
-The Agent intentionally does not include the old `@zack/summarize-text` dependency. That Tool is architecture-sensitive and is not needed for this Harness starter.
+The Agent also declares the direct Tool `@zack/summarize-text@0.1.11`. It is model-backed and requires `OPENAI_API_KEY` when invoked.
 
 ## First run
 
@@ -127,7 +127,7 @@ Common blockers for this template:
 - `OPENAI_API_KEY` is missing for the default OpenAI config.
 - Ollama is not running or `{{ ollama_model }}` has not been pulled for `agentpm.ollama.harness.json`.
 - `user` or `repository` scope was removed from `agentpm.harness.json`.
-- The cleaned `@zack/devwork-copilot@0.1.6` package has not been published yet.
+- The illustrative 4-dimensional maintainer Knowledge corpus needs a compatible embedding provider or Knowledge runtime. The supplied OpenAI/Ollama model configs do not configure one; a model key alone does not make the complete Agent ready.
 - A prompt asks for live GitHub issue data without `GITHUB_TOKEN`.
 
 ## Common next additions
@@ -136,7 +136,7 @@ Common blockers for this template:
 - Use `agentpm.ollama.harness.json` for local model testing.
 - Raise `trace.level` to `verbose` when debugging.
 - Change `trace.content` from `redacted` to `full` only for local debugging or controlled environments. Secret-keyed fields are still redacted; credentials are never a phase handoff mechanism.
-- Add a second AgentPM Tool to the Agent package, publish it, then install the updated Agent.
+- Customize the Agent Package dependencies, publish a new version, then install that version.
 - Add an external MCP import once you want Harness to augment Agent-authored capabilities.
 - Move from the TUI to `--headless` for scripts or to `--machine` when an SDK host controls the session.
 
@@ -158,3 +158,11 @@ $env:GITHUB_TOKEN = "..."
 - `maintainer-context.md`: consumer context file referenced by the installed Agent bindings.
 - `reports/`: local report output location for headless runs.
 - `.agentpm-state/`: Harness runtime state; ignored by git.
+
+## Release dependency pins
+
+- `@zack/devwork-copilot@0.1.11`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

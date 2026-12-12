@@ -1,28 +1,54 @@
-## translate-text
+# translate-text
 
-### What it does
-Translates text to a target language using OpenAI.
+Translate text into a target language using OpenAI. Version **0.1.5** declares APDS **agentpm / 1.0.0** and runs on Node **20+**.
 
-### AgentPM manifest
-See `agent.json` in this folder. It declares:
-- `"kind": "tool"`, `"runtime": { "type": "node", "version": "20" }`
-- `"entrypoint": { "command": "node", "args": ["dist/index.js"] }`
-- JSON Schema for **inputs** and **outputs**
+## Interface
 
-### Quirks
-- Requires `OPENAI_API_KEY`.
+- Input: `text` and `target_language` strings.
+- Success output: `ok: true` and `translated`.
+- Failure output: `ok: false` with an `error` object. Unexpected/transport failures also return a nonzero process status.
 
-> Entrypoint reads JSON from **stdin** and prints a single JSON object to **stdout**.
+The entrypoint reads JSON from standard input and emits one JSON object on standard output. Its provider, model and translation behavior are unchanged. `OPENAI_API_KEY` is required; real translation requests can incur OpenAI charges.
 
-### Setup & run
+## Develop and build
+
+From this package directory:
+
 ```bash
-# install and build
-pnpm -C tools-node/translate-text build
-
-# set env and run
-NODE_OPTIONS=--no-deprecation \
-pnpm --dir tools-node/translate-text exec dotenv -e .env.local -- \
-node dist/index.js <<'JSON'
-{"text":"Hello world","target_language":"Spanish"}
-JSON
+pnpm install
+pnpm build
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine --output /tmp/translate-text-build
 ```
+
+The archive contains the bundled `dist/index.js`, this README and the declared [MIT license](LICENSE). No separate Node dependency install is needed after AgentPM installs the bundled Tool.
+
+## Install and run
+
+After this version is published, run from a consumer workspace:
+
+```bash
+agentpm install @zack/translate-text@0.1.5
+```
+
+Create `input.json`:
+
+```json
+{ "text": "Hello world", "target_language": "Spanish" }
+```
+
+The following makes a real provider request and can incur charges:
+
+```bash
+export OPENAI_API_KEY='your-key'
+agentpm run @zack/translate-text@0.1.5 --input-file input.json
+```
+
+For local source execution after building, use the same input with:
+
+```bash
+node dist/index.js < input.json
+```
+
+[Source](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-node/translate-text). Existing releases remain immutable; installation does not establish provider readiness or start a translation request.

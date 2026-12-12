@@ -1,5 +1,5 @@
 {
-  "$id": "agentpm://memory/devwork-maintainer-state/0.1.0/maintainer_profile/maintainer_preference/1.0.0",
+  "$id": "agentpm://memory/devwork-maintainer-state/0.1.1/maintainer_profile/maintainer_preference/1.0.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "Resolved Memory record contract for package `devwork-maintainer-state` space `maintainer_profile` and record type `maintainer_preference`.",

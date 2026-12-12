@@ -1,6 +1,6 @@
 {
   "name": "@agentpm-examples/web-page-extract",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "type": "module",
   "private": true,
   "main": "dist/index.js",

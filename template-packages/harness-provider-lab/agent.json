@@ -1,19 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "harness-provider-lab",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AgentPM Harness lab for process-hosted model, embedding, KnowledgeRuntime, and MemoryRuntime providers.",
   "template": {
     "display_name": "Harness Provider Lab",
     "use_case": "harness-provider-lab",
-    "execution_surfaces": [
-      "agentpm-harness"
-    ],
-    "stack": [
-      "node",
-      "workspace"
-    ],
+    "execution_surfaces": ["agentpm-harness"],
+    "stack": ["node", "workspace"],
     "files_root": "template",
     "variables": [
       {
@@ -44,7 +39,7 @@
         },
         {
           "name": "@zack/devwork-maintainer-guide",
-          "version": "0.1.0"
+          "version": "0.1.1"
         }
       ],
       "memory": [
@@ -90,5 +85,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

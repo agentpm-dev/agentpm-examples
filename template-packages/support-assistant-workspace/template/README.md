@@ -137,3 +137,25 @@ Common next steps:
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Release dependency pins
+
+- `@zack/summarize-text@0.1.11`
+- `@zack/support-response-handbook@0.1.0`
+- `@zack/support-customer-state@0.1.0`
+- `@zack/support-escalation-loop@0.1.0`
+- `@zack/support-response-style@0.1.0`
+- `@zack/ops-console@0.1.6`
+
+The packaged local Agent definitions also select:
+
+- `answer-drafter`: `@zack/translate-text@0.1.5`
+- `escalation-reviewer`: `@zack/sentiment-analysis@0.1.6`
+
+The local role definitions retain their own `0.1.0` versions. Workspace
+installation resolves these Tools alongside the root and published Agent graph;
+including local roles does not execute or recursively orchestrate them.
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

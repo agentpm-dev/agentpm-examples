@@ -138,3 +138,34 @@ Common next steps:
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/support-response-handbook@0.1.0`
+- `@zack/support-customer-state@0.1.0`
+- `@zack/support-escalation-loop@0.1.0`
+- `@zack/support-response-style@0.1.0`
+- `@zack/summarize-text@0.1.11`
+- `@zack/ops-console@0.1.6`
+- `@zack/sentiment-analysis@0.1.6`
+- `@zack/translate-text@0.1.5`

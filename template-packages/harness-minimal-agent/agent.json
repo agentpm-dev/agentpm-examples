@@ -1,19 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "harness-minimal-agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Minimal AgentPM Harness starter that installs one published Agent package and runs it through the reference Harness TUI or headless CLI.",
   "template": {
     "display_name": "Minimal Harness Agent",
     "use_case": "harness-start",
-    "execution_surfaces": [
-      "agentpm-harness"
-    ],
-    "stack": [
-      "workspace",
-      "shell"
-    ],
+    "execution_surfaces": ["agentpm-harness"],
+    "stack": ["workspace", "shell"],
     "files_root": "template",
     "variables": [
       {
@@ -58,7 +53,7 @@
       "agents": [
         {
           "name": "@zack/devwork-copilot",
-          "version": "0.1.6"
+          "version": "0.1.11"
         }
       ]
     },
@@ -88,5 +83,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

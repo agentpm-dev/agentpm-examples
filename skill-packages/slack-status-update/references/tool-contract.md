@@ -2,7 +2,7 @@
 
 This Skill wraps:
 
-- `@zack/slack-post-message@0.1.1`
+- `@zack/slack-post-message@0.1.3`
 
 Core inputs:
 

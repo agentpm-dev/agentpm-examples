@@ -2,9 +2,9 @@
 
 Minimal Harness Agent is a minimal AgentPM Harness workspace.
 
-It installs one published Agent package, `@zack/devwork-copilot@0.1.6`, then lets the AgentPM reference Harness run that Agent from the terminal.
+It installs one published Agent package, `@zack/devwork-copilot@0.1.11`, then lets the AgentPM reference Harness run that Agent from the terminal.
 
-This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent <target-dir>` instead of copying this directory.
+This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.2 <target-dir>` instead of copying this directory.
 
 Template source:
 
@@ -22,18 +22,18 @@ Template source:
 
 The Template depends directly on:
 
-- `@zack/devwork-copilot@0.1.6`
+- `@zack/devwork-copilot@0.1.11`
 
 That Agent package brings in the broader package graph:
 
-- Loop: `@zack/devwork-triage-loop@0.1.0`
-- Skill: `@zack/issue-triage-playbook@0.1.0`
-- Tool through the Skill: `@zack/github-issues@0.1.1`
-- Knowledge: `@zack/devwork-maintainer-guide@0.1.0`
-- Memory: `@zack/devwork-maintainer-state@0.1.0`
-- Profile: `@zack/devwork-maintainer-style@0.1.0`
+- Loop: `@zack/devwork-triage-loop@0.1.1`
+- Skill: `@zack/issue-triage-playbook@0.1.1`
+- Tool through the Skill: `@zack/github-issues@0.1.2`
+- Knowledge: `@zack/devwork-maintainer-guide@0.1.1`
+- Memory: `@zack/devwork-maintainer-state@0.1.1`
+- Profile: `@zack/devwork-maintainer-style@0.1.1`
 
-The Agent intentionally does not include the old `@zack/summarize-text` dependency. That Tool is architecture-sensitive and is not needed for this Harness starter.
+The Agent directly includes `@zack/summarize-text@0.1.11`, which requires model credentials when invoked.
 
 ## First run
 
@@ -133,7 +133,7 @@ Common blockers for this template:
 - `OPENAI_API_KEY` is missing for the default OpenAI config.
 - Ollama is not running or `llama3.1` has not been pulled for `agentpm.ollama.harness.json`.
 - `user` or `repository` scope was removed from `agentpm.harness.json`.
-- The cleaned `@zack/devwork-copilot@0.1.6` package has not been published yet.
+- The illustrative 4-dimensional maintainer Knowledge corpus needs a compatible embedding provider or Knowledge runtime. The supplied model configs do not configure one; a model key alone does not make the complete Agent ready.
 - A prompt asks for live GitHub issue data without `GITHUB_TOKEN`.
 
 ## Common next additions
@@ -164,3 +164,27 @@ $env:GITHUB_TOKEN = "..."
 - `maintainer-context.md`: consumer context file referenced by the installed Agent bindings.
 - `reports/`: local report output location for headless runs.
 - `.agentpm-state/`: Harness runtime state; ignored by git.
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/devwork-copilot@0.1.11`

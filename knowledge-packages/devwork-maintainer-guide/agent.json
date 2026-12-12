@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "description": "Small vector-mode maintainer guide for issue triage, labeling, and review-comment drafting workflows.",
   "kind": "knowledge",
   "knowledge": {
@@ -56,5 +56,9 @@
   },
   "name": "devwork-maintainer-guide",
   "readme": "README.md",
-  "version": "0.1.0"
+  "version": "0.1.1",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  }
 }

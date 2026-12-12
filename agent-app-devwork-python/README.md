@@ -8,7 +8,7 @@ This app installs the published `devwork-copilot` agent package, loads it with t
 
 Published agent package:
 
-- `@zack/devwork-copilot@0.1.8`, including `@zack/summarize-text@0.1.9`
+- `@zack/devwork-copilot@0.1.11`, including `@zack/summarize-text@0.1.11`
 
 Package source:
 
@@ -40,7 +40,7 @@ This example shows a real app that:
 From this app directory, install the published agent package:
 
 ```bash
-agentpm install @zack/devwork-copilot@0.1.8
+agentpm install @zack/devwork-copilot@0.1.11
 ```
 
 That should install:
@@ -121,7 +121,7 @@ uv run python -m unittest discover -s tests -p 'test_*.py'
 For write requests, the app should stop and ask for `/approve` before executing the GitHub mutation.
 
 For the supplied-text summarization check, confirm the banner shows Agent
-`0.1.7` and Tool `summarize-text@0.1.9`, then look for an actual Tool call and
+`0.1.11` and Tool `summarize-text@0.1.11`, then look for an actual Tool call and
 `[tool result]` output. This uses the OpenAI API; it does not require a GitHub request.
 
 ## Notes
@@ -139,7 +139,7 @@ For the supplied-text summarization check, confirm the banner shows Agent
 
 ## SDK smoke without a model request
 
-After installing `@zack/devwork-copilot@0.1.8` in this app or a clean consumer:
+After installing `@zack/devwork-copilot@0.1.11` in this app or a clean consumer:
 
 ```bash
 uv run python -m app.sdk_smoke /absolute/path/to/consumer
@@ -151,3 +151,26 @@ key with an empty value and expects the Tool's `INPUT_MISSING_API_KEY` result.
 This imports the actual installed Python dependencies without making a model
 request. The normal app still uses your credentials for real summarization.
 No lock version or integrity value should be hand-edited.
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install @zack/devwork-copilot@0.1.11 --require-signature --require-attestation
+agentpm install @zack/devwork-copilot@0.1.11 --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+This app deliberately has no local `agent.json`; the install command records the
+published Agent root and real dependency graph in `agent.lock`.

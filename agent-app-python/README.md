@@ -1,5 +1,8 @@
 ## Python Agent
 
+This is a **legacy app example**. Use `agent-app-research-node`,
+`agent-app-ops-python` or `agent-app-devwork-python` for the maintained patterns.
+
 ### SDK and CLI prerequisites
 
 Use AgentPM SDK **0.1.17 or newer** and install AgentPM CLI **0.1.43 or newer**
@@ -26,11 +29,7 @@ A **LangChain (Python)** agent that loads tools from AgentPM and orchestrates a 
 Example install:
 
 ```bash
-agentpm install @zack/wikipedia-scrape@0.1.1
-agentpm install @zack/summarize-text@0.1.3
-agentpm install @zack/translate-text@0.1.0
-agentpm install @zack/sentiment-analysis@0.1.1
-agentpm install @zack/resize-image@0.1.4
+agentpm install --require-signature --require-attestation
 ```
 
 or
@@ -136,3 +135,35 @@ Final Answer: {
   "resized_image_base64_prefix": "/9j/4AAQSkZJRgABAQAAAQA.../2Q=="
 }
 ```
+
+## Updated AgentPM dependencies
+
+This app uses the published package versions listed below. The
+workspace is maintained in place, with its existing orchestration and
+configuration preserved. Any generated-from description records its original
+Template version; it is not a claim that custom app source was regenerated.
+
+From this app directory, resolve the authored requests and install real artifacts:
+
+```bash
+agentpm install --require-signature --require-attestation
+agentpm install --frozen --require-signature --require-attestation
+```
+
+Keep the selected `AGENTPM_PYTHON` consistent between installation and SDK/CLI
+Tool calls. For example, when using the Python 3.11 uv setup, set it to the
+absolute interpreter returned by `uv python find 3.11` before installing and
+running Tools. App uv/pnpm dependencies remain separate from the AgentPM-managed
+Tool runtime. Runtime caches and provider state stay out of source control.
+
+Authored package requests (the CLI-generated lock records the complete resolved graph):
+
+- `@zack/wikipedia-scrape@0.1.5`
+- `@zack/translate-text@0.1.5`
+- `@zack/resize-image@0.1.7`
+- `@zack/sentiment-analysis@0.1.6`
+- `@zack/summarize-text@0.1.11`
+
+This legacy app uses LangChain’s 0.x `AgentExecutor`/ReAct APIs. Its Python
+requirements are bounded below 1.0 to preserve that existing orchestration;
+installing a newer incompatible major is not an app migration.

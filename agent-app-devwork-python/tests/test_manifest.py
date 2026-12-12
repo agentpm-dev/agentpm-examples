@@ -6,14 +6,13 @@ from pathlib import Path
 from app.tooling import AGENT_SPEC, build_args_model
 from app.workflow import is_write_tool_call
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ManifestTests(unittest.TestCase):
     def test_app_uses_published_devwork_copilot_agent(self) -> None:
         source = (ROOT / "app" / "tooling.py").read_text(encoding="utf-8")
-        self.assertEqual(AGENT_SPEC, "@zack/devwork-copilot@0.1.8")
+        self.assertEqual(AGENT_SPEC, "@zack/devwork-copilot@0.1.11")
         self.assertIn("load_agent(AGENT_SPEC)", source)
         self.assertIn("load_loop", source)
         self.assertIn('loaded_agent.get("resolvedTools", [])', source)

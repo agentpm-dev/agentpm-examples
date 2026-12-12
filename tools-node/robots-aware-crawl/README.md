@@ -27,18 +27,20 @@ Research and ingestion agents often need more than a single fetch. This tool pac
 
 ## Local development
 
+Requires Node.js **20 or newer**, pnpm and an APDS-aware AgentPM CLI. Install the repository workspace dependencies with `pnpm install` from the repository root, then run the commands below from this Tool directory.
+
 The source code for this tool can be found [here](https://github.com/agentpm-dev/agentpm-examples/tree/main/tools-node/robots-aware-crawl)
 
 Test:
 
 ```bash
-npm test
+pnpm test
 ```
 
 Build:
 
 ```bash
-npm run build
+pnpm build
 ```
 
 ## Example invocation
@@ -46,3 +48,27 @@ npm run build
 ```bash
 printf '%s' '{"start_urls":["https://example.com/docs"],"max_pages":5,"max_depth":1,"respect_robots":true}' | node dist/index.js
 ```
+
+## Validate and package
+
+From this directory after building `dist/`:
+
+```bash
+agentpm lint --strict
+agentpm lint --strict --apds packaged --package-root .
+agentpm package --strict --machine
+```
+
+The archive includes this README and the declared runtime files. Packaging does
+not publish or execute the Tool.
+
+## Install and run
+
+From a consumer workspace after publication:
+
+```bash
+agentpm install @zack/robots-aware-crawl@0.1.3
+agentpm run @zack/robots-aware-crawl@0.1.3 --input-file input.json
+```
+
+Use input matching the example above. The URL-based Tool makes HTTP requests when explicitly run; use sources you are authorized to access.

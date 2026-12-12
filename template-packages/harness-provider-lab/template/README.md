@@ -18,7 +18,7 @@ This template does not install a published Agent package. `agentpm new` creates 
 
 - `@zack/react-loop@0.1.0`
 - `@zack/agentpm-docs@0.1.1`
-- `@zack/devwork-maintainer-guide@0.1.0`
+- `@zack/devwork-maintainer-guide@0.1.1`
 - `@zack/support-customer-state@0.1.0`
 
 The generated workspace then runs `scripts/configure-agent-bindings.mjs` to bind both Knowledge packages and the Memory package into the `reason` phase. They are intentionally not bound into every phase, so later phases can use the prior phase output instead of repeating provider calls.
@@ -115,3 +115,14 @@ The TUI requires a real interactive terminal. In CI, prefer `agentpm harness --h
 ```bash
 pnpm test
 ```
+
+## Release dependency pins
+
+- `@zack/agentpm-docs@0.1.1`
+- `@zack/devwork-maintainer-guide@0.1.1`
+- `@zack/support-customer-state@0.1.0`
+- `@zack/react-loop@0.1.0`
+
+These are the exact published package versions requested by this Template.
+`agentpm new` installs dependencies and records the resolved workspace; it does
+not execute the suggested commands or configure provider credentials.

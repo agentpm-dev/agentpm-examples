@@ -158,15 +158,21 @@ they do not initialize or save a separate `setup-uv` cache.
 
 ## Prepare a maintained release
 
-The next prepared versions are `summarize-text` **0.1.11** and
-`devwork-copilot` **0.1.10**, which retains its existing pin to
-`@zack/summarize-text@0.1.10`. Both new manifests declare APDS `agentpm / 1.0.0`.
+The published Agent versions are `devwork-copilot` **0.1.11**, `ops-console` **0.1.6**, and `research-console` **0.1.3**. Their actual archives, READMEs, selected graphs and trusted exact-version installs/frozen replay are verified. Their READMEs contain latest-stable Cards; local Markdown previews and all three actual GitHub README Cards are owner-approved. Do not republish these versions or push their release tags again. Preserve existing consumer pins until their separately tested updates.
+
+The current published versions are `summarize-text` **0.1.11** and
+`devwork-copilot` **0.1.11**, which selects
+`@zack/summarize-text@0.1.11`. Both manifests declare APDS `agentpm / 1.0.0`.
 Use CLI **0.1.46** for these authoring checks and set the repository variable
 `AGENTPM_CLI_VERSION` accordingly before tagging. The native example below has
 not been migrated in this change; prepare a new declared version before trying
 to publish it under the current Registry requirements.
-Publish and verify the Tool first, then publish the Agent. Before the Agent
-release, also publish `tools-node/github-issues` **0.1.2**, then
+Those releases and `github-issues` **0.1.2** / `issue-triage-playbook` **0.1.1**
+are already public. Do not push their release tags again. The summarizer and
+triage Skill source archives match their published artifacts; neither needs
+a new version while its packaged content remains unchanged.
+For a future changed release, publish and verify its dependencies first. The
+original Agent release required `tools-node/github-issues` **0.1.2**, then
 `skill-packages/issue-triage-playbook` **0.1.1**, with CLI **0.1.46**; the Agent
 selects that corrected Skill/Tool chain. Use normal signed `agentpm publish`
 for those dependencies; the maintained tag workflow selects only the tagged
@@ -185,8 +191,9 @@ agentpm publish --dry-run --refresh-python
 agentpm lint --strict
 ```
 
-Review and commit the source, version and lock changes, then push a tag matching
-that version. For example, after preparing version `0.1.11`:
+For a genuinely changed package, review and commit its source, unused version
+and lock changes, then push the matching tag. The commands below document the
+completed **0.1.11** Tool release; do not run them for an unchanged package:
 
 ```bash
 git tag summarize-text/v0.1.11
@@ -196,8 +203,9 @@ git push origin summarize-text/v0.1.11
 That command publishes a real version after the environment permits it. Existing
 published versions cannot be replaced; do not tag an unchanged already-published
 version. An Agent release uses `devwork-copilot/v<agent-version>` independently.
-After the Tool workflow's publication and verification jobs pass, release the
-prepared Agent version:
+The following similarly documents the completed **0.1.10** Agent release,
+not a pending publication. Use a new Agent version only when that package's
+own work is prepared and its dependency releases are available:
 
 ```bash
 git tag devwork-copilot/v0.1.10
@@ -268,3 +276,34 @@ tag to the corrected commit; verify those conditions before replacing the tag.
 Never move a tag for an already-published version. Alternatively prepare a new
 package version and matching tag. This applies to action cleanup errors such as
 `setup-uv` trying to save a cache in a job that never used uv.
+
+## Published Template versions
+
+Seven Template versions are now published and verified:
+`cli-automation-worker@0.1.1`, `harness-minimal-agent@0.1.2`,
+`harness-provider-lab@0.1.2`, `mcp-tool-server@0.1.1`,
+`research-assistant-node@0.1.2`, `support-assistant-workspace@0.1.9` and
+`triage-worker-python@0.1.4`.
+Support’s published archive matches the final retry build and selects the
+verified sentiment Tool repair. Its original version/digest and old frozen graph
+remain intact. Do not publish the earlier held build or republish any of these
+versions.
+
+For a future approved release, publish the tested `package-build.json` with its sibling archive using
+`agentpm publish --namespace zack --strict --sign --build <descriptor>`.
+Keep the tested descriptor together with its exact archive and verification
+results. Do not republish these seven versions. Their actual archive/README hashes, public
+generation, strict lint, tests, trusted installs and frozen replay pass on both
+CLI builds. No Template tags or Registry publication were performed by the
+builder. Old versions and existing consumer pins are preserved.
+
+The owner-published `sentiment-analysis@0.1.6` repair passes independent Registry,
+archive/README and genuine trusted install/frozen/runtime checks. Do not republish
+it. The support Template now selects this verified Tool in its local reviewer;
+its published retry build replaces the earlier held archive.
+
+Retain the exact tested descriptor and archive for each release.
+
+Republishing a Template does not update existing generated apps. Update each
+consumer’s authored requests, run `agentpm install`, and verify its tests and
+SDK usage. Keep historical package versions and their artifacts unchanged.

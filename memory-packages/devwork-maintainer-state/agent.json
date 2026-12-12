@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "description": "Workflow-oriented Memory Blueprint for maintainer preferences, active work threads, and follow-up notes across repository review sessions.",
   "kind": "memory",
   "license": {
@@ -35,55 +35,35 @@
       "maintainer_profile": {
         "description": "The current durable maintainer profile for triage and review preferences.",
         "model": "document",
-        "record_types": [
-          "maintainer_preference"
-        ],
+        "record_types": ["maintainer_preference"],
         "retrieval": {
-          "modes": [
-            "key",
-            "semantic"
-          ]
+          "modes": ["key", "semantic"]
         },
         "retention": {
           "on_expire": "archive",
           "ttl": "P365D"
         },
-        "scope": [
-          "user"
-        ]
+        "scope": ["user"]
       },
       "active_work_threads": {
         "description": "Current active maintainer threads for one repository.",
         "model": "collection",
-        "record_types": [
-          "work_thread"
-        ],
+        "record_types": ["work_thread"],
         "retrieval": {
-          "modes": [
-            "filter",
-            "semantic"
-          ]
+          "modes": ["filter", "semantic"]
         },
         "retention": {
           "on_expire": "archive",
           "ttl": "P90D"
         },
-        "scope": [
-          "user",
-          "repository"
-        ]
+        "scope": ["user", "repository"]
       },
       "follow_up_notes": {
         "description": "Small maintainer notes that should survive across review sessions until acted on.",
         "model": "collection",
-        "record_types": [
-          "follow_up_note"
-        ],
+        "record_types": ["follow_up_note"],
         "retrieval": {
-          "modes": [
-            "filter",
-            "semantic"
-          ]
+          "modes": ["filter", "semantic"]
         },
         "retention": {
           "on_expire": "delete",
@@ -95,10 +75,7 @@
         "constraints": {
           "append_only": true
         },
-        "scope": [
-          "user",
-          "repository"
-        ]
+        "scope": ["user", "repository"]
       }
     },
     "operations": {
@@ -166,5 +143,9 @@
   },
   "name": "devwork-maintainer-state",
   "readme": "README.md",
-  "version": "0.1.0"
+  "version": "0.1.1",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  }
 }

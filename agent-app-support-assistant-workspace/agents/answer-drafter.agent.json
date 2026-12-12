@@ -6,11 +6,16 @@
   "tools": [
     {
       "name": "@zack/translate-text",
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ],
   "skills": [],
   "knowledge": [],
   "memory": [],
-  "profiles": []
+  "profiles": [],
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  }
 }
