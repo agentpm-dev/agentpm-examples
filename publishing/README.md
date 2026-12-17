@@ -25,6 +25,10 @@ final publication as any other required target. The installer verifies the CLI
 release checksum before extracting Unix `.tar.gz` or Windows `.zip` assets,
 then adds the native executable directory to PATH.
 
+The native example's current source is **0.1.1**, with an explicit APDS 1.0.0
+declaration and pinned schema URL. It is prepared for a future publication;
+the already-published 0.1.0 release and its historical tag remain unchanged.
+
 ## Setup
 
 Use released CLI **0.1.46** or a later compatible version supporting
