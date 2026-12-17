@@ -31,7 +31,7 @@ the already-published 0.1.0 release and its historical tag remain unchanged.
 
 ## Setup
 
-Use released CLI **0.1.46** or a later compatible version supporting
+Use released CLI **0.1.48** (the tested version) or a later compatible version supporting
 `agentpm package`, `publish --build` and `--key-file`. CLI 0.1.40 predates these
 commands; 0.1.42 also verifies the original `agentpm.tool.signature.v1` author
 signatures used by historical dependencies such as `github-issues@0.1.1`.
@@ -56,7 +56,7 @@ Go to **Settings → Secrets and variables → Actions → Variables**, then use
 
 | Name                   | Production example value                                  |
 | ---------------------- | --------------------------------------------------------- |
-| `AGENTPM_CLI_VERSION`  | `0.1.46` (no leading `v`)                                 |
+| `AGENTPM_CLI_VERSION`  | `0.1.48` (no leading `v`)                                 |
 | `AGENTPM_NAMESPACE`    | `zack` (no leading `@`; use your own namespace in a fork) |
 | `AGENTPM_REGISTRY_URL` | `https://api.agentpackagemanager.com`                     |
 
@@ -167,10 +167,10 @@ The published Agent versions are `devwork-copilot` **0.1.11**, `ops-console` **0
 The current published versions are `summarize-text` **0.1.11** and
 `devwork-copilot` **0.1.11**, which selects
 `@zack/summarize-text@0.1.11`. Both manifests declare APDS `agentpm / 1.0.0`.
-Use CLI **0.1.46** for these authoring checks and set the repository variable
-`AGENTPM_CLI_VERSION` accordingly before tagging. The native example below has
-not been migrated in this change; prepare a new declared version before trying
-to publish it under the current Registry requirements.
+Use CLI **0.1.48** for these authoring checks and set the repository variable
+`AGENTPM_CLI_VERSION` accordingly before tagging. The native example source now
+declares APDS 1.0.0 at **0.1.1** and is prepared for a future publication; its
+already-published 0.1.0 version remains unchanged.
 Those releases and `github-issues` **0.1.2** / `issue-triage-playbook` **0.1.1**
 are already public. Do not push their release tags again. The summarizer and
 triage Skill source archives match their published artifacts; neither needs
@@ -181,7 +181,7 @@ original Agent release required `tools-node/github-issues` **0.1.2**, then
 selects that corrected Skill/Tool chain. Use normal signed `agentpm publish`
 for those dependencies; the maintained tag workflow selects only the tagged
 Agent or summarizer, not its dependencies. The native example
-starts at **0.1.0** and can be published independently after its source is merged.
+can publish its prepared **0.1.1** independently after its corrected source is merged.
 Existing consumer workspace locks are updated by a real install after
 publication, not by substituting version strings in their installed records.
 
