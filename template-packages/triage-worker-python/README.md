@@ -12,7 +12,7 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.4** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+Version **0.1.6** generates apps with SDK **0.1.17+** and requires AgentPM CLI
 **0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Runtime story
@@ -59,7 +59,7 @@ This template currently uses:
 This template intentionally demonstrates both dependency paths:
 
 - published agent root:
-  - `@zack/ops-console@0.1.6`
+  - `@zack/ops-console@0.1.7`
 - extra direct tool:
   - `@zack/summarize-text@0.1.11`
 
@@ -87,13 +87,13 @@ agentpm new . ../triage-worker-python-test --var worker_label="Local Triage Work
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/triage-worker-python@0.1.4 my-triage-app --var worker_label="Local Triage Worker"
+agentpm new @zack/triage-worker-python@0.1.6 my-triage-app --var worker_label="Local Triage Worker"
 ```
 
 ## Release dependency pins
 
 - `@zack/summarize-text@0.1.11`
-- `@zack/ops-console@0.1.6`
+- `@zack/ops-console@0.1.7`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does
@@ -102,3 +102,7 @@ not execute the suggested commands or configure provider credentials.
 This Template declares APDS `agentpm / 1.0.0`. Generated root and packaged local
 Agent definitions retain their own identities; scaffolding does not make them
 Runner-ready. Existing generated projects are updated separately.
+
+## Tool credential availability
+
+The generated app skips Tools that the SDK reports as missing required environment variables, so local-only tasks do not require Slack or GitHub credentials. The startup message identifies unavailable Tools; configure the required variable and restart when you need that integration.

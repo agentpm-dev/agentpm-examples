@@ -13,12 +13,12 @@
   ],
   "loop": {
     "name": "@zack/react-loop",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "memory": [
     {
       "name": "@zack/support-customer-state",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "name": "app-harness-provider-lab",

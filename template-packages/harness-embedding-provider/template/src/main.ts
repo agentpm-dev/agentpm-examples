@@ -1,10 +1,12 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import {
   HarnessClient,
   type EmbeddingProviderRequest,
   type HarnessEvent,
   type HarnessJsonValue,
 } from '@agentpm/sdk';
+
+dotenv.config({ path: '.env.local' });
 
 const EMBEDDING_PROVIDER_ID = 'local-openai-embeddings';
 const EMBEDDING_PROVIDER = 'openai';
@@ -16,7 +18,10 @@ const cwd = process.cwd();
 const args = process.argv.slice(2);
 const preflightOnly = args.includes('--preflight-only');
 const prompt =
-  args.filter((arg) => arg !== '--preflight-only').join(' ').trim() ||
+  args
+    .filter((arg) => arg !== '--preflight-only')
+    .join(' ')
+    .trim() ||
   'Use the AgentPM docs Knowledge package to explain how Harness SDK-hosted providers work.';
 const agentpmPath = process.env.AGENTPM || 'agentpm';
 const userScope = process.env.SDK_HOST_USER || '{{ default_user_scope }}';
@@ -105,7 +110,9 @@ try {
     });
 
     const report = result.report as Record<string, HarnessJsonValue> | undefined;
-    console.log(`Run terminal status: ${String(result.status ?? report?.terminal_status ?? 'unknown')}`);
+    console.log(
+      `Run terminal status: ${String(result.status ?? report?.terminal_status ?? 'unknown')}`,
+    );
     console.log(`Embedding requests: ${embeddingRequests}`);
     console.log(`Knowledge events: ${knowledgeEvents}`);
     console.log(`Approvals: ${approvals}`);

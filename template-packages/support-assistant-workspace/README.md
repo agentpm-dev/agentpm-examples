@@ -17,7 +17,7 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.9** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+Version **0.1.10** generates apps with SDK **0.1.17+** and requires AgentPM CLI
 **0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Workspace shape
@@ -37,15 +37,15 @@ The generated project includes:
 This template intentionally combines:
 
 - a published Loop package:
-  - `@zack/support-escalation-loop@0.1.0`
+  - `@zack/support-escalation-loop@0.1.1`
 - a published Knowledge package:
-  - `@zack/support-response-handbook@0.1.0`
+  - `@zack/support-response-handbook@0.1.1`
 - a published Memory Blueprint package:
-  - `@zack/support-customer-state@0.1.0`
+  - `@zack/support-customer-state@0.1.1`
 - a published Instruction Profile package:
-  - `@zack/support-response-style@0.1.0`
+  - `@zack/support-response-style@0.1.1`
 - a published agent root:
-  - `@zack/ops-console@0.1.6`
+  - `@zack/ops-console@0.1.7`
 - local generated agents:
   - `answer-drafter`
   - `escalation-reviewer`
@@ -82,17 +82,17 @@ agentpm new . ../support-assistant-workspace-test --var workspace_label="Support
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/support-assistant-workspace@0.1.9 my-support-workspace --var workspace_label="Support Workspace"
+agentpm new @zack/support-assistant-workspace@0.1.10 my-support-workspace --var workspace_label="Support Workspace"
 ```
 
 ## Release dependency pins
 
 - `@zack/summarize-text@0.1.11`
-- `@zack/support-response-handbook@0.1.0`
-- `@zack/support-customer-state@0.1.0`
-- `@zack/support-escalation-loop@0.1.0`
-- `@zack/support-response-style@0.1.0`
-- `@zack/ops-console@0.1.6`
+- `@zack/support-response-handbook@0.1.1`
+- `@zack/support-customer-state@0.1.1`
+- `@zack/support-escalation-loop@0.1.1`
+- `@zack/support-response-style@0.1.1`
+- `@zack/ops-console@0.1.7`
 
 The packaged local Agent definitions also select:
 

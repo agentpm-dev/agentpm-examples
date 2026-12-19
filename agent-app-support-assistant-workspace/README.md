@@ -161,11 +161,11 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
-- `@zack/support-response-handbook@0.1.0`
-- `@zack/support-customer-state@0.1.0`
-- `@zack/support-escalation-loop@0.1.0`
-- `@zack/support-response-style@0.1.0`
+- `@zack/support-response-handbook@0.1.1`
+- `@zack/support-customer-state@0.1.1`
+- `@zack/support-escalation-loop@0.1.1`
+- `@zack/support-response-style@0.1.1`
 - `@zack/summarize-text@0.1.11`
-- `@zack/ops-console@0.1.6`
+- `@zack/ops-console@0.1.7`
 - `@zack/sentiment-analysis@0.1.6`
 - `@zack/translate-text@0.1.5`

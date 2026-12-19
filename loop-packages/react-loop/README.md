@@ -1,5 +1,7 @@
 # react-loop
 
+Version **0.1.1** declares APDS **agentpm / 1.0.0**.
+
 `react-loop` is a publishable AgentPM Loop package for the established ReAct-style orchestration pattern: reason, act, reflect, and iterate.
 
 It packages a portable control-flow contract for a broadly reusable loop:
@@ -12,11 +14,13 @@ It packages a portable control-flow contract for a broadly reusable loop:
 The goal is to show that a Loop can capture a widely used agent-control pattern without embedding runtime code, provider behavior, or any one domain's execution model.
 
 Use it for:
+
 - research agents that reason over context before fetching more evidence
 - operations agents that need a think -> act -> inspect cycle
 - standalone seeding of a public Loop pattern that multiple agents could reuse without being tied to one domain story
 
 The package includes:
+
 - [agent.json](agent.json)
 - [README.md](README.md)
 

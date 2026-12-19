@@ -19,7 +19,7 @@ images and CI jobs that run this app.
 
 ## Package shape
 
-This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace, and that local Agent depends on the published `@zack/react-loop@0.1.0` Loop.
+This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace, and that local Agent depends on the published `@zack/react-loop@0.1.1` Loop.
 
 The bindings in `agentpm.harness.json` are runtime-service bindings:
 
@@ -40,6 +40,12 @@ That is the intended SDK-host shape: local Agent, published Loop, app-hosted Har
 - Ctrl+C cancellation through `cancel_run()`
 
 ## Setup
+
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
 
 ```bash
 cp .env.local.example .env.local
@@ -92,5 +98,5 @@ The TUI requires a real interactive terminal. In CI, prefer this SDK machine app
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -p 'test_*.py'
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```

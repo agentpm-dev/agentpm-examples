@@ -19,9 +19,9 @@ Template source:
 
 This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace. That local Agent depends on:
 
-- `@zack/react-loop@0.1.0`
-- `@zack/csv-query@0.1.4`
-- `@zack/json-transform@0.1.1`
+- `@zack/react-loop@0.1.1`
+- `@zack/csv-query@0.1.5`
+- `@zack/json-transform@0.1.2`
 
 `scripts/configure-agent-bindings.mjs` adds this outward MCP export binding to the generated root Agent:
 
@@ -39,6 +39,12 @@ Harness-managed MCP exports use that `bindings.mcp` surface.
 - `Authorization` header projected from `MCP_BRIDGE_AUTHORIZATION`
 
 ## Setup
+
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
 
 ```bash
 cp .env.local.example .env.local

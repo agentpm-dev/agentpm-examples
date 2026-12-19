@@ -21,10 +21,10 @@ load_dotenv(ROOT / ".env.local", override=False)
 WORKSPACE_LABEL = "zack-workspace"
 SAMPLE_THREAD_PATH = ROOT / "sample-inputs/support-thread.md"
 SUMMARY_SPEC = "@zack/summarize-text@0.1.11"
-SUPPORT_ESCALATION_LOOP_SPEC = "@zack/support-escalation-loop@0.1.0"
-SUPPORT_HANDBOOK_SPEC = "@zack/support-response-handbook@0.1.0"
-SUPPORT_CUSTOMER_STATE_SPEC = "@zack/support-customer-state@0.1.0"
-SUPPORT_RESPONSE_STYLE_SPEC = "@zack/support-response-style@0.1.0"
+SUPPORT_ESCALATION_LOOP_SPEC = "@zack/support-escalation-loop@0.1.1"
+SUPPORT_HANDBOOK_SPEC = "@zack/support-response-handbook@0.1.1"
+SUPPORT_CUSTOMER_STATE_SPEC = "@zack/support-customer-state@0.1.1"
+SUPPORT_RESPONSE_STYLE_SPEC = "@zack/support-response-style@0.1.1"
 
 
 def collect_string_env() -> dict[str, str]:

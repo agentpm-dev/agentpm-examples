@@ -101,8 +101,12 @@ uv run python -m unittest discover -s tests -p 'test_*.py'
 ## Release dependency pins
 
 - `@zack/summarize-text@0.1.11`
-- `@zack/ops-console@0.1.6`
+- `@zack/ops-console@0.1.7`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does
 not execute the suggested commands or configure provider credentials.
+
+## Available Tools
+
+Tools that the SDK reports as missing required environment variables are skipped with a startup message. Local-only work can still use the configured Tools; configure the required variable and restart when you need the unavailable integration. Other loading errors are reported normally.
