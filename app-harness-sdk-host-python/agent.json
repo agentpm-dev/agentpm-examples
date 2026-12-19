@@ -4,7 +4,7 @@
   "knowledge": [],
   "loop": {
     "name": "@zack/react-loop",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "memory": [],
   "name": "app-harness-sdk-host-python",

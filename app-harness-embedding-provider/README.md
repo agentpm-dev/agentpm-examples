@@ -26,7 +26,7 @@ images and CI jobs that run this app.
 
 This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace. That local Agent depends on:
 
-- `@zack/react-loop@0.1.0`
+- `@zack/react-loop@0.1.1`
 - `@zack/agentpm-docs@0.1.1`
 
 The binding in `agentpm.harness.json` is a standalone runtime-service binding:
@@ -82,6 +82,14 @@ Configure the local Agent bindings once:
 
 ```bash
 pnpm setup:bindings
+```
+
+For standalone CLI or TUI use, load the credential into the same terminal first (Bash):
+
+```bash
+set -a
+source .env.local
+set +a
 ```
 
 Start with standalone preflight:

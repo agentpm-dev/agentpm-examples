@@ -1,8 +1,12 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
   "kind": "template",
   "name": "harness-sdk-host-node",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Node SDK starter that runs AgentPM Harness through a hosted model, Hook, and approval controller.",
   "template": {
     "display_name": "Harness SDK Host Node",
@@ -33,7 +37,7 @@
     "dependencies": {
       "tools": [],
       "agents": [],
-      "loop": "@zack/react-loop@0.1.0"
+      "loop": "@zack/react-loop@0.1.1"
     },
     "entrypoints": [
       {

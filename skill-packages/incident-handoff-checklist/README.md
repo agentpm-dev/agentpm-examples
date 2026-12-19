@@ -1,10 +1,13 @@
 # incident-handoff-checklist
 
+Version **0.1.1** declares APDS **agentpm / 1.0.0**.
+
 `incident-handoff-checklist` is a publishable AgentPM Skill package for operational handoffs.
 
 It is intentionally procedural-only. The point of this package is to show that a Skill can capture reusable know-how even when there is no tool to execute.
 
 Use it for:
+
 - incident status handoffs between teammates or shifts
 - drafting a concise operational update before paging in another team
 - making sure ownership, next step, and risk are explicit before an agent stops

@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "agent",
   "name": "ops-console",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Operations assistant for incident assessment, execution, and review workflows, with packaged continuity memory, incident-response orchestration, and durable incident-operator communication style.",
-  "loop": "@zack/incident-response-loop@0.1.0",
+  "loop": "@zack/incident-response-loop@0.1.1",
   "tools": [
     {
       "name": "@zack/csv-query",
@@ -18,7 +18,7 @@
   "skills": [
     {
       "name": "@zack/incident-handoff-checklist",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "@zack/slack-status-update",
@@ -32,13 +32,13 @@
   "memory": [
     {
       "name": "@zack/conversation-continuity",
-      "version": "0.1.0"
+      "version": "0.1.2"
     }
   ],
   "profiles": [
     {
       "name": "@zack/incident-operator-style",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "bindings": {

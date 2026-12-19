@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-11T03:32:55.997885Z",
+  "generated": "2026-12-19T02:48:03.521230Z",
   "lockfile_version": 4,
   "packages": {
-    "agent:@zack/ops-console@0.1.6": {
-      "integrity": "0d98c80c0baf6e05aaa59ca07b40531068817141937ac7eedd24ccadea9cbc6f",
+    "agent:@zack/ops-console@0.1.7": {
+      "integrity": "309ab1e611fffb232c70c8c839e4da48f54ff7a636673d1bbfdbf9d046119cd9",
       "kind": "agent",
       "name": "@zack/ops-console",
       "standard": {
@@ -11,51 +11,51 @@
         "version": "1.0.0"
       },
       "standard_origin": "declared",
-      "version": "0.1.6"
+      "version": "0.1.7"
     },
-    "loop:@zack/incident-response-loop@0.1.0": {
-      "integrity": "6cd577ed037448479e8bfeb95fa592b3462f358a74c9dd8d88ad170287b5c9ec",
+    "loop:@zack/incident-response-loop@0.1.1": {
+      "integrity": "8456f32ffd8324e920f92c02fef89937a9964e13fa8ff8f310a908dd2d58a179",
       "kind": "loop",
       "name": "@zack/incident-response-loop",
       "standard": {
         "id": "agentpm",
         "version": "1.0.0"
       },
-      "standard_origin": "legacy_inferred",
-      "version": "0.1.0"
+      "standard_origin": "declared",
+      "version": "0.1.1"
     },
-    "memory:@zack/conversation-continuity@0.1.0": {
-      "integrity": "2c99b4616e436c76a04c98ba9ba069a11e80bd705649936c6920320e0a6e3be3",
+    "memory:@zack/conversation-continuity@0.1.2": {
+      "integrity": "d62d370c00c2c54b5996dadcbcd90e5aab0709786b942b368ff9a57d78cc8972",
       "kind": "memory",
       "name": "@zack/conversation-continuity",
       "standard": {
         "id": "agentpm",
         "version": "1.0.0"
       },
-      "standard_origin": "legacy_inferred",
-      "version": "0.1.0"
+      "standard_origin": "declared",
+      "version": "0.1.2"
     },
-    "profile:@zack/incident-operator-style@0.1.0": {
-      "integrity": "a13f0ff2d07b930ba2de351ca68a3aab63bceeb240acbcdc0a564769e4e8acb4",
+    "profile:@zack/incident-operator-style@0.1.1": {
+      "integrity": "0d413ad13c7d6e21f92a664c4a1dd189702912d141646e05a3a1219031ac2660",
       "kind": "profile",
       "name": "@zack/incident-operator-style",
       "standard": {
         "id": "agentpm",
         "version": "1.0.0"
       },
-      "standard_origin": "legacy_inferred",
-      "version": "0.1.0"
+      "standard_origin": "declared",
+      "version": "0.1.1"
     },
-    "skill:@zack/incident-handoff-checklist@0.1.0": {
-      "integrity": "71de39e72cb8ffa536da12b68ca544616645f6c7560da18abe3114e731c28f68",
+    "skill:@zack/incident-handoff-checklist@0.1.1": {
+      "integrity": "319bdf0818360d274734a113e9e8819bd281afe7b47c952e9d7ed765a188571a",
       "kind": "skill",
       "name": "@zack/incident-handoff-checklist",
       "standard": {
         "id": "agentpm",
         "version": "1.0.0"
       },
-      "standard_origin": "legacy_inferred",
-      "version": "0.1.0"
+      "standard_origin": "declared",
+      "version": "0.1.1"
     },
     "skill:@zack/issue-triage-playbook@0.1.1": {
       "integrity": "0e9b9665182101f6f96ffdd03c7c7977725f3cab31acd3815668832bdef66959",
@@ -387,16 +387,16 @@
     }
   },
   "roots": {
-    "agent:@zack/ops-console@0.1.6": {
-      "loop": "loop:@zack/incident-response-loop@0.1.0",
+    "agent:@zack/ops-console@0.1.7": {
+      "loop": "loop:@zack/incident-response-loop@0.1.1",
       "memory": [
-        "memory:@zack/conversation-continuity@0.1.0"
+        "memory:@zack/conversation-continuity@0.1.2"
       ],
       "profiles": [
-        "profile:@zack/incident-operator-style@0.1.0"
+        "profile:@zack/incident-operator-style@0.1.1"
       ],
       "skills": [
-        "skill:@zack/incident-handoff-checklist@0.1.0",
+        "skill:@zack/incident-handoff-checklist@0.1.1",
         "skill:@zack/slack-status-update@0.1.1",
         "skill:@zack/issue-triage-playbook@0.1.1"
       ],

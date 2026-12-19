@@ -22,10 +22,10 @@ Template source:
 
 This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace. That local Agent depends on:
 
-- `@zack/react-loop@0.1.0`
+- `@zack/react-loop@0.1.1`
 - `@zack/agentpm-docs@0.1.1`
 - `@zack/devwork-maintainer-guide@0.1.1`
-- `@zack/support-customer-state@0.1.0`
+- `@zack/support-customer-state@0.1.1`
 
 The generated workspace then runs `scripts/configure-agent-bindings.mjs` to bind both Knowledge packages and the Memory package into the `reason` phase. They are intentionally not bound into every phase, so later phases can use the prior phase output instead of repeating provider calls.
 
@@ -64,6 +64,8 @@ Useful optional values:
 The model process is deterministic, but the complete example also configures an OpenAI embedding process. Its full Knowledge workflow needs `OPENAI_API_KEY` and can incur embedding charges. The local tests use controlled fixtures and do not verify a live model or backend.
 
 ## First Run
+
+The model is deterministic, but the embedding process uses OpenAI. Set `OPENAI_API_KEY` in `.env.local`; embedding requests may incur charges. Preflight does not necessarily exercise an embedding request.
 
 Check readiness:
 
@@ -154,5 +156,5 @@ Authored package requests (the CLI-generated lock records the complete resolved 
 
 - `@zack/agentpm-docs@0.1.1`
 - `@zack/devwork-maintainer-guide@0.1.1`
-- `@zack/react-loop@0.1.0`
-- `@zack/support-customer-state@0.1.0`
+- `@zack/react-loop@0.1.1`
+- `@zack/support-customer-state@0.1.1`

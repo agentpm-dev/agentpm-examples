@@ -144,4 +144,8 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
 - `@zack/summarize-text@0.1.11`
-- `@zack/ops-console@0.1.6`
+- `@zack/ops-console@0.1.7`
+
+## Available Tools
+
+Tools that the SDK reports as missing required environment variables are skipped with a startup message. Local-only work can still use the configured Tools; configure the required variable and restart when you need the unavailable integration. Other loading errors are reported normally.
