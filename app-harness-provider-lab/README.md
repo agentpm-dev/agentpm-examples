@@ -41,6 +41,12 @@ The generated workspace then runs `scripts/configure-agent-bindings.mjs` to bind
 
 ## Setup
 
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
+
 ```bash
 cp .env.local.example .env.local
 pnpm install
@@ -54,6 +60,8 @@ Useful optional values:
 - `AGENTPM=/path/to/agentpm` to run a locally built CLI in the package scripts
 - `OPENAI_EMBEDDING_BASE_URL=https://api.openai.com/v1` to point at an OpenAI-compatible embedding endpoint
 - `PROVIDER_LAB_MODEL_ID`, `PROVIDER_LAB_KNOWLEDGE_RUNTIME_ID`, and `PROVIDER_LAB_MEMORY_RUNTIME_ID` to relabel the reference services
+
+The model process is deterministic, but the complete example also configures an OpenAI embedding process. Its full Knowledge workflow needs `OPENAI_API_KEY` and can incur embedding charges. The local tests use controlled fixtures and do not verify a live model or backend.
 
 ## First Run
 

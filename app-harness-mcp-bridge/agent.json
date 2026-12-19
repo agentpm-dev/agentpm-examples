@@ -13,11 +13,11 @@
   "tools": [
     {
       "name": "@zack/csv-query",
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     {
       "name": "@zack/json-transform",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ],
   "version": "0.1.0",
@@ -25,11 +25,13 @@
     "mcp": [
       {
         "id": "authored-tools",
-        "tools": [
-          "@zack/csv-query",
-          "@zack/json-transform"
-        ]
+        "tools": ["@zack/csv-query", "@zack/json-transform"]
       }
     ]
+  },
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

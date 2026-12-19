@@ -40,6 +40,12 @@ Harness-managed MCP exports use that `bindings.mcp` surface.
 
 ## Setup
 
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
+
 ```bash
 cp .env.local.example .env.local
 pnpm install

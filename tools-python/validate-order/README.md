@@ -5,7 +5,7 @@ the native `pydantic-core` wheel. This demonstrates the full Python dependency
 flow: author development, portable resolution, installation and execution.
 It uses no API key, LLM or external service at runtime.
 
-Use AgentPM CLI **0.1.43+** for managed consumer environments. It is source code for a publishable Tool, not a claim
+The source declares APDS **agentpm / 1.0.0**. Use AgentPM CLI **0.1.43+** for managed consumer environments. It is source code for a publishable Tool, not a claim
 that `validate-order` is already published in any particular namespace.
 
 ## Develop the Tool

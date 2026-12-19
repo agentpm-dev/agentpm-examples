@@ -41,6 +41,12 @@ That is the intended SDK-host shape: local Agent, published Loop, app-hosted Har
 
 ## Setup
 
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
+
 ```bash
 cp .env.local.example .env.local
 pnpm install
