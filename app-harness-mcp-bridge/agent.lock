@@ -1,33 +1,53 @@
 {
-  "generated": "2026-09-28T00:44:21.788240Z",
-  "lockfile_version": 3,
+  "generated": "2026-12-19T02:48:08.948110Z",
+  "lockfile_version": 4,
   "packages": {
-    "loop:@zack/react-loop@0.1.0": {
-      "integrity": "6f5b639b35a617c3a9cea3195da89c616df94766c897b28b1ecf62679b44d828",
+    "loop:@zack/react-loop@0.1.1": {
+      "integrity": "4ad7fa769f10495a52311abbaa80cdced0a4a18a962d0bf2824af0fd91964533",
       "kind": "loop",
       "name": "@zack/react-loop",
-      "version": "0.1.0"
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
+      "version": "0.1.1"
     },
-    "tool:@zack/csv-query@0.1.4": {
-      "integrity": "908e9f963a91d7ce24d61f6c7c5e339d36a658f2c7e806589cfbc01b45f760c2",
+    "tool:@zack/csv-query@0.1.5": {
+      "integrity": "0c489fcefcdd5d515ecca4dfa5893aecccbf9868511864f7a4edaec5f8be061b",
       "kind": "tool",
       "name": "@zack/csv-query",
-      "version": "0.1.4"
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
+      "version": "0.1.5"
     },
-    "tool:@zack/json-transform@0.1.1": {
-      "integrity": "9307c32f2b7effa1109aec15c728932d835c4fdb86a98f5efbe4e325a8acf50a",
+    "tool:@zack/json-transform@0.1.2": {
+      "integrity": "d0fa4259e030a80f55a2a560c8eef7feb9c35fa51669996c6d67cb5560e3447b",
       "kind": "tool",
       "name": "@zack/json-transform",
-      "version": "0.1.1"
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
+      "version": "0.1.2"
     }
   },
   "roots": {
     "local:agent": {
-      "loop": "loop:@zack/react-loop@0.1.0",
+      "loop": "loop:@zack/react-loop@0.1.1",
       "name": "app-harness-mcp-bridge",
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
       "tools": [
-        "tool:@zack/csv-query@0.1.4",
-        "tool:@zack/json-transform@0.1.1"
+        "tool:@zack/csv-query@0.1.5",
+        "tool:@zack/json-transform@0.1.2"
       ],
       "version": "0.1.0"
     }

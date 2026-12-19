@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "tool",
   "name": "validate-order",
   "version": "0.1.1",
@@ -46,5 +46,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

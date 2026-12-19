@@ -1,12 +1,16 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { HarnessClient, type HarnessEvent, type HarnessJsonValue } from '@agentpm/sdk';
+
+dotenv.config({ path: '.env.local' });
 
 const cwd = process.cwd();
 const args = process.argv.slice(2);
 const preflightOnly = args.includes('--preflight-only');
 const prompt =
-  args.filter((arg) => arg !== '--preflight-only').join(' ').trim() ||
-  'Use the SDK-hosted Harness example to inspect this generated workspace.';
+  args
+    .filter((arg) => arg !== '--preflight-only')
+    .join(' ')
+    .trim() || 'Use the SDK-hosted Harness example to inspect this generated workspace.';
 const agentpmPath = process.env.AGENTPM || 'agentpm';
 const userScope = process.env.SDK_HOST_USER || '{{ default_user_scope }}';
 
@@ -117,7 +121,9 @@ try {
     });
 
     const report = result.report as Record<string, HarnessJsonValue> | undefined;
-    console.log(`Run terminal status: ${String(result.status ?? report?.terminal_status ?? 'unknown')}`);
+    console.log(
+      `Run terminal status: ${String(result.status ?? report?.terminal_status ?? 'unknown')}`,
+    );
     console.log(`Callbacks: ${callbacks.join(', ') || 'none'}`);
     console.log(`Model calls: ${modelCalls}`);
     console.log(`Report returned: ${report ? 'yes' : 'no'}`);

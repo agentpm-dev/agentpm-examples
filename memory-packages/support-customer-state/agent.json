@@ -1,5 +1,9 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
   "description": "Simple support-facing Memory Blueprint for one durable customer state document with light lifecycle policy.",
   "kind": "memory",
   "license": {
@@ -22,21 +26,15 @@
       "customer_state": {
         "description": "The current durable support state for one customer.",
         "model": "document",
-        "record_types": [
-          "customer_state"
-        ],
+        "record_types": ["customer_state"],
         "retrieval": {
-          "modes": [
-            "key"
-          ]
+          "modes": ["key"]
         },
         "retention": {
           "on_expire": "delete",
           "ttl": "P365D"
         },
-        "scope": [
-          "user"
-        ]
+        "scope": ["user"]
       }
     },
     "operations": {
@@ -77,5 +75,5 @@
   },
   "name": "support-customer-state",
   "readme": "README.md",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

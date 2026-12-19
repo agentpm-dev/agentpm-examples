@@ -3,7 +3,7 @@ import { serve } from './service-io.mjs';
 
 const RUNTIME_ID = 'reference-memory';
 const PACKAGE = '@zack/support-customer-state';
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 const records = new Map();
 const operationStates = new Map();
@@ -103,12 +103,16 @@ function read(request) {
   }
   if (request.mode === 'filter') {
     for (const [path, expected] of Object.entries(request.filter || {})) {
-      matches = matches.filter((record) => contentMatchesFilterPath(record.content, path, expected));
+      matches = matches.filter((record) =>
+        contentMatchesFilterPath(record.content, path, expected),
+      );
     }
   }
   if (request.mode === 'full_text' && request.query) {
     const query = String(request.query).toLowerCase();
-    matches = matches.filter((record) => JSON.stringify(record.content).toLowerCase().includes(query));
+    matches = matches.filter((record) =>
+      JSON.stringify(record.content).toLowerCase().includes(query),
+    );
   }
   if (request.limit) matches = matches.slice(0, request.limit);
 
@@ -167,7 +171,7 @@ function write(request) {
     ordinal:
       request.space_model === 'sequence' && !existing
         ? allocateOrdinal(request, scopeJson)
-        : existing?.ordinal ?? null,
+        : (existing?.ordinal ?? null),
   };
   records.set(id, record);
 
@@ -245,7 +249,9 @@ function unwrapRequest(payload) {
 
 function stableScopeJson(scope) {
   return JSON.stringify(
-    Object.fromEntries(Object.entries(scope || {}).sort(([left], [right]) => left.localeCompare(right))),
+    Object.fromEntries(
+      Object.entries(scope || {}).sort(([left], [right]) => left.localeCompare(right)),
+    ),
   );
 }
 
@@ -256,7 +262,8 @@ function scopeHash(scopeJson) {
 function contentMatchesFilterPath(value, path, expected) {
   const segments = Array.isArray(path) ? path : String(path).split('.');
   if (segments.length === 0 && JSON.stringify(value) === JSON.stringify(expected)) return true;
-  if (Array.isArray(value)) return value.some((entry) => contentMatchesFilterPath(entry, segments, expected));
+  if (Array.isArray(value))
+    return value.some((entry) => contentMatchesFilterPath(entry, segments, expected));
   if (value && typeof value === 'object' && segments.length > 0) {
     const [head, ...tail] = segments;
     return Object.hasOwn(value, head) && contentMatchesFilterPath(value[head], tail, expected);

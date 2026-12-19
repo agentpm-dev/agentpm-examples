@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +13,7 @@ from pydantic.fields import PydanticUndefined
 
 JsonValue = Any
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_SPEC = "@zack/ops-console@0.1.6"
+AGENT_SPEC = "@zack/ops-console@0.1.7"
 EXTRA_TOOL_NAME = "@zack/summarize-text"
 
 
@@ -190,6 +191,16 @@ def _wrap_loaded_tool(
     )
 
 
+def _load_configured_tool(spec: str, env: dict[str, str]) -> dict[str, Any] | None:
+    try:
+        return load(spec, with_meta=True, env=env)
+    except ValueError as error:
+        if not str(error).startswith("Missing environment variable: "):
+            raise
+        print(f"Skipping unavailable Tool {spec}: {error}", file=sys.stderr)
+        return None
+
+
 def load_langchain_tools() -> (
     tuple[dict[str, Any], list[StructuredTool], list[dict[str, Any]]]
 ):
@@ -205,7 +216,9 @@ def load_langchain_tools() -> (
         if spec in seen_specs:
             continue
         seen_specs.add(spec)
-        loaded = load(spec, with_meta=True, env=env)
+        loaded = _load_configured_tool(spec, env)
+        if loaded is None:
+            continue
         meta = loaded["meta"]
         loaded_tools.append(_wrap_loaded_tool(loaded["func"], meta["name"], meta))
         metas.append(meta)
@@ -217,15 +230,17 @@ def load_langchain_tools() -> (
             if spec in seen_specs:
                 continue
             seen_specs.add(spec)
-            loaded = load(spec, with_meta=True, env=env)
+            loaded = _load_configured_tool(spec, env)
+            if loaded is None:
+                continue
             meta = loaded["meta"]
             loaded_tools.append(_wrap_loaded_tool(loaded["func"], meta["name"], meta))
             metas.append(meta)
 
     extra_spec = resolve_extra_tool_spec()
-    extra_loaded = load(extra_spec, with_meta=True, env=env)
-    extra_meta = extra_loaded["meta"]
-    if extra_spec not in seen_specs:
+    extra_loaded = _load_configured_tool(extra_spec, env)
+    if extra_loaded is not None and extra_spec not in seen_specs:
+        extra_meta = extra_loaded["meta"]
         loaded_tools.append(
             _wrap_loaded_tool(extra_loaded["func"], extra_meta["name"], extra_meta)
         )

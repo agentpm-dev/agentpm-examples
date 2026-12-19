@@ -13,7 +13,7 @@ images and CI jobs that run this app.
 
 ## Package shape
 
-This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace, and that local Agent depends on the published `@zack/react-loop@0.1.0` Loop.
+This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace, and that local Agent depends on the published `@zack/react-loop@0.1.1` Loop.
 
 The bindings in `agentpm.harness.json` are runtime-service bindings:
 
@@ -40,7 +40,7 @@ cp .env.local.example .env.local
 pnpm install
 ```
 
-If you set variables in `.env.local`, the app loads them automatically with `dotenv`.
+If you set variables in `.env.local`, the app loads them automatically with `dotenv`. Values already set in the terminal take precedence.
 
 Useful optional values:
 

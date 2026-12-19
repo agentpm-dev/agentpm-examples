@@ -37,6 +37,9 @@ The Agent directly includes `@zack/summarize-text@0.1.11`, which requires model 
 
 ## First run
 
+When using this checked-in source directory, first run `agentpm install` to restore its declared Agent Package and Components. A workspace created with `agentpm new` already installs them.
+
+
 Create a local env file:
 
 ```bash
@@ -124,7 +127,7 @@ agentpm harness --json
 
 Look at:
 
-- `readiness`
+- `status`, `harness_support` and `local_readiness`
 - `diagnostics`
 - configured Agent, Loop, model, scope, Knowledge, Memory, and Tool entries
 

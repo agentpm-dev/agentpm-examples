@@ -5,7 +5,7 @@
       "path": "memory/contracts/customer_state.customer_state.schema.json",
       "record_type": "customer_state",
       "schema_version": "1.0.0",
-      "sha256": "sha256:ab8eb7e071121d8907246f5cd11f3b446cee3a3fd3481ac6af1847ed783fc7ed",
+      "sha256": "sha256:2e7d7a51d88c5f873b604fc160b31c49b979d78ce4316dc3cd428c10a86b0202",
       "source_schema": "schemas/customer-state.schema.json",
       "space": "customer_state"
     }

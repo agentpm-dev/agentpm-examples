@@ -1,20 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "harness-mcp-bridge",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AgentPM Harness starter showing Harness-managed MCP exports and scoped runtime MCP imports in one workspace.",
   "template": {
     "display_name": "Harness MCP Bridge",
     "use_case": "harness-mcp-bridge",
-    "execution_surfaces": [
-      "agentpm-harness"
-    ],
-    "stack": [
-      "node",
-      "mcp",
-      "workspace"
-    ],
+    "execution_surfaces": ["agentpm-harness"],
+    "stack": ["node", "mcp", "workspace"],
     "files_root": "template",
     "variables": [
       {
@@ -34,15 +28,15 @@
       "tools": [
         {
           "name": "@zack/csv-query",
-          "version": "0.1.4"
+          "version": "0.1.5"
         },
         {
           "name": "@zack/json-transform",
-          "version": "0.1.1"
+          "version": "0.1.2"
         }
       ],
       "agents": [],
-      "loop": "@zack/react-loop@0.1.0"
+      "loop": "@zack/react-loop@0.1.1"
     },
     "entrypoints": [
       {
@@ -74,5 +68,9 @@
   "readme": "README.md",
   "license": {
     "spdx": "MIT"
+  },
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
   }
 }

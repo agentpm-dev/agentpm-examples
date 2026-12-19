@@ -141,11 +141,11 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ## Release dependency pins
 
 - `@zack/summarize-text@0.1.11`
-- `@zack/support-response-handbook@0.1.0`
-- `@zack/support-customer-state@0.1.0`
-- `@zack/support-escalation-loop@0.1.0`
-- `@zack/support-response-style@0.1.0`
-- `@zack/ops-console@0.1.6`
+- `@zack/support-response-handbook@0.1.1`
+- `@zack/support-customer-state@0.1.1`
+- `@zack/support-escalation-loop@0.1.1`
+- `@zack/support-response-style@0.1.1`
+- `@zack/ops-console@0.1.7`
 
 The packaged local Agent definitions also select:
 

@@ -5,7 +5,7 @@
       "path": "memory/contracts/conversation_state.conversation_summary.schema.json",
       "record_type": "conversation_summary",
       "schema_version": "1.0.0",
-      "sha256": "sha256:f649a58f0c8d78480915976afc5af96815d8a91f9c47671b95eb863bc4f8e118",
+      "sha256": "sha256:e99ca6342a6497a4862efc9920b08f24582a3df3c9f240891074b9c89b75fee9",
       "source_schema": "schemas/conversation-summary.schema.json",
       "space": "conversation_state"
     },
@@ -14,7 +14,7 @@
       "path": "memory/contracts/recent_interactions.interaction.schema.json",
       "record_type": "interaction",
       "schema_version": "1.0.0",
-      "sha256": "sha256:94c58fdbc49961fcb8779631637550c771f9669bf70d43246b4af757cf891060",
+      "sha256": "sha256:7a11ddc4cfaef4870e784f0a8f2557b34d93e6b112c72c1adb909870b3d5fdcb",
       "source_schema": "schemas/interaction.schema.json",
       "space": "recent_interactions"
     },
@@ -23,7 +23,7 @@
       "path": "memory/contracts/saved_notes.saved_note.schema.json",
       "record_type": "saved_note",
       "schema_version": "1.0.0",
-      "sha256": "sha256:2dcc583ebdd6e4f547e6b29cd2254bbcf7a98063c9656eca9484ddf442c1ffc9",
+      "sha256": "sha256:4a831b40b8d095fbb2d55a7d0c2e630c76fc2654d0cee7058f8e9fde69e3c51d",
       "source_schema": "schemas/saved-note.schema.json",
       "space": "saved_notes"
     }

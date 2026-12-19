@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "description": "Multi-file support response handbook for direct context loading across drafting, escalation, and customer messaging workflows.",
   "kind": "knowledge",
   "knowledge": {
@@ -49,5 +49,9 @@
   },
   "name": "support-response-handbook",
   "readme": "README.md",
-  "version": "0.1.0"
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
+  "version": "0.1.1"
 }
