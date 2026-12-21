@@ -8,31 +8,39 @@
 
 ### What is this?
 
-A mono-repo of concrete examples showing how to:
+A collection of AgentPM-maintained examples demonstrating how to build, publish,
+install and use Agent Packages, reusable Components and project Templates.
 
-- Build small **tools** (Node + Python),
-- Publish them to **AgentPM** with an `agent.json` manifest,
-- Load and run them from **agent apps** using several different orchestration styles.
+The examples range from standalone Tools and Components to complete Agent Packages,
+SDK integrations, Harness-hosted applications and automated publishing workflows.
 
-The current examples repo now shows both sides of the agent workflow:
+[Browse working examples in the AgentPM documentation](https://agentpackagemanager.com/docs/latest/examples)
+to find maintained source projects by goal, requirements and use case.
 
-- `agent-packages/*` contains the publishable source manifests for example agents
-- `knowledge-packages/*` contains the publishable source manifests for first-wave example Knowledge packages
-- `loop-packages/*` contains the publishable source manifests for first-wave example Loop packages
-- `memory-packages/*` contains the publishable source manifests for first-wave example Memory Blueprints
-- `profile-packages/*` contains the publishable source manifests for first-wave example Instruction Profiles
-- `skill-packages/*` contains the publishable source manifests for first-wave example skills
-- `template-packages/*` contains the publishable source manifests for official workflow templates
-- the newer `agent-app-*` directories show real apps that either install published agent packages or are generated from published workflow templates and then consumed through the SDKs
+The source repository is organized into publishable package sources and consumer
+workspaces:
+
+- `agent-packages/*` contains the source for publishable Agent Packages
+- `knowledge-packages/*` contains Knowledge package sources
+- `loop-packages/*` contains Loop package sources
+- `memory-packages/*` contains Memory Blueprint package sources
+- `profile-packages/*` contains Instruction Profile package sources
+- `skill-packages/*` contains Skill package sources
+- `tools-node/*` and `tools-python/*` contain Tool package sources
+- `template-packages/*` contains project Template package sources
+- `agent-app-*` and `app-*` contain editable consumer workspaces demonstrating SDK,
+  CLI, MCP and Harness integrations, including workspaces generated from published Templates
 
 Each tool is intentionally simple to highlight integration, not performance.
 
 ### SDK prerequisites
 
-SDK consumers in this repository require Python `agentpm>=0.1.17` or Node
-`@agentpm/sdk@^0.1.17`, plus AgentPM CLI **0.1.43 or newer** on PATH (or set
-`AGENTPM` to the CLI executable). All SDK Tool calls use the CLI, including
-legacy Python and Node Tools. Containers and CI runners must install the CLI.
+Use the latest compatible AgentPM CLI and SDK releases. The SDK consumers in
+this repository require Python `agentpm>=0.1.17` or Node `@agentpm/sdk@^0.1.17`.
+The current locks containing APDS provenance fields require AgentPM CLI
+**0.1.47 or newer** on PATH (or set `AGENTPM` to the CLI executable). All SDK
+Tool calls use the CLI, including legacy Python and Node Tools. Containers and
+CI runners must install the CLI.
 After updating an existing checkout, run `uv sync --upgrade-package agentpm`
 or `pnpm install` in the app to refresh its dependencies; installing a newer
 CLI does not upgrade an older SDK environment.
@@ -168,7 +176,7 @@ The current recommended agent examples in this repo are:
   - Generated from the published `@zack/mcp-tool-server` workflow template
   - Best for showing how AgentPM can expose a curated pinned tool set over MCP without extra app code
 
-The older `agent-app-node` and `agent-app-python` directories are still present as earlier examples, but the six apps above are the clearest current patterns.
+The older `agent-app-node` and `agent-app-python` directories are still present as earlier examples, but the apps above are the clearest current patterns.
 
 ### Example groups
 
@@ -270,13 +278,17 @@ uv sync --directory tools-python/sentiment-analysis
 
 ---
 
-### Portability & dependencies (Python vendoring, JS bundling)
+### Portability & dependencies (Python managed dependencies, JS bundling)
 
-#### Python (vendoring)
+#### Python (managed dependencies)
 
-Python example tools prefer vendored pure-Python dependencies so the published artifact stays self-contained and does not depend on the target environment having already installed package dependencies.
-
-The point is portability: AgentPM installs a tool artifact and then runs it, so bundling the Python dependency tree into the tool makes behavior more predictable across machines.
+New Python Tool versions declare requirements in `agent.json` under
+`runtime.dependencies`. AgentPM installs hash-verified locked wheels into a
+managed environment for the Tool, separate from the consumer application's
+Python environment. Vendored dependencies are a legacy or manual strategy,
+not the recommended default for new Python Tools. See
+[Python Tool authoring and migration](#python-tool-authoring-and-migration) below
+for release and portability details.
 
 #### JavaScript/Node (bundling)
 
@@ -286,37 +298,46 @@ The point here is the same: publish the thing you actually want executed. That k
 
 ### Running the core building block tests
 
+Run these and the following test commands from the repository root after
+installing the prerequisites described in each example's README. Each command
+runs in a subshell so it leaves the working directory unchanged.
+
 ```bash
-cd tools-node/web-page-extract && npm test
-cd tools-python/markdown-chunk && python -m unittest discover -s tests -p 'test_*.py'
-cd tools-python/csv-query && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py'
-cd tools-python/json-transform && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py'
+(cd tools-node/web-page-extract && npm test)
+(cd tools-python/markdown-chunk && python -m unittest discover -s tests -p 'test_*.py')
+(cd tools-python/csv-query && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py')
+(cd tools-python/json-transform && uv run --python 3.11 python -m unittest discover -s tests -p 'test_*.py')
 ```
 
 ### Running the integration tool tests
 
 ```bash
-cd tools-node/github-issues && npm test
-cd tools-node/slack-post-message && pnpm test
+(cd tools-node/github-issues && npm test)
+(cd tools-node/slack-post-message && pnpm test)
 ```
 
 ### Running the retrieval and document tests
 
 ```bash
-cd tools-node/robots-aware-crawl && npm test
-cd tools-python/document-convert && python -m unittest discover -s tests -p 'test_*.py'
-cd tools-python/table-extract && python -m unittest discover -s tests -p 'test_*.py'
+(cd tools-node/robots-aware-crawl && npm test)
+(cd tools-python/document-convert && python -m unittest discover -s tests -p 'test_*.py')
+(cd tools-python/table-extract && python -m unittest discover -s tests -p 'test_*.py')
 ```
 
 ### Running the current agent apps
 
+Choose the appropriate command from the repository root and run it separately.
+Follow the example's README for setup, model or service credentials and
+permissions. Commands that copy `.env.example` are for a fresh workspace; do not
+overwrite an existing configured `.env.local`.
+
 ```bash
-cd agent-app-research-node && pnpm dev
-cd agent-app-ops-python && agentpm install && uv sync && uv run python -m dotenv -f .env.local run -- python -m app.main
-cd agent-app-support-assistant-workspace && cp .env.example .env.local && agentpm install && uv sync && uv run python app/main.py
-cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.11 && uv run python -m dotenv -f .env.local run -- python -m app.main
-cd app-cli-automation-worker && cp .env.example .env.local && agentpm install && bash scripts/run-daily-brief.sh
-cd app-mcp-tool-server && cp .env.example .env.local && agentpm install && set -a && source .env.local && set +a && agentpm serve --mcp
+(cd agent-app-research-node && pnpm dev)
+(cd agent-app-ops-python && agentpm install && uv sync && uv run python -m dotenv -f .env.local run -- python -m app.main)
+(cd agent-app-support-assistant-workspace && cp .env.example .env.local && agentpm install && uv sync && uv run python app/main.py)
+(cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.11 && uv run python -m dotenv -f .env.local run -- python -m app.main)
+(cd app-cli-automation-worker && cp .env.example .env.local && agentpm install && bash scripts/run-daily-brief.sh)
+(cd app-mcp-tool-server && cp .env.example .env.local && agentpm install && set -a && source .env.local && set +a && agentpm serve --mcp)
 ```
 
 ## Automated publication
@@ -336,8 +357,8 @@ Existing published versions remain valid and do not require a forced republish.
 
 A new Python release has one immutable target inventory: portable source can
 use one `any` artifact even with native dependencies; genuinely native payloads
-need native runner builds. Read the [author/migration guide](https://www.agentpackagemanager.com/docs/v0.1/advanced/python-dependencies),
-[release/signature guide](https://www.agentpackagemanager.com/docs/v0.1/advanced/release-integrity)
+need native runner builds. Read the [Python dependency reference](https://agentpackagemanager.com/docs/latest/reference/python-dependencies),
+[release integrity reference](https://agentpackagemanager.com/docs/latest/reference/release-integrity)
 and [CI workflow instructions](publishing/README.md).
 
 Consumer apps (`agent-app-*`) demonstrate package use and are not published Agent
@@ -378,3 +399,7 @@ Native tests, Node builds/typechecks, SDK loading, local MCP discovery and the
 CLI worker pipeline were checked without live model or SaaS calls. Running
 model-backed workflows still requires the documented credentials and runtime
 configuration. These consumer updates require no Registry publication.
+
+## License
+
+[MIT](LICENSE) for AgentPM-owned repository source. Existing separate license notices apply to their respective materials.
