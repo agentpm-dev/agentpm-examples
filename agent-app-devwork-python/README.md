@@ -54,8 +54,10 @@ That should install:
 - the resolved tool artifacts under `.agentpm/tools/...`
 - the summarizer's managed Python environment under `.agentpm/runtimes/python/...`
 
-Use AgentPM CLI **0.1.43 or newer** and Python **3.11 or newer**. The Tool's
-dependencies are provisioned by AgentPM separately from this app's `uv` environment.
+Use the latest compatible AgentPM CLI and SDK releases. This workspace's current
+lock contains APDS provenance fields and requires AgentPM CLI **0.1.47 or newer**.
+Use Python **3.11 or newer**. The Tool's dependencies are provisioned by AgentPM
+separately from this app's `uv` environment.
 
 Python SDK **0.1.17+** reads this real v4 consumer lock and invokes all Tools
 through `agentpm run --machine`, including the summarizer's managed environment.

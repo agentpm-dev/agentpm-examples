@@ -162,7 +162,11 @@ they do not initialize or save a separate `setup-uv` cache.
 
 ## Prepare a maintained release
 
-The published Agent versions are `devwork-copilot` **0.1.11**, `ops-console` **0.1.6**, and `research-console` **0.1.3**. Their actual archives, READMEs, selected graphs and trusted exact-version installs/frozen replay are verified. Their READMEs contain latest-stable Cards; local Markdown previews and all three actual GitHub README Cards are owner-approved. Do not republish these versions or push their release tags again. Preserve existing consumer pins until their separately tested updates.
+The previously verified Agent releases were `devwork-copilot` **0.1.11**, `ops-console` **0.1.6**, and `research-console` **0.1.3**. Their actual archives, READMEs, selected graphs and trusted exact-version installs/frozen replay are verified. Their READMEs contain latest-stable Cards; local Markdown previews and all three actual GitHub README Cards are owner-approved. Do not republish these versions or push their release tags again. Preserve existing consumer pins until their separately tested updates.
+
+The maintained `ops-console` source and selected consumer workspaces now use
+`@zack/ops-console@0.1.7`. The verification statement above describes the
+recorded earlier releases; it is not a new verification of 0.1.7.
 
 The current published versions are `summarize-text` **0.1.11** and
 `devwork-copilot` **0.1.11**, which selects

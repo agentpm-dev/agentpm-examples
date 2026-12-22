@@ -105,8 +105,10 @@ pnpm start
 
 ## Calling a managed Python Tool from Node
 
-Use Node SDK **0.1.17+** and AgentPM CLI **0.1.43+**. Every Tool call goes
-through `agentpm run --machine`; CLI install provisions Python dependencies.
+Use the latest compatible Node SDK and AgentPM CLI releases. This workspace's
+current lock contains APDS provenance fields and requires CLI **0.1.47+**; use
+Node SDK **0.1.17+**. Every Tool call goes through `agentpm run --machine`;
+CLI install provisions Python dependencies.
 The app's normal Node Tool calls use the same bridge.
 
 To verify this app’s installed research Skill and a Python Tool without a model
