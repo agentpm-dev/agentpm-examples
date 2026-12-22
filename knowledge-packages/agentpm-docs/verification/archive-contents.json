@@ -1,0 +1,15 @@
+{
+  "artifact_sha256": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+  "files": [
+    "agent.json",
+    "knowledge/chunks.jsonl",
+    "knowledge/sources.jsonl",
+    "knowledge/embeddings/default.f32",
+    "knowledge/indexes/default/metadata.json",
+    "knowledge/provenance/sources-manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "actual_local_embedding_credential_absent": true,
+  "private_environment_and_operational_paths_absent": true
+}

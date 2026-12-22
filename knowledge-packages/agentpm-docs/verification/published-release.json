@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-12-22T22:57:41.686185+00:00",
+  "package": "@zack/agentpm-docs@0.1.2",
+  "cli": "agentpm 0.1.49",
+  "clean_workspace": true,
+  "required_signature_and_attestation": true,
+  "frozen_replay": "passed",
+  "lock_release": {
+    "integrity": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+    "kind": "knowledge",
+    "name": "@zack/agentpm-docs",
+    "standard": {
+      "id": "agentpm",
+      "version": "1.0.0"
+    },
+    "standard_origin": "declared",
+    "version": "0.1.2"
+  },
+  "candidate_archive_sha256": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+  "published_archive_matches_candidate": true,
+  "installed_files_sha256": {
+    "LICENSE": "b5288e049fa9db34dc063d0530d78c142ca9783a586be0ee491791ebd3ebd3a6",
+    "agent.json": "dcc7868e0c8befc2a0f38b67d75c24dce5980adbbde982c156fc19bd086d2540",
+    "README.md": "1be3167cb6b9404f609c1b98b8adb9e4886c5b85b2536d5440b978733335f87f",
+    "knowledge/chunks.jsonl": "a8ab1006adbe7216776c2de62171bec3cbc321f74551fdc28389aa3a0360f750",
+    "knowledge/sources.jsonl": "c035a3d885dc9d33c78241cfd9afed3a285e6e09eb9508df1f08f9c44416183a",
+    "knowledge/embeddings/default.f32": "5c94380a9a98f887214d833152190379d24d2d2d57f9252eed41ec22176eb8cc",
+    "knowledge/provenance/sources-manifest.json": "38112386c9c954ad5e579444bb09033829170d0bee81dc413bd9d73abef690ca",
+    "knowledge/indexes/default/metadata.json": "b9978afa0fdbae371f547cd501ee911b905e1ecaea622fe15a1e1bde478066bc"
+  },
+  "all_candidate_files_match": true,
+  "build": {
+    "chunk_count": 2222,
+    "corpus_hash": "sha256:dce98196a37f7ea4048ebd7a53c8cea10c791bd07a3d36abc1807fb8736c97d3",
+    "dimensions": 1536,
+    "source_count": 98,
+    "vector_count": 2222,
+    "vectors_hash": "sha256:5c94380a9a98f887214d833152190379d24d2d2d57f9252eed41ec22176eb8cc"
+  },
+  "edition_digest": "b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e",
+  "complete_source_bundle_verified": true,
+  "source_count": 98,
+  "queries": 19,
+  "direct_expectations_met": 17,
+  "known_query_limitations": ["first-run", "load-versus-run"],
+  "all_query_results_match_tested_candidate": true,
+  "installed_selector_inspect_and_query": "passed"
+}

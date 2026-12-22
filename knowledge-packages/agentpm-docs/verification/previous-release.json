@@ -1,0 +1,36 @@
+{
+  "package": "@zack/agentpm-docs@0.1.1",
+  "command": [
+    "agentpm",
+    "install",
+    "@zack/agentpm-docs@0.1.1",
+    "--require-signature",
+    "--require-attestation",
+    "--frozen"
+  ],
+  "lock": {
+    "generated": "2026-12-22T22:15:41.285175Z",
+    "lockfile_version": 4,
+    "packages": {
+      "knowledge:@zack/agentpm-docs@0.1.1": {
+        "integrity": "aefe7fb3cb019e4e42dd791ecddfad84e8bd9b356cf6a95140c5d858a51616ef",
+        "kind": "knowledge",
+        "name": "@zack/agentpm-docs",
+        "standard": {
+          "id": "agentpm",
+          "version": "1.0.0"
+        },
+        "standard_origin": "legacy_inferred",
+        "version": "0.1.1"
+      }
+    }
+  },
+  "installed_files_sha256": {
+    "agent.json": "e8f7d7b46e987048e58c52f1091248615f0fe339f8581707544cbc71f3880e5c",
+    "knowledge/chunks.jsonl": "131858573347901bb42a44137cc442c9a930159f2da98043279ee494c1bf4a8e",
+    "knowledge/sources.jsonl": "cbd0aad660cb5e47949c4bfbde120b536a54396e852badb1370d687cbb9ce457",
+    "knowledge/embeddings/default.f32": "66f6747e488ac861343d330a1304ffdf088c7e9c31bffeb124f2839961415a0e",
+    "knowledge/provenance/sources-manifest.json": "3714dfad03533425aa7684975ff7a310ee6cc022063a6dc76e60c5efc7ba86db",
+    "knowledge/indexes/default/metadata.json": "0ea5957943dff7275ee751d5fda346bd1a4a065f08f1c89f63204bf50bdb325e"
+  }
+}

@@ -1,246 +1,232 @@
 #!/usr/bin/env python3
+"""Build deterministic, heading-cited chunks from verified frozen sources."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
-import shutil
-from dataclasses import dataclass
 from pathlib import Path
 
-try:
-    from langchain_text_splitters import (
-        MarkdownHeaderTextSplitter,
-        RecursiveCharacterTextSplitter,
-    )
-except ImportError as exc:
-    raise SystemExit(
-        "langchain-text-splitters is required. Install it with "
-        "`python3 -m pip install langchain-text-splitters` and rerun this script."
-    ) from exc
-
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE_ROOT = ROOT.parents[2]
-DOCS_ROOT = WORKSPACE_ROOT / "agentpm-api" / "docs" / "v0.1"
-SOURCE_DOCS_ROOT = ROOT / "knowledge" / "source-docs" / "v0.1"
-CHUNKS_PATH = ROOT / "knowledge" / "chunks.jsonl"
-SOURCES_PATH = ROOT / "knowledge" / "sources.jsonl"
-PROVENANCE_PATH = ROOT / "knowledge" / "provenance" / "sources-manifest.json"
-
-CHUNK_SIZE = 1200
+PACKAGE_VERSION = "0.1.2"
+BUILDER_VERSION = "2026-12-22"
+CHUNK_SIZE = 1600
 CHUNK_OVERLAP = 150
-CHUNKING_STRATEGY = "langchain-markdown-headers-plus-recursive-character"
-PACKAGE_VERSION = "0.1.1"
-BUILDER_VERSION = "2026-09-27"
-
-FRONTMATTER_RE = re.compile(r"\A---\n.*?\n---\n+", re.DOTALL)
-
-
-@dataclass
-class SourceDoc:
-    source_id: str
-    rel_path: Path
-    title: str
-    section: str
-    description: str
-    public_uri: str
-
-
-def strip_frontmatter(text: str) -> tuple[str, dict[str, str]]:
-    metadata: dict[str, str] = {}
-    if text.startswith("---\n"):
-        match = FRONTMATTER_RE.match(text)
-        if match:
-            frontmatter = match.group(0)
-            text = text[match.end():]
-            for line in frontmatter.splitlines()[1:-1]:
-                if ":" not in line:
-                    continue
-                key, value = line.split(":", 1)
-                metadata[key.strip()] = value.strip()
-    return text.strip(), metadata
-
-
-def normalize_text(text: str) -> str:
-    text = text.replace("\r\n", "\n")
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
-
-
-def slugify(value: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
-    return slug or "chunk"
-
-
-HEADER_SPLITTER = MarkdownHeaderTextSplitter(
-    headers_to_split_on=[("##", "h2"), ("###", "h3"), ("####", "h4")],
-    strip_headers=False,
-)
-BODY_SPLITTER = RecursiveCharacterTextSplitter(
+CHUNKING_STRATEGY = "markdown-it-headings-plus-recursive-character"
+PARSER = MarkdownIt("commonmark").enable("table")
+SPLITTER = RecursiveCharacterTextSplitter(
     chunk_size=CHUNK_SIZE,
     chunk_overlap=CHUNK_OVERLAP,
     separators=["\n\n", "\n", " ", ""],
 )
 
 
-def split_into_langchain_chunks(markdown_text: str) -> list[tuple[str, str]]:
-    docs = HEADER_SPLITTER.split_text(markdown_text)
-    if not docs:
-        docs = []
+def sha(payload):
+    return hashlib.sha256(payload).hexdigest()
 
-    pieces: list[tuple[str, str]] = []
-    for doc in docs or []:
-        section_value = (
-            doc.metadata.get("h4")
-            or doc.metadata.get("h3")
-            or doc.metadata.get("h2")
-            or "document-intro"
+
+def checked_source(root, source):
+    path = (root / source["normalized_path"]).resolve()
+    if not path.is_relative_to((root / "knowledge").resolve()) or not path.is_file():
+        raise ValueError("Unsafe or missing frozen source")
+    payload = path.read_bytes()
+    if sha(payload) != source["normalized_sha256"]:
+        raise ValueError(
+            "Frozen source content changed; refreeze and reverify before embedding"
         )
-        section_slug = slugify(section_value)
-        text = normalize_text(doc.page_content)
-        if not text:
+    if not source.get("revision") or not (
+        source.get("license") or source.get("redistribution_basis")
+    ):
+        raise ValueError("Missing source revision or redistribution basis")
+    return payload.decode()
+
+
+def sections(markdown, explicit=None):
+    lines = markdown.splitlines(keepends=True)
+    boundaries = [(0, "", [])]
+    counts, hierarchy = {}, []
+    authored = list(explicit or [])
+    cursor = 0
+    for token_index, token in enumerate(tokens := PARSER.parse(markdown)):
+        if token.type != "heading_open":
             continue
-        for split_doc in BODY_SPLITTER.create_documents([text]):
-            piece = normalize_text(split_doc.page_content)
-            if piece:
-                pieces.append((section_slug, piece))
-
-    if pieces:
-        return pieces
-
-    fallback_text = normalize_text(markdown_text)
-    if not fallback_text:
-        return []
-    return [
-        ("document-intro", normalize_text(doc.page_content))
-        for doc in BODY_SPLITTER.create_documents([fallback_text])
-        if normalize_text(doc.page_content)
-    ]
-
-
-def copy_source_docs() -> list[Path]:
-    if SOURCE_DOCS_ROOT.exists():
-        shutil.rmtree(SOURCE_DOCS_ROOT)
-    shutil.copytree(DOCS_ROOT, SOURCE_DOCS_ROOT)
-    return sorted(SOURCE_DOCS_ROOT.rglob("*.mdx"))
-
-
-def build_source_doc(path: Path) -> SourceDoc:
-    rel_path = path.relative_to(ROOT)
-    rel_from_v1 = path.relative_to(SOURCE_DOCS_ROOT)
-    raw = path.read_text(encoding="utf-8")
-    _, metadata = strip_frontmatter(raw)
-    title = metadata.get("title") or rel_from_v1.stem.replace("-", " ").title()
-    section = metadata.get("section") or rel_from_v1.parts[0].replace("-", " ")
-    description = metadata.get("description") or title
-    slug = "/".join(rel_from_v1.with_suffix("").parts)
-    public_uri = f"https://agentpackagemanager.com/docs/v0.1/{slug}"
-    source_id = f"src_{slugify('-'.join(rel_from_v1.with_suffix('').parts))}"
-    return SourceDoc(
-        source_id=source_id,
-        rel_path=rel_path,
-        title=title,
-        section=section,
-        description=description,
-        public_uri=public_uri,
-    )
-
-
-def build_records() -> tuple[list[dict], list[dict], list[dict]]:
-    copied_docs = copy_source_docs()
-    source_rows: list[dict] = []
-    chunk_rows: list[dict] = []
-    provenance_rows: list[dict] = []
-
-    for path in copied_docs:
-        source_doc = build_source_doc(path)
-        raw = path.read_text(encoding="utf-8")
-        body, metadata = strip_frontmatter(raw)
-        body = normalize_text(body)
-        split_chunks = split_into_langchain_chunks(body)
-
-        source_rows.append(
-            {
-                "id": source_doc.source_id,
-                "title": source_doc.title,
-                "uri": source_doc.public_uri,
-                "metadata": {
-                    "path": source_doc.rel_path.as_posix(),
-                    "section": source_doc.section,
-                    "kind": "docs-mdx",
-                    "frontmatter": metadata,
-                },
-            }
+        inline = tokens[token_index + 1]
+        title = "".join(
+            t.content
+            for t in inline.children or []
+            if t.type in ("text", "code_inline")
         )
-        provenance_rows.append(
-            {
-                "id": source_doc.source_id,
-                "path": source_doc.rel_path.as_posix(),
-                "public_uri": source_doc.public_uri,
-                "title": source_doc.title,
-                "description": source_doc.description,
-            }
-        )
-
-        chunk_index = 0
-        for section_slug, piece in split_chunks:
-            chunk_index += 1
-            chunk_rows.append(
-                {
-                    "id": f"{source_doc.source_id}_chunk_{chunk_index}",
-                    "source_id": source_doc.source_id,
-                    "text": piece,
-                    "metadata": {
-                        "section": section_slug,
-                        "source_path": source_doc.rel_path.as_posix(),
-                        "title": source_doc.title,
-                    },
-                }
+        level = int(token.tag[1:])
+        # The compiler supplies canonical IDs (including duplicates and explicit IDs).
+        # Match in order; heading text may contain emphasis absent from plain inline text.
+        anchor = None
+        for i in range(cursor, len(authored)):
+            candidate = authored[i]
+            children = PARSER.parseInline(candidate["text"])[0].children or []
+            normalized = "".join(
+                t.content for t in children if t.type in ("text", "code_inline")
             )
+            if candidate["level"] == level and normalized == title:
+                if i != cursor:
+                    raise ValueError("Compiler heading index has an unrendered entry")
+                anchor = candidate["id"]
+                cursor = i + 1
+                break
+        if anchor is None:
+            if authored:
+                raise ValueError(f"Heading missing from compiler index: {title}")
+            base = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+            number = counts.get(base, 0)
+            counts[base] = number + 1
+            anchor = base + ("-" + str(number) if number else "")
+        while hierarchy and hierarchy[-1][0] >= level:
+            hierarchy.pop()
+        hierarchy.append((level, title))
+        boundaries.append((token.map[0], anchor, [h[1] for h in hierarchy]))
+    if authored and cursor != len(authored):
+        raise ValueError("Compiler heading index has trailing unrendered entries")
+    boundaries.append((len(lines), "", []))
+    for (start, anchor, labels), (end, _, _) in zip(boundaries, boundaries[1:]):
+        body = "".join(lines[start:end]).strip()
+        if body:
+            yield anchor, labels, body
 
-    return source_rows, chunk_rows, provenance_rows
 
-
-def write_jsonl(path: Path, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
-def write_provenance(path: Path, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
+def build(root=ROOT):
+    frozen_path = root / "knowledge/provenance/frozen-sources.json"
+    frozen = json.loads(frozen_path.read_bytes())
+    if sha((root / "source-plan.json").read_bytes()) != frozen["source_plan_sha256"]:
+        raise ValueError("Source policy changed after freeze")
+    manifest = json.loads((root / "agent.json").read_bytes())
+    if (
+        manifest["version"] != PACKAGE_VERSION
+        or frozen["package_version"] != PACKAGE_VERSION
+    ):
+        raise ValueError("Package/pipeline/frozen version mismatch")
+    sources, chunks = [], []
+    for source in frozen["sources"]:
+        text = checked_source(root, source)
+        intro = next(sections(text, source.get("headings")), ("", [], ""))[2]
+        context = (
+            source.get("description")
+            or " ".join(
+                part for part in intro.splitlines() if part and not part.startswith("#")
+            )[:600]
+        )
+        metadata = {
+            key: value
+            for key, value in source.items()
+            if key not in ["id", "title", "public_uri"]
+        }
+        sources.append(
+            {
+                "id": source["id"],
+                "title": source["title"],
+                "uri": source["public_uri"],
+                "metadata": metadata,
+            }
+        )
+        for anchor, headings, body in sections(text, source.get("headings")):
+            prefix = "Source: " + source["title"] + "\nRole: " + source["role"] + "\n"
+            if context:
+                prefix += "Purpose: " + context + "\n"
+            if headings:
+                prefix += "Section: " + " > ".join(headings) + "\n"
+            for piece in SPLITTER.split_text(body):
+                content = prefix + "\n" + piece
+                identity = (
+                    source["id"] + ":" + sha((anchor + "\n" + content).encode())[:20]
+                )
+                if any(row["id"] == identity for row in chunks):
+                    continue
+                chunks.append(
+                    {
+                        "id": identity,
+                        "source_id": source["id"],
+                        "text": content,
+                        "metadata": {
+                            "heading_id": anchor,
+                            "headings": headings,
+                            "citation_uri": source.get("citation_targets", {}).get(
+                                anchor
+                            )
+                            or source["public_uri"]
+                            + (
+                                "#" + anchor
+                                if anchor and source.get("citation_fragments", True)
+                                else ""
+                            ),
+                            "role": source["role"],
+                            "revision": source["revision"],
+                            "source_path": source["normalized_path"],
+                        },
+                    }
+                )
+    for name, rows in [("sources.jsonl", sources), ("chunks.jsonl", chunks)]:
+        (root / "knowledge" / name).write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+        )
+    provenance = {
         "package": "@zack/agentpm-docs",
         "version": PACKAGE_VERSION,
-        "source_root": "agentpm-api/docs/v0.1",
-        "copied_source_root": "knowledge/source-docs/v0.1",
+        "builder": {
+            "name": "agentpm-examples-agentpm-docs-pipeline",
+            "version": BUILDER_VERSION,
+        },
+        "frozen_sources_sha256": sha(frozen_path.read_bytes()),
+        "edition_digest": frozen["edition_digest"],
         "chunking": {
             "strategy": CHUNKING_STRATEGY,
             "chunk_size": CHUNK_SIZE,
             "overlap": CHUNK_OVERLAP,
         },
-        "builder": {
-            "name": "agentpm-examples-agentpm-docs-pipeline",
-            "version": BUILDER_VERSION,
-        },
-        "sources": rows,
+        "source_count": len(sources),
+        "chunk_count": len(chunks),
+        "sources_sha256": sha((root / "knowledge/sources.jsonl").read_bytes()),
+        "chunks_sha256": sha((root / "knowledge/chunks.jsonl").read_bytes()),
+        "authority": frozen["authority"],
+        "sources": frozen["sources"],
     }
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-def main() -> None:
-    if not DOCS_ROOT.exists():
-        raise SystemExit(f"Docs root not found: {DOCS_ROOT}")
-    sources, chunks, provenance = build_records()
-    write_jsonl(SOURCES_PATH, sources)
-    write_jsonl(CHUNKS_PATH, chunks)
-    write_provenance(PROVENANCE_PATH, provenance)
-    print(f"Copied source docs into {SOURCE_DOCS_ROOT}")
-    print(f"Wrote {len(sources)} sources to {SOURCES_PATH}")
-    print(f"Wrote {len(chunks)} chunks to {CHUNKS_PATH}")
-    print(f"Wrote provenance manifest to {PROVENANCE_PATH}")
+    # Knowledge archives collect declared files only. Carry complete source
+    # snapshots in the declared provenance JSON instead of claiming that the
+    # working-tree Markdown directories are installed by the CLI.
+    paths = {"source-plan.json", "knowledge/provenance/frozen-sources.json", "LICENSE"}
+    for source in frozen["sources"]:
+        paths.add(source["normalized_path"])
+        if source.get("original_path"):
+            paths.add(source["original_path"])
+    paths.update(
+        str(path.relative_to(root))
+        for path in (root / "LICENSES").glob("*")
+        if path.is_file()
+    )
+    provenance["source_bundle"] = {
+        path: {
+            "sha256": sha((root / path).read_bytes()),
+            "utf8": (root / path).read_text(),
+        }
+        for path in sorted(paths)
+    }
+    provenance["builder"]["script_sha256"] = sha(Path(__file__).read_bytes())
+    receipt_path = root / "knowledge/provenance/embedding-receipt.json"
+    if receipt_path.is_file():
+        receipt = json.loads(receipt_path.read_bytes())
+        vectors = root / "knowledge/embeddings/default.f32"
+        if (
+            receipt["chunks_sha256"] == provenance["chunks_sha256"]
+            and vectors.is_file()
+            and receipt["vectors_sha256"] == sha(vectors.read_bytes())
+        ):
+            provenance["embedding_provenance"] = receipt
+    (root / "knowledge/provenance/sources-manifest.json").write_text(
+        json.dumps(provenance, ensure_ascii=False, indent=2) + "\n"
+    )
+    print(f"Built {len(sources)} sources and {len(chunks)} heading-cited chunks")
+    return provenance
 
 
 if __name__ == "__main__":
-    main()
+    build()

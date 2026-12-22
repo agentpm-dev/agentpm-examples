@@ -1,0 +1,15 @@
+{
+  "model": "text-embedding-3-small",
+  "provider": "openai",
+  "dimensions": 1536,
+  "normalized": true,
+  "rows": 2222,
+  "batch_size": 64,
+  "usage": {
+    "prompt_tokens": 467459,
+    "total_tokens": 467459
+  },
+  "chunks_sha256": "a8ab1006adbe7216776c2de62171bec3cbc321f74551fdc28389aa3a0360f750",
+  "vectors_sha256": "5c94380a9a98f887214d833152190379d24d2d2d57f9252eed41ec22176eb8cc",
+  "vector_format": "little-endian float32; row order matches chunks.jsonl"
+}

@@ -93,7 +93,7 @@ through the SDK, with an empty model key and no paid model request.
 - **Knowledge packages**
   - [`knowledge-packages/support-response-handbook`](knowledge-packages/support-response-handbook/)
   - [`knowledge-packages/devwork-maintainer-guide`](knowledge-packages/devwork-maintainer-guide/)
-  - [`knowledge-packages/agentpm-docs`](knowledge-packages/agentpm-docs/)
+  - [`knowledge-packages/agentpm-docs`](knowledge-packages/agentpm-docs/) — a multi-source AgentPM reference corpus with source provenance and retrieval checks.
   - [`knowledge-packages/m13-reference-corpus`](knowledge-packages/m13-reference-corpus/)
   - [`knowledge-packages/m13-reference-providers`](knowledge-packages/m13-reference-providers/)
 

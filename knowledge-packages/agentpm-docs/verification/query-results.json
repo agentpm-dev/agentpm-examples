@@ -1,0 +1,1664 @@
+{
+  "scope": "Actual CLI queries against source and real extracted CLI archive; identical results. No postfilter; top five, manifest threshold 0.35.",
+  "checks": [
+    {
+      "id": "first-run",
+      "query": "Quickstart: how do I install and run my first AgentPM Agent Package, including the API key, Harness configuration and preflight?",
+      "sources": ["start.try-an-agent-package"],
+      "terms": ["agentpm", "OPENAI_API_KEY"],
+      "passed": false,
+      "missing_terms": ["OPENAI_API_KEY"],
+      "results": [
+        {
+          "score": 0.7340612697014403,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Install and verify the AgentPM CLI\n\n## Install and verify the AgentPM CLI\n\nRequired step.\n\nChoose one CLI installation command for your platform. On macOS/Linux use Homebrew in a Bash-compatible shell; on native Windows use Scoop in PowerShell. If you use Windows Subsystem for Linux, install the CLI and run all later steps inside WSL instead of switching between shells. Verify the CLI version afterward. These are setup commands, not Agent Package execution.\n\n**Install and verify the AgentPM CLI** · Command · bash\n\n```bash\nbrew tap agentpm-dev/tap\nbrew install agentpm\n```\n\n**Install and verify the AgentPM CLI** · Command · powershell\n\n```powershell\nscoop bucket add agentpm https://github.com/agentpm-dev/scoop-bucket\nscoop install agentpm\n```\n\n**Install and verify the AgentPM CLI** · Command · bash\n\n```bash\nagentpm --version\n```\n\nCheck: `agentpm --version` shows a CLI version compatible with this recipe (0.1.49 or later). Stop and fix CLI installation before proceeding.\n\n<a id=\"install\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#cli-install",
+            "heading_id": "cli-install",
+            "headings": [
+              "Prepare your first maintainer handoff",
+              "Install and verify the AgentPM CLI"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7306798305728309,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Install in a new workspace\n\n## Install in a new workspace\n\nRequired step.\n\nWork in a fresh directory on the same machine and in the same shell used for later steps. Install the selected immutable published Agent Package and its dependencies; the resulting agent.lock records resolved versions. This is package installation, not a Run. Public installation does not require an AgentPM login.\n\n**Install in a new workspace** · Command · bash\n\n```bash\nmkdir agentpm-starter\ncd agentpm-starter\nagentpm install @zack/devwork-copilot@0.1.12 --require-signature --require-attestation\n```\n\n**Install in a new workspace** · Command · powershell\n\n```powershell\nmkdir 'agentpm-starter'\ncd 'agentpm-starter'\nagentpm install '@zack/devwork-copilot@0.1.12' --require-signature --require-attestation\n```\n\nCheck: Installation succeeds and records agent.lock.\n\n<a id=\"configure\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#install",
+            "heading_id": "install",
+            "headings": [
+              "Prepare your first maintainer handoff",
+              "Install in a new workspace"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7188201997676585,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Next steps\n\n## Next steps\n\n[Understand your first Run](/docs/v0.2/start/understand-your-first-run)\n\n[Build an Agent Package](/docs/v0.2/start/build-an-agent-package)",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#next-steps",
+            "heading_id": "next-steps",
+            "headings": ["Prepare your first maintainer handoff", "Next steps"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.715337747602653,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Check Runner readiness\n\n## Check Runner readiness\n\nRequired step.\n\nPreflight reports whether this selected Agent Package, Runner and local environment appear ready; it does not execute the agent. Inspect warnings, fix missing provider credentials or interpreter prerequisites, and rerun preflight before continuing.\n\nThis example can run with a limited Knowledge-support warning.\n\n**Check Runner readiness** · Command · bash\n\n```bash\nagentpm harness @zack/devwork-copilot@0.1.12 --json\n```\n\n**Check Runner readiness** · Command · powershell\n\n```powershell\nagentpm harness '@zack/devwork-copilot@0.1.12' --json\n```\n\nCheck: Read preflight diagnostics before continuing.\n\n<a id=\"run\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#preflight",
+            "heading_id": "preflight",
+            "headings": [
+              "Prepare your first maintainer handoff",
+              "Check Runner readiness"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7010114987176916,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Use the interactive TUI\n\n## Use the interactive TUI\n\nOptional step.\n\nOptional: open the interactive Harness interface from the same configured workspace for follow-up prompts. This starts a new interactive session; it is not needed for the successful headless first run.\n\n**Use the interactive TUI** · Command · bash\n\n```bash\nagentpm harness @zack/devwork-copilot@0.1.12 --input-file starter-prompt.txt\n```\n\n**Use the interactive TUI** · Command · powershell\n\n```powershell\nagentpm harness '@zack/devwork-copilot@0.1.12' --input-file starter-prompt.txt\n```\n\nCheck: The terminal UI opens; execution still depends on the selected model and local readiness.\n\n**Expected outcome**\n\nA concise handoff that identifies disappearing search results, the refresh workaround and the missing regression test. The agent may finish without invoking a Tool. Check the terminal status and recorded report: a handed_off status can be an appropriate successful outcome when the next action belongs to a maintainer; provider or limit failures are not success.\n\n<a id=\"next-steps\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#tui",
+            "heading_id": "tui",
+            "headings": [
+              "Prepare your first maintainer handoff",
+              "Use the interactive TUI"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "query": "How do I create my own Agent Package with agentpm init and add a summarization Tool, an Instruction Profile and a Loop?",
+      "sources": ["start.build-an-agent-package"],
+      "terms": ["agentpm init", "summarize-text"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.7595652523549525,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 1. Start a definition\n\n## 1. Start a definition\n\nCreate a workspace and initialize a package:\n\n```bash\nmkdir my-note-assistant\ncd my-note-assistant\nagentpm init --name my-note-assistant\nagentpm lint\n```\n\n`agentpm init` creates an Agent Package by default. It writes an editable `agent.json` with the package's name, version, selected AgentPM standard and starter fields. Inspect the generated file before changing it.\n\nThe initial definition can be valid **without** dependencies or a Loop, though Harness needs additional parts to execute this example. We'll add those parts next.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#1-start-a-definition",
+            "heading_id": "1-start-a-definition",
+            "headings": ["Build an Agent Package", "1. Start a definition"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7512866333287646,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 2. Add a Tool\n\n## 2. Add a Tool\n\nA **Tool** is a packaged executable operation with declared inputs and outputs. We'll use the published summarization Tool `@zack/summarize-text@0.1.12`.\n\nAdd this dependency to the top-level `tools` array in `agent.json`:\n\n```json\n\"tools\": [\n  { \"name\": \"@zack/summarize-text\", \"version\": \"0.1.12\" }\n]\n```\n\n**Manifest excerpt, not a complete JSON document.** Keep the other fields generated by `agentpm init`. A dependency names a reusable part that belongs to your Agent Package; declaring it does not execute it.\n\nBefore attempting a Run, we'll configure the environment for the Tool's own model-backed requests.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#2-add-a-tool",
+            "heading_id": "2-add-a-tool",
+            "headings": ["Build an Agent Package", "2. Add a Tool"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7418864819579583,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package\n\n# Build an Agent Package\n\nIn this guide you'll create an Agent Package that prepares a maintainer handoff from a supplied issue note. Unlike [Try an Agent Package](/docs/v0.2/start/try-an-agent-package), where you install someone else's published system, **you'll own the definition and choose its reusable parts**.\n\nAn **Agent Package** is a versioned definition of an authored agent system. Its reusable parts are called **Components**. We'll add only three: a **Tool** that can summarize text, an **Instruction Profile** that provides behavioral guidance, and a **Loop** that defines phases and transitions.\n\nYou'll end with a valid local definition, installed dependencies and an optional first Run through **Harness**, AgentPM's built-in Runner. Publishing to the Registry is **not** required.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#build-an-agent-package",
+            "heading_id": "build-an-agent-package",
+            "headings": ["Build an Agent Package"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7401379346639207,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 6. Review the complete definition\n\n## 6. Review the complete definition\n\nAt this point your `agent.json` should describe the following system. Replace or reconcile your generated file with the **complete example** below. Unlike the earlier fragments, this is intended as a standalone package manifest.\n\n```json\n{\n  \"$schema\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",\n  \"standard\": { \"id\": \"agentpm\", \"version\": \"1.0.0\" },\n  \"kind\": \"agent\",\n  \"name\": \"my-note-assistant\",\n  \"version\": \"0.1.0\",\n  \"description\": \"Prepare a concise maintainer handoff from supplied notes.\",\n  \"loop\": \"@zack/devwork-triage-loop@0.1.1\",\n  \"tools\": [{ \"name\": \"@zack/summarize-text\", \"version\": \"0.1.12\" }],\n  \"profiles\": [\n    { \"name\": \"@zack/devwork-maintainer-style\", \"version\": \"0.1.1\" }\n  ],\n  \"bindings\": {\n    \"consumer_context\": { \"file\": \"maintainer-context.md\" },\n    \"global\": {\n      \"tools\": [\"@zack/summarize-text\"],\n      \"profiles\": [\"@zack/devwork-maintainer-style\"]\n    }\n  },\n  \"readme\": \"README.md\",\n  \"license\": { \"spdx\": \"MIT\" }\n}\n```\n\nCreate the referenced `README.md`:\n\n```markdown\n# My note assistant\n\nA local Agent Package for preparing a maintainer handoff from supplied issue notes.\n\nDependencies: summarize-text Tool, devwork-maintainer-style Profile and\ndevwork-triage-loop Loop. Run `agentpm install` from this workspace, configure\nHarness and provide a note before executing. Do not include credentials or\nprivate notes in a published release.\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#6-review-the-complete-definition",
+            "heading_id": "6-review-the-complete-definition",
+            "headings": [
+              "Build an Agent Package",
+              "6. Review the complete definition"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.7272671391010521,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > Before you start\n\n## Before you start\n\nThis guide uses a Bash-compatible terminal on macOS/Linux or WSL, AgentPM CLI **0.1.49 or later**, Python 3.11+ and Node 20+. It uses an OpenAI API key with access to `gpt-6-luna`. The model and any invoked model-backed Tools can incur a small cost, depending on usage.\n\nInstall the CLI if you haven't already:\n\n```bash\nbrew tap agentpm-dev/tap\nbrew install agentpm\nagentpm --version\n```\n\nOn native Windows, install the CLI with Scoop instead. The remaining commands and file examples in this guide assume Bash/WSL; use a single consistent runtime and shell. [Install the CLI](/docs/v0.2/reference/cli/install-cli) covers all supported platforms.\n\nPublic Component installation requires no AgentPM account. Keep credentials out of your manifests, README and source files.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#before-you-start",
+            "heading_id": "before-you-start",
+            "headings": ["Build an Agent Package", "Before you start"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "query": "How do I scaffold a project from the CLI Automation Worker Template with agentpm new and run the daily brief script?",
+      "sources": ["start.from-a-template", "templates.use"],
+      "terms": ["agentpm new", "daily-brief"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.7385343335191599,
+          "source_id": "start.from-a-template",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template",
+          "text": "Source: Start from a Template\nRole: official-product-guide\nPurpose: Scaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\nSection: Start a daily-brief project from a Template\n\n# Start a daily-brief project from a Template\n\nScaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\n\nCreate a project that converts and summarizes local notes into outputs/daily-brief.md.\n\nPackage: @zack/cli-automation-worker@0.1.2\n\nRecipe: template-daily-brief@revision-004\n\n**Prerequisites**\n\n- A Bash-compatible terminal on macOS/Linux or WSL, and a current AgentPM CLI (0.1.49 or later). Run the entire example in the same environment; the CLI installation and version check are included below.\n- A compatible Python 3.11+ interpreter available as python3, plus the runtime requirements of the two installed Tools. The generated project uses a Bash script, not a Harness Agent Package.\n- An OpenAI API key for the summarization Tool, set in your terminal before execution. Public Template scaffolding does not require an AgentPM account.\n- Use the supplied sample notes for the first run. Inspect generated files and never place a credential in Template variables, generated source or a committed file.\n\nDocument conversion runs locally; the summarization Tool makes a paid Luna request. Budget under US$0.01 for the supplied sample at current prices, with the actual cost depending on input length, model usage and provider pricing.\n\n<a id=\"cli-install\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#guide-title",
+            "heading_id": "guide-title",
+            "headings": ["Start a daily-brief project from a Template"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/from-a-template.md"
+          }
+        },
+        {
+          "score": 0.7337441395335325,
+          "source_id": "start.from-a-template",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template",
+          "text": "Source: Start from a Template\nRole: official-product-guide\nPurpose: Scaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\nSection: Start a daily-brief project from a Template > Create your project\n\n## Create your project\n\nRequired step.\n\nChoose the pinned public Template and create an owned workspace with `agentpm new`. This generates files and installs the declared dependencies; it doesn't start the workflow. Read the generated project before executing its entrypoint.\n\n**Create your project** · Command · bash\n\n```bash\nagentpm new @zack/cli-automation-worker@0.1.2 my-project --var project_name=my-project --var 'workflow_label=Daily Brief'\ncd my-project\n```\n\nCheck: Enter the generated directory before running later commands.\n\n<a id=\"prepare-1\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#scaffold",
+            "heading_id": "scaffold",
+            "headings": [
+              "Start a daily-brief project from a Template",
+              "Create your project"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/from-a-template.md"
+          }
+        },
+        {
+          "score": 0.7063757691351318,
+          "source_id": "start.from-a-template",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template",
+          "text": "Source: Start from a Template\nRole: official-product-guide\nPurpose: Scaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\nSection: Start a daily-brief project from a Template > Install the CLI in your shell\n\n## Install the CLI in your shell\n\nRequired step.\n\nUse Homebrew in the same macOS/Linux/WSL Bash environment where you'll scaffold and run this shell-first Template. If you use WSL, install and execute everything inside WSL. Do not use a native Windows Scoop installation for commands you intend to execute in WSL.\n\n**Install the CLI in your shell** · Command · bash\n\n```bash\nbrew tap agentpm-dev/tap\nbrew install agentpm\nagentpm --version\n```\n\nCheck: `agentpm --version` shows CLI 0.1.49 or later.\n\n<a id=\"scaffold\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#cli-install",
+            "heading_id": "cli-install",
+            "headings": [
+              "Start a daily-brief project from a Template",
+              "Install the CLI in your shell"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/from-a-template.md"
+          }
+        },
+        {
+          "score": 0.7018161915452708,
+          "source_id": "examples",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/examples",
+          "text": "Source: Browse by goal\nRole: official-product-guide\nPurpose: Browse AgentPM-maintained examples by goal, from standalone Components and Templates to hosted Harness and custom integrations.\nSection: Find a working example > Generate a daily brief workflow\n\n## Generate a daily brief workflow\n\nTurn local documents and notes into a daily brief with a shell-first generated workspace.\n\n**Goals:** Templates\n\n**Difficulty:** Starter\n\n**Example type:** Workflow\n\n**Credentials:** Model API key\n\nProduce a brief from the documented local inputs.\n\nlive-executed · agentpm-run · agentpm-dev\n\n- AgentPM CLI 0.1.49+\n- Python 3.11+ (compatible interpreter)\n- Bash or WSL\n- OPENAI\\_API\\_KEY for real model requests (usage may be billed)\n- CLI 0.1.48 needs a follow-up agentpm install after generation to provision Python Tools; the documented flow requires 0.1.49+.\n\nSource revision: 693f813eabebf208677e7b36e74a08a0e4cca36e\n\n[View source](https://github.com/agentpm-dev/agentpm-examples/tree/693f813eabebf208677e7b36e74a08a0e4cca36e/app-cli-automation-worker)\n\n[Read the guide](/docs/v0.2/start/from-a-template)\n\nTemplate reference: `@zack/cli-automation-worker@0.1.2`\n\n[View authored Template source](https://github.com/agentpm-dev/agentpm-examples/tree/693f813eabebf208677e7b36e74a08a0e4cca36e/template-packages/cli-automation-worker)\n\n[Using a Template](/docs/v0.2/templates/use)\n\n[Generated workspace anatomy](/docs/v0.2/templates/workspace)\n\n2026-12-22; local CLI 0.1.49 candidate (not a published-release claim): Checked-in app installed summarize-text 0.1.12 and passed signed/attested frozen replay and native tests. Its real shell workflow wrote a brief using Luna. Public Template 0.1.2 was generated and byte-matched to tested source.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/examples#generate-a-daily-brief-workflow",
+            "heading_id": "generate-a-daily-brief-workflow",
+            "headings": [
+              "Find a working example",
+              "Generate a daily brief workflow"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/examples.md"
+          }
+        },
+        {
+          "score": 0.6880435777936145,
+          "source_id": "start.from-a-template",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template",
+          "text": "Source: Start from a Template\nRole: official-product-guide\nPurpose: Scaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\nSection: Start a daily-brief project from a Template > Inspect and test the generated project\n\n## Inspect and test the generated project\n\nRequired step.\n\nReview `agent.json`, the generated README and the declared shell script. `agentpm new` installs the declared dependencies and prepares the Python Tool environments. Lint the generated project and run its tests before continuing; these checks do not make a model request.\n\n**Inspect and test the generated project** · Command · bash\n\n```bash\nagentpm lint\npython3 -m unittest discover -s tests -p 'test_*.py'\n```\n\nCheck: Review the output before continuing.\n\n<a id=\"prepare-2\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#prepare-1",
+            "heading_id": "prepare-1",
+            "headings": [
+              "Start a daily-brief project from a Template",
+              "Inspect and test the generated project"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/from-a-template.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "component-choice",
+      "query": "Which Component should hold executable code, reusable procedures, prepared retrieval context, memory record contracts or behavioral guidance?",
+      "sources": ["concepts.choose-a-component", "concepts.artifact-types"],
+      "terms": ["Tool", "Skill", "Knowledge"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.539015569962692,
+          "source_id": "concepts.choose-a-component",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component",
+          "text": "Source: Choose the right Component\nRole: official-product-guide\nPurpose: Pick reusable Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles, and Loops based on what you need.\nSection: Choose the right Component > Knowledge or Memory Blueprint?\n\n## Knowledge or Memory Blueprint?\n\nUse **Knowledge** for prepared information the consumer may need to consult: technical documentation, policies or a project handbook. AgentPM supports direct-context and vector-retrieval Knowledge packages, depending on how the information is prepared.\n\nUse a **Memory Blueprint** to define persistent record structures and lifecycle expectations, such as an active work thread that may change between Runs. A Blueprint is a declaration; it is **not the stored records themselves** or a promise that a particular runtime has supplied a Memory service.\n\nA maintainer guide can be Knowledge. The shape and retention policy for ongoing maintainer notes can be a Memory Blueprint.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component#knowledge-or-memory-blueprint",
+            "heading_id": "knowledge-or-memory-blueprint",
+            "headings": [
+              "Choose the right Component",
+              "Knowledge or Memory Blueprint?"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/choose-a-component.md"
+          }
+        },
+        {
+          "score": 0.524818115122452,
+          "source_id": "concepts.choose-a-component",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component",
+          "text": "Source: Choose the right Component\nRole: official-product-guide\nPurpose: Pick reusable Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles, and Loops based on what you need.\nSection: Choose the right Component > Combine Components when the task calls for it\n\n## Combine Components when the task calls for it\n\nA maintainer-assistance Agent Package might reference a Tool that summarizes notes, a Skill that explains the review process and Knowledge containing team guidance. A Loop could describe phases for the task. Another developer could reuse the Tool alone in a separate application.\n\nYou don't need all six kinds, and you don't need to adopt a particular Runner simply to reuse an individual Component.\n\n**An authored composition**\n\nAn Agent Package can reference independently reusable Components. These relationships declare composition; they do not establish execution order or local readiness.\n\n- Diagram element: Agent Package\n- Diagram element: Tool\n- Diagram element: Skill\n- Diagram element: Knowledge\n- Diagram element: Memory Blueprint\n- Diagram element: Instruction Profile\n- Diagram element: Loop\n- Agent Package → selected Components: authored dependencies and bindings.\n- A compatible Runner interprets a supported Loop; the package itself does not execute.\n\nWhen you're ready to describe how an Agent Package brings pieces together, continue to [Composition](/docs/v0.2/concepts/composition). To author a specific Component, follow its linked guide.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component#combine-components-when-the-task-calls-for-it",
+            "heading_id": "combine-components-when-the-task-calls-for-it",
+            "headings": [
+              "Choose the right Component",
+              "Combine Components when the task calls for it"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/choose-a-component.md"
+          }
+        },
+        {
+          "score": 0.5223154407766131,
+          "source_id": "concepts.choose-a-component",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component",
+          "text": "Source: Choose the right Component\nRole: official-product-guide\nPurpose: Pick reusable Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles, and Loops based on what you need.\nSection: Choose the right Component > Start with the job\n\n## Start with the job\n\n| I need to…                                          | Start with…                                               | Why                                                                    |\n| --------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------- |\n| Call an API, transform a document or summarize text | [**Tool**](/docs/v0.2/components/tools)                   | Software can invoke a concrete operation with defined input and output |\n| Give a developer or agent a reusable procedure      | [**Skill**](/docs/v0.2/components/skills)                 | It packages instructions and related resources                         |\n| Supply prepared reference information               | [**Knowledge**](/docs/v0.2/components/knowledge)          | The consumer can read or retrieve authored context                     |\n| Define ongoing records and their maintenance rules  | [**Memory Blueprint**](/docs/v0.2/components/memory)      | It describes the shape and lifecycle of persistent information         |\n| Define a role, objectives or behavioral boundaries  | [**Instruction Profile**](/docs/v0.2/components/profiles) | It expresses how an agent is intended to approach its work             |\n| Describe phases, possible outcomes and transitions  | [**Loop**](/docs/v0.2/components/loops)                   | It captures the authored structure of a workflow                       |",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component#start-with-the-job",
+            "heading_id": "start-with-the-job",
+            "headings": ["Choose the right Component", "Start with the job"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/choose-a-component.md"
+          }
+        },
+        {
+          "score": 0.5191709740029176,
+          "source_id": "concepts.choose-a-component",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component",
+          "text": "Source: Choose the right Component\nRole: official-product-guide\nPurpose: Pick reusable Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles, and Loops based on what you need.\nSection: Choose the right Component > Start with the job\n\nThese are starting points for an application that may need several Components or only one.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component#start-with-the-job",
+            "heading_id": "start-with-the-job",
+            "headings": ["Choose the right Component", "Start with the job"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/choose-a-component.md"
+          }
+        },
+        {
+          "score": 0.5127627386225797,
+          "source_id": "components.memory",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory",
+          "text": "Source: Memory Blueprints\nRole: official-product-guide\nPurpose: Declare record contracts, logical spaces, scopes and lifecycle policies, then inspect the generated contracts.\nSection: Memory Blueprints > What the reference Harness supports\n\nBinding exposes eligible spaces, not all records or unrestricted storage access. Actual scope values, Loop direct-read/write policy, contracts and runtime authorization still apply. The Registry's **Spaces & record contracts** and **Lifecycle** sections show the selected release's declarations, never its consumers' private stored records.\n\nContinue to [Memory lifecycle operations](/docs/v0.2/components/memory/lifecycle), [Composition](/docs/v0.2/concepts/composition) and the [APDS Memory chapter](/standards/agentpm/1.0.0#9-memory-blueprints-spaces-and-lifecycle-operations).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory#what-the-reference-harness-supports",
+            "heading_id": "what-the-reference-harness-supports",
+            "headings": [
+              "Memory Blueprints",
+              "What the reference Harness supports"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/memory.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "query": "How do Agent Package dependencies differ from global and phase bindings, and how are a Skill's inherited Tools bound?",
+      "sources": ["concepts.composition", "reference.manifest"],
+      "terms": ["bindings", "Skill"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.7170327855595333,
+          "source_id": "components.skills",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills",
+          "text": "Source: Skills\nRole: official-product-guide\nPurpose: Understand Skill instructions, resources, Tool dependencies, inherited capabilities and their scope in an Agent Package.\nSection: Skills > Tools declared by Skills\n\n## Tools declared by Skills\n\nThe top-level `tools` array is optional. Omit it or use `\"tools\": []` for a Tool-free Skill; declare Tool dependencies there when needed. Skills cannot declare other Skills as dependencies. An Agent Package or Template may depend on a Skill. For example, an issue-review Skill may depend on a summarize-text Tool and explain when to invoke it.\n\nThe important composition rule is **inheritance**: if an Agent Package binds that Skill globally, its declared Tool dependencies become candidate capabilities globally. If the Skill is bound to a specific Loop phase, the inherited Tools are candidates in that phase. The Agent does **not** need to redundantly declare and bind every Tool solely because the Skill depends on it.\n\n````text\nAgent Package\n  global Skill binding: issue-review\n    -> Skill's declared summarize-text Tool is a global candidate\n\nLoop phase policy\n    -> can further restrict Tool use, including inherited Tools\n````\n\nNeither the Skill binding nor the inherited dependency invokes a Tool by itself. The compatible Runner still determines effective capabilities and enforces the Loop's access policy. For how dependency collections differ from bindings, see [Composition](/docs/v0.2/concepts/composition).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills#tools-declared-by-skills",
+            "heading_id": "tools-declared-by-skills",
+            "headings": ["Skills", "Tools declared by Skills"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/skills.md"
+          }
+        },
+        {
+          "score": 0.6501212857393204,
+          "source_id": "components.skills",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills",
+          "text": "Source: Skills\nRole: official-product-guide\nPurpose: Understand Skill instructions, resources, Tool dependencies, inherited capabilities and their scope in an Agent Package.\nSection: Skills\n\n# Skills\n\nA **Skill** packages reusable procedural instructions and optional supporting resources. Its primary content tells an agent, application or reader *how to approach a task*. A Skill can work without Tools, or it can declare Tool dependencies that support the procedure.\n\nFor guidance on **choosing** a Skill over another Component, see [Choose the right Component](/docs/v0.2/concepts/choose-a-component). Here we'll examine the package and its runtime participation.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills#skills",
+            "heading_id": "skills",
+            "headings": ["Skills"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/skills.md"
+          }
+        },
+        {
+          "score": 0.6480541328843047,
+          "source_id": "concepts.composition",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/composition",
+          "text": "Source: Composition\nRole: official-product-guide\nPurpose: Understand how an Agent Package declares dependencies, binds participation and describes workflow access.\nSection: Composition > Bindings: where the parts participate\n\n## Bindings: where the parts participate\n\nA **binding** describes where a declared Component is intended to be available, either globally or in named Loop phases.\n\nFor example, a maintainer system might use an Instruction Profile throughout a Run, while making a summarization Tool available only when inspecting or drafting an issue.\n\nThe important distinction is:\n\n- **Dependency:** this Tool or other Component is part of the Agent Package.\n- **Binding:** this declared Component participates in these parts of the agent's workflow.\n\nBindings refer to declared dependencies rather than creating new ones. Some Components, including Skills, can bring their own declared dependencies. For example, a Skill may declare Tools that participate where that Skill is bound.\n\nFor exact fields, inherited Tool participation and Memory operation semantics, consult the [Manifest reference](/docs/v0.2/reference/manifest), [Skills](/docs/v0.2/components/skills) and [Memory contracts](/docs/v0.2/reference/memory-contracts).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/composition#bindings-where-the-parts-participate",
+            "heading_id": "bindings-where-the-parts-participate",
+            "headings": [
+              "Composition",
+              "Bindings: where the parts participate"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/composition.md"
+          }
+        },
+        {
+          "score": 0.6451793700992177,
+          "source_id": "components.skills",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills",
+          "text": "Source: Skills\nRole: official-product-guide\nPurpose: Understand Skill instructions, resources, Tool dependencies, inherited capabilities and their scope in an Agent Package.\nSection: Skills > References, scripts and compatibility\n\n## References, scripts and compatibility\n\n- `skill.references` records files that support the authored procedure. The Harness resource-reading action can make declared entrypoint/reference text available in an eligible phase.\n- `skill.scripts` packages helper files. A script's presence does **not** grant shell execution or the ability to call unrelated Tools.\n- `skill.compatibility` records descriptive hints about model families, runtimes or environments. Hints help discovery and integration planning; they do not override permission checks or guarantee execution.\n- A Skill is **not** a direct JSON-in/JSON-out Tool and is not invoked with `agentpm run` merely because it includes a script.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/skills#references-scripts-and-compatibility",
+            "heading_id": "references-scripts-and-compatibility",
+            "headings": ["Skills", "References, scripts and compatibility"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/skills.md"
+          }
+        },
+        {
+          "score": 0.6391225202109094,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 5. Say where the Components participate\n\n## 5. Say where the Components participate\n\nA **binding** describes where a declared Component is intended to participate. In this small example, we'll make the Tool and Profile available globally, subject to the Loop's own access restrictions.\n\nAdd a `bindings` object:\n\n```json\n\"bindings\": {\n  \"consumer_context\": { \"file\": \"maintainer-context.md\" },\n  \"global\": {\n    \"tools\": [\"@zack/summarize-text\"],\n    \"profiles\": [\"@zack/devwork-maintainer-style\"]\n  }\n}\n```\n\nBindings don't create new dependencies, override Loop restrictions or run Tools automatically. They describe intended participation using package identities that the definition already declares.\n\nConsumer context is **optional**. This example uses `maintainer-context.md` for workspace guidance, but Harness can run without it. To follow this example, create the file alongside `agent.json`:\n\n```text\nWork only from the supplied note. Prepare a concise handoff with the problem,\nworkaround and next action. Do not fetch repository data or perform external writes.\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#5-say-where-the-components-participate",
+            "heading_id": "5-say-where-the-components-participate",
+            "headings": [
+              "Build an Agent Package",
+              "5. Say where the Components participate"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-versus-run",
+      "query": "Does loadAgent execute an Agent Package, or do I need HarnessClient to start a Run separately?",
+      "sources": ["reference.sdk.node", "run.node", "reference.sdk.harness"],
+      "terms": ["loadAgent", "Harness"],
+      "passed": false,
+      "missing_terms": ["loadAgent", "Harness"],
+      "results": [
+        {
+          "score": 0.6658688451806443,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 8. Configure Harness\n\n## 8. Configure Harness\n\nConfigure a supported model and local runtime environment by saving `agentpm.harness.json` in this workspace:\n\n```json\n{\n  \"version\": 1,\n  \"model\": { \"provider\": \"openai\", \"model\": \"gpt-6-luna\", \"options\": { \"reasoning_effort\": \"none\" } },\n  \"runtime\": {\n    \"limits\": {\n      \"max_steps\": 3,\n      \"max_model_calls_per_phase\": 3,\n      \"max_actions_per_phase\": 4,\n      \"max_tool_call_repairs\": 0,\n      \"max_structured_output_repairs\": 0,\n      \"max_memory_operation_repairs\": 0\n    }\n  },\n  \"trace\": { \"enabled\": true, \"level\": \"normal\", \"content\": \"redacted\" }\n}\n```\n\nThis trace policy redacts recognized content fields; it does not hide every string in the report or terminal answer. Review saved files before sharing them.\n\nSet the OpenAI credential **in your terminal**, not in `agent.json` or the config file. Choose the syntax for your shell.\n\n**Bash (macOS/Linux/WSL):**\n\n```bash title=\"Set model credential\"\nexport OPENAI_API_KEY='your-key'\n```\n\n**PowerShell (native Windows):**\n\n```powershell title=\"Set model credential\"\n$env:OPENAI_API_KEY='your-key'\n```\n\nThe PowerShell example shows credential syntax only. The complete Build workflow above uses Bash or WSL. Keep the credential in the terminal used to run Harness.\n\nCheck local readiness before executing:\n\n```bash\nagentpm harness --json\n```\n\nPreflight inspects the Runner's support and environment; it does **not** run the agent. Resolve missing-provider, model or interpreter diagnostics before proceeding.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#8-configure-harness",
+            "heading_id": "8-configure-harness",
+            "headings": ["Build an Agent Package", "8. Configure Harness"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.6448980994464262,
+          "source_id": "run.choose-integration",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/choose-integration",
+          "text": "Source: Choose an integration approach\nRole: official-product-guide\nPurpose: Decide whether to run a Tool, inspect installed Components, execute Harness or connect through MCP.\nSection: Choose an integration approach > Run an Agent Package's Loop\n\n## Run an Agent Package's Loop\n\nTo have Harness coordinate work through an Agent Package's authored Loop, continue to [Run with Harness](/docs/v0.2/run/harness). Harness needs its own model/provider configuration and readiness checks. You can use its interactive TUI, run a single headless task, or let an application manage the Session through an SDK.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/choose-integration#run-an-agent-packages-loop",
+            "heading_id": "run-an-agent-packages-loop",
+            "headings": [
+              "Choose an integration approach",
+              "Run an Agent Package's Loop"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/choose-integration.md"
+          }
+        },
+        {
+          "score": 0.6437195128627751,
+          "source_id": "reference.cli.harness",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/harness",
+          "text": "Source: agentpm harness\nRole: official-product-guide\nPurpose: Preflight and execute a compatible Agent Package using AgentPM Harness.\nSection: agentpm harness > Examples\n\n## Examples\n\nWith the Agent Package installed and its model/configuration prepared:\n\n```bash\nagentpm harness @zack/devwork-copilot@0.1.12\nagentpm harness @zack/devwork-copilot@0.1.12 --json\nagentpm harness @zack/devwork-copilot@0.1.12 --headless --input-file task.txt --report reports/run.json\n```\n\nThe first starts the TUI; the second only reports preflight; the third reads input from `task.txt` and executes one Run. See [Run with Harness](/docs/v0.2/run/harness) for configuration and prerequisites.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/harness#examples",
+            "heading_id": "examples",
+            "headings": ["agentpm harness", "Examples"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/harness.md"
+          }
+        },
+        {
+          "score": 0.6430110392016117,
+          "source_id": "run.harness",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/harness",
+          "text": "Source: Run with Harness\nRole: official-product-guide\nPurpose: Use AgentPM's Runner in a terminal, headless script or SDK-controlled session, and inspect what happened.\nSection: Run with Harness\n\n# Run with Harness\n\n**Harness** is AgentPM's built-in **Runner**: the program that interprets a supported Agent Package and executes its authored Loop. Installing an Agent Package prepares its definition and dependencies; **running it** is a separate operation.\n\nUse Harness when you want AgentPM to manage Loop phases, model calls, available Tools, Knowledge/Memory access, approvals, events and terminal results. For independent Tool invocation, use [Choose an integration approach](/docs/v0.2/run/choose-integration) instead.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/harness#run-with-harness",
+            "heading_id": "run-with-harness",
+            "headings": ["Run with Harness"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/harness.md"
+          }
+        },
+        {
+          "score": 0.6334654358307238,
+          "source_id": "run.harness",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/harness",
+          "text": "Source: Run with Harness\nRole: official-product-guide\nPurpose: Use AgentPM's Runner in a terminal, headless script or SDK-controlled session, and inspect what happened.\nSection: Run with Harness > Create a workspace for an Agent Package\n\n## Create a workspace for an Agent Package\n\nThe [Harness Minimal Agent Template](https://agentpackagemanager.com/templates/b062f6a6-1188-4ecd-9fac-722e27d7fcf5/v0.1.3/overview) scaffolds a workspace that uses the [@zack/devwork-copilot@0.1.12](https://agentpackagemanager.com/agents/3199cd1c-dfe1-4f08-92a9-fdebef838c86/v0.1.12/overview) Agent Package. It supplies the application files and Harness configuration you can adapt for your environment.\n\nCreate the workspace with:\n\n```bash\nagentpm new @zack/harness-minimal-agent@0.1.3 my-harness-agent\ncd my-harness-agent\nagentpm --version\n```\n\nBefore running this workspace:\n\n- **Model:** The default configuration uses OpenAI. Set `OPENAI_API_KEY`, or configure another supported provider.\n- **Memory context:** The Template already sets `scopes.user` and `scopes.repository` in `agentpm.harness.json` to identify the example maintainer and repository. Leave these unchanged for your first Run; use your own identifiers when adapting the workspace.\n- **Knowledge retrieval:** Leave this unconfigured for your first Run. A limited Knowledge-support notice is expected; continue checking the other preflight diagnostics. To enable retrieval later, see [Custom providers → Knowledge](/docs/v0.2/run/providers#knowledge-connect-an-existing-retrieval-backend).\n- **Ollama alternative:** If you choose the optional local Ollama configuration, start the required local model first.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/harness#create-a-workspace-for-an-agent-package",
+            "heading_id": "create-a-workspace-for-an-agent-package",
+            "headings": [
+              "Run with Harness",
+              "Create a workspace for an Agent Package"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/harness.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "knowledge-memory",
+      "query": "How does prepared Knowledge differ from a Memory Blueprint and the live Memory records stored by a runtime?",
+      "sources": [
+        "concepts.choose-a-component",
+        "components.memory",
+        "components.knowledge",
+        "reference.memory-contracts"
+      ],
+      "terms": ["Knowledge", "Memory"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6951086332777904,
+          "source_id": "components.memory",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory",
+          "text": "Source: Memory Blueprints\nRole: official-product-guide\nPurpose: Declare record contracts, logical spaces, scopes and lifecycle policies, then inspect the generated contracts.\nSection: Memory Blueprints\n\n# Memory Blueprints\n\nA **Memory Blueprint** declares the structure and intended lifecycle of durable information: record types, logical spaces, retrieval and governance. It describes memory; it does not contain someone's live records or automatically provision a hosted database.\n\nFor the choice between prepared Knowledge and evolving Memory, see [Choose the right Component](/docs/v0.2/concepts/choose-a-component#knowledge-or-memory-blueprint).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory#memory-blueprints",
+            "heading_id": "memory-blueprints",
+            "headings": ["Memory Blueprints"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/memory.md"
+          }
+        },
+        {
+          "score": 0.61605521501307,
+          "source_id": "concepts.choose-a-component",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component",
+          "text": "Source: Choose the right Component\nRole: official-product-guide\nPurpose: Pick reusable Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles, and Loops based on what you need.\nSection: Choose the right Component > Knowledge or Memory Blueprint?\n\n## Knowledge or Memory Blueprint?\n\nUse **Knowledge** for prepared information the consumer may need to consult: technical documentation, policies or a project handbook. AgentPM supports direct-context and vector-retrieval Knowledge packages, depending on how the information is prepared.\n\nUse a **Memory Blueprint** to define persistent record structures and lifecycle expectations, such as an active work thread that may change between Runs. A Blueprint is a declaration; it is **not the stored records themselves** or a promise that a particular runtime has supplied a Memory service.\n\nA maintainer guide can be Knowledge. The shape and retention policy for ongoing maintainer notes can be a Memory Blueprint.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/choose-a-component#knowledge-or-memory-blueprint",
+            "heading_id": "knowledge-or-memory-blueprint",
+            "headings": [
+              "Choose the right Component",
+              "Knowledge or Memory Blueprint?"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/choose-a-component.md"
+          }
+        },
+        {
+          "score": 0.6096448150398586,
+          "source_id": "reference.memory-contracts",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/memory-contracts",
+          "text": "Source: Memory contracts\nRole: official-product-guide\nPurpose: Follow a Memory Blueprint from authored files through generated contracts to a matching record.\nSection: Memory contracts > 1. Define the Blueprint > Blueprint and runtime data\n\n### Blueprint and runtime data\n\nThe declarations in `agent.json` connect the space to its content schema:\n\n| Field in `agent.json`                 | This example                                                                     | Meaning                                                                                |\n| ------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |\n| `memory.scopes.user`                  | Names the user partition                                                         | The author declares the key; the application supplies its value.                       |\n| `memory.record_types.user_preference` | Version `1.0.0`, schema `schemas/user-preference.schema.json`                    | Identifies the content contract and the file to read.                                  |\n| `memory.spaces.preferences`           | `document`, record type `user_preference`, scope `[\"user\"]`, retrieval `[\"key\"]` | One current preferences record for each user.                                          |\n| `memory.operations`                   | Omitted                                                                          | Optional lifecycle transformations/deletion have their own bindings and authorization. |",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/memory-contracts#blueprint-and-runtime-data",
+            "heading_id": "blueprint-and-runtime-data",
+            "headings": [
+              "Memory contracts",
+              "1. Define the Blueprint",
+              "Blueprint and runtime data"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/memory-contracts.md"
+          }
+        },
+        {
+          "score": 0.591839512176167,
+          "source_id": "reference.memory-contracts",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/memory-contracts",
+          "text": "Source: Memory contracts\nRole: official-product-guide\nPurpose: Follow a Memory Blueprint from authored files through generated contracts to a matching record.\nSection: Memory contracts\n\n# Memory contracts\n\nA **Memory Blueprint** defines record content, logical spaces and policies. Follow one fictional reading app from its Blueprint definition to a generated contract, then a record storing a reader's preferred color.\n\nThis example uses a `preferences` document space with one current record per user. The author names the scope `user`; the consuming application later supplies `reader-42` and the preference `blue`. Those live values are not part of the published Blueprint.\n\nThe [APDS Memory rules](/standards/agentpm/1.0.0#9-memory-blueprints-spaces-and-lifecycle-operations) define portable semantics. A compatible backend may store records differently while preserving the logical contract. The generated files below are AgentPM's validation format; building them does not create a database. See [Memory Blueprints](/docs/v0.2/components/memory) for the broader authoring guide.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/memory-contracts#memory-contracts",
+            "heading_id": "memory-contracts",
+            "headings": ["Memory contracts"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/memory-contracts.md"
+          }
+        },
+        {
+          "score": 0.5872663819892419,
+          "source_id": "components.memory",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory",
+          "text": "Source: Memory Blueprints\nRole: official-product-guide\nPurpose: Declare record contracts, logical spaces, scopes and lifecycle policies, then inspect the generated contracts.\nSection: Memory Blueprints > The Blueprint's layers\n\n## The Blueprint's layers\n\n- **Scopes** name the partition dimensions.\n- **Record types** name versioned JSON Schema content contracts, independently of the package version.\n- **Spaces** select a model, allowed record types, scope keys, retrieval modes and optional capacity/retention.\n- **Lifecycle operations** declare consolidation, transformation or deletion under their own bindings and triggers.\n- **Governance annotations** classify fields and constrain persistence or sharing. They do not grant access or provide encryption.\n\nThe runtime record envelope includes `id`, `record_type`, `space`, `scope`, `schema_version`, `created_at` and `content`; sequences also require `ordinal`. Timestamps, expiration and provenance have defined meanings. See [Memory contracts](/docs/v0.2/reference/memory-contracts) and the [APDS logical envelope](/standards/agentpm/1.0.0#apds-mem-013).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/components/memory#the-blueprints-layers",
+            "heading_id": "the-blueprints-layers",
+            "headings": ["Memory Blueprints", "The Blueprint's layers"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/components/memory.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "package-publish",
+      "query": "What is the difference between agentpm package, agentpm publish --dry-run and agentpm publish --build?",
+      "sources": [
+        "reference.cli.package",
+        "reference.cli.publish",
+        "workflows.publish-from-ci",
+        "workflows.publish"
+      ],
+      "terms": ["--dry-run", "--build"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6968586398499698,
+          "source_id": "reference.cli.publish",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/publish",
+          "text": "Source: agentpm publish\nRole: official-product-guide\nPurpose: Validate, package and publish a new immutable package version to the Registry.\nSection: agentpm publish > Source and saved-build modes\n\n## Source and saved-build modes\n\n| Mode                         | Inputs and side effects                                                                                              |\n| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |\n| Source publication           | Read `agent.json`, validate, collect/package files, reserve, upload and finalize the new version                     |\n| `--dry-run`                  | Validate and prepare a local artifact without upload; may create/update recorded Python resolution in `agent.lock`   |\n| `--dry-run --refresh-python` | Explicitly replace local Python resolution for changed dependency inputs                                             |\n| Repeated `--build`           | Publish saved bundles after verifying archive hashes, metadata, manifest validity, kind/version and target inventory |\n\n`--build` conflicts with `--dry-run` and `--refresh-python`. `--expect-build-target` requires saved builds and verifies their packaging hosts. A matrix missing an expected host fails before upload. Duplicate payload targets and mixed portable/concrete claims fail; do not relabel or discard artifacts to bypass those checks.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/publish#source-and-saved-build-modes",
+            "heading_id": "source-and-saved-build-modes",
+            "headings": ["agentpm publish", "Source and saved-build modes"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/publish.md"
+          }
+        },
+        {
+          "score": 0.6791359114235446,
+          "source_id": "reference.cli.publish",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/publish",
+          "text": "Source: agentpm publish\nRole: official-product-guide\nPurpose: Validate, package and publish a new immutable package version to the Registry.\nSection: agentpm publish > Examples\n\n## Examples\n\nFor an authored package and a publisher namespace you control:\n\n```bash\nagentpm publish --dry-run\nagentpm publish --namespace your-handle\nagentpm publish --build target/agentpm/build/package-build.json --namespace your-handle\n```\n\nThe last command requires a bundle made by [agentpm package](/docs/v0.2/reference/cli/package). Publishing uploads a new version; use [Publish](/docs/v0.2/workflows/publish) for account, namespace and signing setup and [Publish from CI](/docs/v0.2/workflows/publish-from-ci) for a complete saved-build workflow.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/publish#examples",
+            "heading_id": "examples",
+            "headings": ["agentpm publish", "Examples"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/publish.md"
+          }
+        },
+        {
+          "score": 0.6656375295536382,
+          "source_id": "reference.cli.package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package",
+          "text": "Source: agentpm package\nRole: official-product-guide\nPurpose: Build a package archive and portable build descriptor without publishing.\nSection: agentpm package > Behavior and output\n\n## Behavior and output\n\n- Requires an explicit supported standard and canonical standalone validation. Packaging performs file and build-readiness checks separately from standard conformance and does not establish Runner readiness.\n- Produces a package archive and its sibling `package-build.json`. Keep the two files together when moving a build bundle.\n- Reuses a prepared, fresh Python resolution; use [publish dry-run](/docs/v0.2/reference/cli/publish) to prepare or refresh Python resolutions, not this command.\n- Does not upload or publish a release.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package#behavior-and-output",
+            "heading_id": "behavior-and-output",
+            "headings": ["agentpm package", "Behavior and output"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/package.md"
+          }
+        },
+        {
+          "score": 0.6614073802711462,
+          "source_id": "reference.cli.package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package",
+          "text": "Source: agentpm package\nRole: official-product-guide\nPurpose: Build a package archive and portable build descriptor without publishing.\nSection: agentpm package > Publication is separate\n\n## Publication is separate\n\nPass the saved descriptor to [agentpm publish](/docs/v0.2/reference/cli/publish) using `--build`. The publish command verifies the saved archive and metadata before upload. Use the [saved-build CI workflow](/docs/v0.2/workflows/publish-from-ci) for fan-in, required targets and signing. A publish dry-run prepares a local artifact without uploading; it does not replace the portable build descriptor workflow.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package#publication-is-separate",
+            "heading_id": "publication-is-separate",
+            "headings": ["agentpm package", "Publication is separate"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/package.md"
+          }
+        },
+        {
+          "score": 0.6581623562582178,
+          "source_id": "reference.cli.package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package",
+          "text": "Source: agentpm package\nRole: official-product-guide\nPurpose: Build a package archive and portable build descriptor without publishing.\nSection: agentpm package > Examples\n\n## Examples\n\n**Command** · bash\n\n```bash\n# Python Tools with Python dependencies: prepare a missing/stale resolution first.\nagentpm publish --dry-run\n\nagentpm package --strict --machine --output target/agentpm/build\n```\n\nUses the current manifest and the specified build destination. The optional Python preparation step records its resolution in `agent.lock` and currently requires a configured AgentPM token. `agentpm package` itself builds without authentication. See [Publish from CI](/docs/v0.2/workflows/publish-from-ci) for complete portable and multi-platform build workflows.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/package#examples",
+            "heading_id": "examples",
+            "headings": ["agentpm package", "Examples"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/cli/package.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "apds-no-loop",
+      "query": "Under APDS 1.0.0, can an Agent Package omit a Loop, and does conformance prove that a Runner can execute it?",
+      "sources": ["apds.README", "apds.semantics"],
+      "terms": ["Loop", "Runner"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6659419701960481,
+          "source_id": "reference.apds",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/apds",
+          "text": "Source: APDS 1.0.0 specification\nRole: official-product-guide\nPurpose: Find the authoritative APDS schema, semantic rules, conformance scopes and fixtures.\nSection: APDS > Interpret composition separately\n\nAn Agent Package can be APDS-valid with no dependencies or Loop. Harness needs a supported Loop and configured runtime to execute it. A valid definition, Runner support and local readiness are separate questions. See [Composition](/docs/v0.2/concepts/composition), [Run with Harness](/docs/v0.2/run/harness) and [Harness configuration](harness-config).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/apds#interpret-composition-separately",
+            "heading_id": "interpret-composition-separately",
+            "headings": ["APDS", "Interpret composition separately"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/apds.md"
+          }
+        },
+        {
+          "score": 0.6495889682895097,
+          "source_id": "apds.conformance.semantic-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/semantic-cases.md",
+          "text": "Source: APDS 1.0.0 conformance/semantic-cases.md\nRole: reference\nPurpose: These cases illustrate the [semantic rules](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md). They describe the context an evaluator needs and the expected interpretation. They do not prescribe a fixture serialization, diagnostic format or Runner implementation. A deterministic validation check examines declarations and supplied relationships; a Runner check observes capability or execution behavior. The [fixture index](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/c\nSection: APDS 1.0.0 semantic cases\n\n| H    | Otherwise valid Agent has neither Tools nor a Loop                                                                                                                                                            | Standalone validity is unaffected; a Runner may separately lack an execution strategy                                                                                                                                                                               | [GRAPH-001](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-graph-001), [CONF-004](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-conf-004)                                                                                            |",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/semantic-cases.md#apds-100-semantic-cases",
+            "heading_id": "apds-100-semantic-cases",
+            "headings": ["APDS 1.0.0 semantic cases"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/conformance/semantic-cases.md"
+          }
+        },
+        {
+          "score": 0.6475983478561353,
+          "source_id": "apds.semantics",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md",
+          "text": "Source: APDS 1.0.0 semantics.md\nRole: normative\nPurpose: **Identifier:** `agentpm` · **Version:** `1.0.0` · **Status:** normative specification This document defines what APDS 1.0.0 declarations mean. Start with the [README](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/README.md) for the artifact kinds and roles; use the [schema](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json) for exact field shapes. The [rule index](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentp\nSection: AgentPM APDS 1.0.0 semantics > 6. Loops and authored orchestration > APDS-LOOP-003\n\n### APDS-LOOP-003\n\n**Terminals.** A Runner MUST preserve `$end` as normal termination, `$abort` as abort termination and `$handoff` as yielding control rather than continuing this Loop. It may choose its own result representation and handoff mechanism.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-loop-003",
+            "heading_id": "apds-loop-003",
+            "headings": [
+              "AgentPM APDS 1.0.0 semantics",
+              "6. Loops and authored orchestration",
+              "APDS-LOOP-003"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/semantics.md"
+          }
+        },
+        {
+          "score": 0.6405326658171872,
+          "source_id": "apds.conformance.semantic-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/semantic-cases.md",
+          "text": "Source: APDS 1.0.0 conformance/semantic-cases.md\nRole: reference\nPurpose: These cases illustrate the [semantic rules](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md). They describe the context an evaluator needs and the expected interpretation. They do not prescribe a fixture serialization, diagnostic format or Runner implementation. A deterministic validation check examines declarations and supplied relationships; a Runner check observes capability or execution behavior. The [fixture index](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/c\nSection: APDS 1.0.0 semantic cases\n\n| O    | Phase `research` omits outcomes and transitions on `complete` to a valid destination                                                                                                                          | The transition names the implicit outcome validly; a Runner preserves that identifier without a mandated completion mechanism                                                                                                                                       | [LOOP-001](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-loop-001), [LOOP-002](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-loop-002): standalone graph checks; Runner interpretation                                              |",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/semantic-cases.md#apds-100-semantic-cases",
+            "heading_id": "apds-100-semantic-cases",
+            "headings": ["APDS 1.0.0 semantic cases"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/conformance/semantic-cases.md"
+          }
+        },
+        {
+          "score": 0.6341058607635075,
+          "source_id": "apds.semantics",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md",
+          "text": "Source: APDS 1.0.0 semantics.md\nRole: normative\nPurpose: **Identifier:** `agentpm` · **Version:** `1.0.0` · **Status:** normative specification This document defines what APDS 1.0.0 declarations mean. Start with the [README](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/README.md) for the artifact kinds and roles; use the [schema](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json) for exact field shapes. The [rule index](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentp\nSection: AgentPM APDS 1.0.0 semantics > 6. Loops and authored orchestration > APDS-LOOP-006\n\n### APDS-LOOP-006\n\n**Explicit error policy.** A Runner supporting the declared policy MUST interpret Tool failure actions as follows: `retry` permits at most `max_retries` additional attempts, then applies `on_exhausted`; `fail_phase` delegates to the declared phase-failure policy; `abort` and `handoff` preserve the corresponding terminal distinction. Retry requires a positive `max_retries` and `on_exhausted`; other actions MUST omit both. A policy capable of `fail_phase` MUST declare `phase_failure`, whose actions are `abort` or `handoff`. Omitted policies leave recovery to the Runner; they do not add an implicit authored retry or transition. Exception classification and backoff remain implementation choices.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/semantics.md#apds-loop-006",
+            "heading_id": "apds-loop-006",
+            "headings": [
+              "AgentPM APDS 1.0.0 semantics",
+              "6. Loops and authored orchestration",
+              "APDS-LOOP-006"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/semantics.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "apds-selector",
+      "query": "In normative APDS, does agent.json standard select the definition standard independently of $schema, and can unsupported standards silently fall back?",
+      "sources": ["apds.README", "apds.semantics"],
+      "terms": ["standard", "schema"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6791653393003425,
+          "source_id": "apds.manifest.schema",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+          "text": "Source: APDS 1.0.0 manifest.schema.json\nRole: normative\nPurpose: The following schema is normative. JSON Schema defaults are annotations. ```json {   \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",   \"$id\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",   \"type\": \"object\",   \"additionalProperties\": false,   \"$defs\": {     \"packageRef\": {       \"oneOf\": [         {           \"type\": \"string\",           \"minLength\": 1,           \"pattern\": \"^@[a-z][a-z0-9-]{0,63}/[a-z][a-z0-9-]{0,63}(?:@(0|[1-9]\\\\d*)\\\\.(0|[1-9]\\\\d*)(?:\\\\.(0|[1-9]\\\\d*))?(?:-[0-9A-Za-z.-]+)?(?:\\\\+[0-9A-Za-z.-]+)\nSection: APDS 1.0.0 manifest JSON Schema\n\n# APDS 1.0.0 manifest JSON Schema\n\nThe following schema is normative. JSON Schema defaults are annotations.\n\n```json\n{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+            "heading_id": "apds-100-manifest-json-schema",
+            "headings": ["APDS 1.0.0 manifest JSON Schema"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/manifest.schema.md"
+          }
+        },
+        {
+          "score": 0.6767346441142631,
+          "source_id": "apds.manifest.schema",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+          "text": "Source: APDS 1.0.0 manifest.schema.json\nRole: normative\nPurpose: The following schema is normative. JSON Schema defaults are annotations. ```json {   \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",   \"$id\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",   \"type\": \"object\",   \"additionalProperties\": false,   \"$defs\": {     \"packageRef\": {       \"oneOf\": [         {           \"type\": \"string\",           \"minLength\": 1,           \"pattern\": \"^@[a-z][a-z0-9-]{0,63}/[a-z][a-z0-9-]{0,63}(?:@(0|[1-9]\\\\d*)\\\\.(0|[1-9]\\\\d*)(?:\\\\.(0|[1-9]\\\\d*))?(?:-[0-9A-Za-z.-]+)?(?:\\\\+[0-9A-Za-z.-]+)\nSection: APDS 1.0.0 manifest JSON Schema\n\n\"required\": [\"kind\", \"name\", \"version\", \"description\", \"standard\"],\n\n  \"oneOf\": [\n    {\n      \"properties\": { \"kind\": { \"const\": \"agent\" } }\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"tool\" } },\n      \"required\": [\"entrypoint\", \"inputs\", \"outputs\", \"files\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"template\" } },\n      \"required\": [\"template\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"skill\" } },\n      \"required\": [\"skill\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"knowledge\" } },\n      \"required\": [\"knowledge\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"memory\" } },\n      \"required\": [\"memory\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"profile\" } },\n      \"required\": [\"profile\"]\n    },\n    {\n      \"properties\": { \"kind\": { \"const\": \"loop\" } },\n      \"required\": [\"loop\"]\n    }\n  ]\n}\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+            "heading_id": "apds-100-manifest-json-schema",
+            "headings": ["APDS 1.0.0 manifest JSON Schema"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/manifest.schema.md"
+          }
+        },
+        {
+          "score": 0.6752894728828034,
+          "source_id": "apds.README",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/README.md",
+          "text": "Source: APDS 1.0.0 README.md\nRole: normative\nPurpose: Agent Package Definition Standard **Identifier:** `agentpm` · **Version:** `1.0.0` · **Status:** normative specification AgentPM's Agent Package Definition Standard (APDS) **1.0.0** defines how Agent Packages and their reusable Components are described, composed and interpreted. An Agent Package is a complete, authored Agent system. It can combine Tools, Skills, Knowledge, Memory Blueprints, Instruction Profiles and a Loop in one reusable definition. For example, a document-review Agent Package might combine a Skill containing review instructions, a Knowledge package with reference material an\nSection: AgentPM APDS 1.0.0 > Declaring the standard\n\n## Declaring the standard\n\nA producer declares the intended contract through `standard`:\n\n```json\n{\n  \"kind\": \"agent\",\n  \"name\": \"document-reviewer\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Review documents and explain proposed changes.\",\n  \"standard\": { \"id\": \"agentpm\", \"version\": \"1.0.0\" }\n}\n```\n\nThe top-level `version` identifies the artifact version. `standard.id` and `standard.version` select the APDS 1.0.0 contract.\n\nAn optional `$schema` URI helps editors locate the structural schema; it is not a standard declaration and cannot override `standard`. A declaration is also not proof that anyone validated the package. Compatibility handling for older manifests without `standard` belongs to implementations, not to a second APDS authoring format.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/README.md#declaring-the-standard",
+            "heading_id": "declaring-the-standard",
+            "headings": ["AgentPM APDS 1.0.0", "Declaring the standard"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/README.md"
+          }
+        },
+        {
+          "score": 0.6705668716483365,
+          "source_id": "reference.manifest",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/manifest",
+          "text": "Source: agent.json manifest\nRole: official-product-guide\nPurpose: Shared and kind-specific agent.json fields, minimal examples and APDS 1.0.0 constraints.\nSection: Manifest > Declaring the standard\n\n## Declaring the standard\n\n`standard` selects the definition contract, which AgentPM validates offline from its supported bundle. `$schema` is an optional editor hint, separate from contract selection; arbitrary URLs stay unfetched, and missing or unsupported standards remain invalid for publication.\n\n```json title=\"Standard and editor schema (root excerpt)\"\n{\n  \"$schema\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",\n  \"standard\": { \"id\": \"agentpm\", \"version\": \"1.0.0\" }\n}\n```\n\nSee [APDS](apds) for schema/semantic precedence and standalone, resolved and packaged evaluation. Ordinary `agentpm lint` checks standalone authoring; `--strict` also rejects warnings. [Legacy local inspection](cli/lint#older-local-manifests) does not authorize publishing an undeclared definition.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/manifest#declaring-the-standard",
+            "heading_id": "declaring-the-standard",
+            "headings": ["Manifest", "Declaring the standard"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/manifest.md"
+          }
+        },
+        {
+          "score": 0.6688048983104325,
+          "source_id": "apds.manifest.schema",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+          "text": "Source: APDS 1.0.0 manifest.schema.json\nRole: normative\nPurpose: The following schema is normative. JSON Schema defaults are annotations. ```json {   \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",   \"$id\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",   \"type\": \"object\",   \"additionalProperties\": false,   \"$defs\": {     \"packageRef\": {       \"oneOf\": [         {           \"type\": \"string\",           \"minLength\": 1,           \"pattern\": \"^@[a-z][a-z0-9-]{0,63}/[a-z][a-z0-9-]{0,63}(?:@(0|[1-9]\\\\d*)\\\\.(0|[1-9]\\\\d*)(?:\\\\.(0|[1-9]\\\\d*))?(?:-[0-9A-Za-z.-]+)?(?:\\\\+[0-9A-Za-z.-]+)\nSection: APDS 1.0.0 manifest JSON Schema\n\n\"environment\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"vars\": {\n          \"type\": \"object\",\n          \"propertyNames\": { \"pattern\": \"^[A-Z][A-Z0-9_]*$\" },\n          \"additionalProperties\": { \"$ref\": \"#/$defs/envVar\" }\n        }\n      }\n    },\n\n    \"readme\": { \"type\": \"string\", \"minLength\": 1 },\n    \"skill\": { \"$ref\": \"#/$defs/skillMetadata\" },\n    \"template\": { \"$ref\": \"#/$defs/templateMetadata\" },\n\n    \"license\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"spdx\": {\n          \"type\": \"string\",\n          \"description\": \"SPDX identifier or expression (e.g., MIT, Apache-2.0, MIT OR Apache-2.0)\",\n          \"minLength\": 1\n        },\n        \"file\": { \"type\": \"string\", \"minLength\": 1 }\n      }\n    }\n  },\n\n  \"required\": [\"kind\", \"name\", \"version\", \"description\", \"standard\"],",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/manifest.schema.json",
+            "heading_id": "apds-100-manifest-json-schema",
+            "headings": ["APDS 1.0.0 manifest JSON Schema"],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "normative",
+            "source_path": "knowledge/source-text/apds-1.0.0/manifest.schema.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "query": "Why should the complete agent be an identifiable versioned software artifact instead of only reusing its individual tools?",
+      "sources": ["category.agent-package-management"],
+      "terms": ["agent", "package"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6398906133100265,
+          "source_id": "concepts.agent-packages",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/agent-packages",
+          "text": "Source: Agent Packages\nRole: official-product-guide\nPurpose: What an Agent Package describes, why the complete agent is worth versioning, and how a definition differs from a running agent.\nSection: Agent Packages > Why package the complete agent?\n\n## Why package the complete agent?\n\nImagine an engineering issue-triage assistant that relies on a Tool to summarize text, instructions for reviewing issues, prepared maintainer guidance and a workflow for deciding what happens next.\n\nPassing the application repository to another developer might not be enough. They still need to identify the correct supporting pieces, versions and expectations. Without that information, reusing the assistant becomes an exercise in reconstructing its original setup.\n\nAn Agent Package makes the **authored system** the unit of reuse. Instead of treating its Tool or prompt as the whole agent, you can identify and share the definition that connects the pieces.\n\nIt complements Git repositories, language-specific dependencies and agent frameworks; it does not replace them.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/agent-packages#why-package-the-complete-agent",
+            "heading_id": "why-package-the-complete-agent",
+            "headings": ["Agent Packages", "Why package the complete agent?"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/agent-packages.md"
+          }
+        },
+        {
+          "score": 0.6381710856506939,
+          "source_id": "category.agent-package-management",
+          "source_uri": "https://agentpackagemanager.com/agent-package-management",
+          "text": "Source: Agent Package Management\nRole: category-explainer\nPurpose: Agent Package Management · A developer’s introduction\nSection: The agent itself should be a package. > We can share the pieces. Reusing the whole agent is harder.\n\n## We can share the pieces. Reusing the whole agent is harder.\n\nBy an AI agent, we mean software that uses a model, instructions, and available capabilities to carry out tasks. Imagine an engineer handing one to another team. The repository might contain the implementation, but getting it to behave as intended can also require finding the right tools, dependencies, instructions, knowledge sources, workflow rules, and runtime configuration.\n\nMost of those parts already have good tools around them. The friction appears when someone needs to understand and reconstruct *how they fit together*. That information is often spread across code, documentation, and assumptions known only to the original author.\n\nThe missing unit of reuse is not another library. It’s the agent system itself.\n\n- Git & repositories\n\n  Version and collaborate on source code.\n- npm & PyPI\n\n  Distribute JavaScript and Python libraries, respectively.\n- Agent frameworks & hosts\n\n  Build, configure, and execute agents in particular environments.\n- Model Context Protocol (MCP)\n\n  A protocol for connecting applications and agents to external capabilities.\n\nThese are useful, complementary systems. Agent Package Management addresses the complete agent as a reusable unit, not the elimination of its existing tools.\n\n02 · The software artifact",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/agent-package-management#why-heading",
+            "heading_id": "why-heading",
+            "headings": [
+              "The agent itself should be a package.",
+              "We can share the pieces. Reusing the whole agent is harder."
+            ],
+            "revision": "cf87620539424e788b9815236dce65929f8b748c",
+            "role": "category-explainer",
+            "source_path": "knowledge/source-text/category/agent-package-management.md"
+          }
+        },
+        {
+          "score": 0.6059311880108148,
+          "source_id": "concepts.artifact-types",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/artifact-types",
+          "text": "Source: Artifact types\nRole: official-product-guide\nPurpose: Understand the difference between Agent Packages, six independently reusable Components, and project Templates.\nSection: Artifact types > Agent Packages: the complete authored system\n\n## Agent Packages: the complete authored system\n\nAn Agent Package describes an agent's identity, dependencies and other authored expectations. It may reference several Components or none at all. \"Complete\" refers to the package definition under its selected standard, not a guarantee that the package is immediately runnable.\n\nFor the underlying idea, read [Agent Packages](/docs/v0.2/concepts/agent-packages).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/artifact-types#agent-packages-the-complete-authored-system",
+            "heading_id": "agent-packages-the-complete-authored-system",
+            "headings": [
+              "Artifact types",
+              "Agent Packages: the complete authored system"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/artifact-types.md"
+          }
+        },
+        {
+          "score": 0.5797489813027141,
+          "source_id": "concepts.artifact-types",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/artifact-types",
+          "text": "Source: Artifact types\nRole: official-product-guide\nPurpose: Understand the difference between Agent Packages, six independently reusable Components, and project Templates.\nSection: Artifact types > Components: independently reusable parts\n\n## Components: independently reusable parts\n\nThe six Components each describe a different responsibility.\n\n| Component | What it provides | Example |\n|---|---|---|\n| [**Tool**](/docs/v0.2/components/tools) | An executable operation with defined inputs and outputs | Summarize a note |\n| [**Skill**](/docs/v0.2/components/skills) | Reusable procedural instructions and supporting resources | A repeatable issue-triage procedure |\n| [**Knowledge**](/docs/v0.2/components/knowledge) | Prepared information available as context or for retrieval | A maintainer handbook |\n| [**Memory Blueprint**](/docs/v0.2/components/memory) | A declaration of persistent record shapes and lifecycle policies | Structure for ongoing work threads |\n| [**Instruction Profile**](/docs/v0.2/components/profiles) | Identity, objectives and behavioral guidance | A maintainer's review style |\n| [**Loop**](/docs/v0.2/components/loops) | Phases, outcomes, transitions and access policy | Inspect an issue, draft a response, then resolve or hand off |\n\nA Component can be published, installed and consumed without first creating an Agent Package. A Tool, for example, can be invoked directly or through an SDK. Declaring a Skill or a Loop is different from automatically executing any script or workflow it describes.\n\nAn Agent Package uses only the Components its system needs. These are **not six required slots**.\n\nIf you're deciding between them, see [Choose the right Component](/docs/v0.2/concepts/choose-a-component).",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/concepts/artifact-types#components-independently-reusable-parts",
+            "heading_id": "components-independently-reusable-parts",
+            "headings": [
+              "Artifact types",
+              "Components: independently reusable parts"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/concepts/artifact-types.md"
+          }
+        },
+        {
+          "score": 0.5785168670225973,
+          "source_id": "category.agent-package-management",
+          "source_uri": "https://agentpackagemanager.com/agent-package-management",
+          "text": "Source: Agent Package Management\nRole: category-explainer\nPurpose: Agent Package Management · A developer’s introduction\nSection: The agent itself should be a package. > Give the complete agent a versioned identity.\n\n## Give the complete agent a versioned identity.\n\nAn **Agent Package** is a versioned software artifact describing one complete authored agent system: its definition, the parts it depends on and the requirements a compatible consumer needs to understand it.\n\nIt doesn’t have to embed every dependency in one archive. Like an application that declares its libraries, it can reference independently published pieces and let a package manager resolve them.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/agent-package-management#artifact-heading",
+            "heading_id": "artifact-heading",
+            "headings": [
+              "The agent itself should be a package.",
+              "Give the complete agent a versioned identity."
+            ],
+            "revision": "cf87620539424e788b9815236dce65929f8b748c",
+            "role": "category-explainer",
+            "source_path": "knowledge/source-text/category/agent-package-management.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node-host",
+      "query": "In app-harness-sdk-host-node, what setup commands run the deterministic Node SDK host with model and approval callbacks?",
+      "sources": ["example.app-harness-sdk-host-node"],
+      "terms": ["pnpm", "Harness"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.690466231700438,
+          "source_id": "example.app-harness-sdk-host-node",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md",
+          "text": "Source: app-harness-sdk-host-node guide\nRole: tested-example\nPurpose: Harness SDK Host Node is a Node SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from TypeScript, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-node` workflow template and then kept in this repo as the canonical Node SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-node <target-dir>` instead of copying this directory. Template source: \nSection: app-harness-sdk-host-node > What this workspace shows\n\n## What this workspace shows\n\n- `HarnessClient` driving `agentpm harness --machine`\n- a Node-hosted ModelRuntime named `node-host-model`\n- a `before_model_request` Hook implemented in the app\n- a host approval controller for the `approve-next-action` checkpoint in `@zack/react-loop`\n- SDK-supplied trusted scope override through `scopes`\n- event streaming, usage, report access, and deterministic shutdown\n- Ctrl+C cancellation through `cancelRun()`",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md#what-this-workspace-shows",
+            "heading_id": "what-this-workspace-shows",
+            "headings": [
+              "app-harness-sdk-host-node",
+              "What this workspace shows"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-node/README.md"
+          }
+        },
+        {
+          "score": 0.6745947278316106,
+          "source_id": "example.app-harness-sdk-host-node",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md",
+          "text": "Source: app-harness-sdk-host-node guide\nRole: tested-example\nPurpose: Harness SDK Host Node is a Node SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from TypeScript, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-node` workflow template and then kept in this repo as the canonical Node SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-node <target-dir>` instead of copying this directory. Template source: \nSection: app-harness-sdk-host-node > If it does not run\n\n## If it does not run\n\nStart with Harness preflight:\n\n```bash\npnpm dev -- --preflight-only\n```\n\nThis check goes through the SDK host path, so host model, Hook, and approval services are registered before preflight. If the SDK app cannot find the CLI, set `AGENTPM` in `.env.local`.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md#if-it-does-not-run",
+            "heading_id": "if-it-does-not-run",
+            "headings": ["app-harness-sdk-host-node", "If it does not run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-node/README.md"
+          }
+        },
+        {
+          "score": 0.6712439237572616,
+          "source_id": "example.app-harness-sdk-host-node",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md",
+          "text": "Source: app-harness-sdk-host-node guide\nRole: tested-example\nPurpose: Harness SDK Host Node is a Node SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from TypeScript, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-node` workflow template and then kept in this repo as the canonical Node SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-node <target-dir>` instead of copying this directory. Template source: \nSection: app-harness-sdk-host-node > SDK and CLI prerequisites\n\n## SDK and CLI prerequisites\n\nUse the latest compatible AgentPM CLI and SDK releases. This workspace's current\nlock contains APDS provenance fields and requires AgentPM CLI **0.1.47 or newer**;\nuse AgentPM SDK **0.1.17 or newer**. Install the CLI on PATH (or set `AGENTPM`\nto its executable). Every SDK Tool call delegates to the CLI, including legacy\nPython and Node Tools. Install the CLI in container images and CI jobs that run\nthis app.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md#sdk-and-cli-prerequisites",
+            "heading_id": "sdk-and-cli-prerequisites",
+            "headings": [
+              "app-harness-sdk-host-node",
+              "SDK and CLI prerequisites"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-node/README.md"
+          }
+        },
+        {
+          "score": 0.659230366535963,
+          "source_id": "example.app-harness-sdk-host-node",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md",
+          "text": "Source: app-harness-sdk-host-node guide\nRole: tested-example\nPurpose: Harness SDK Host Node is a Node SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from TypeScript, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-node` workflow template and then kept in this repo as the canonical Node SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-node <target-dir>` instead of copying this directory. Template source: \nSection: app-harness-sdk-host-node > Common next additions\n\n## Common next additions\n\n- Add an AgentPM Tool to the local Agent by editing `agent.json`, then run `agentpm install`. To make a Tool available only in one phase, update the Loop package or choose a Loop whose phase access rules expose that Tool only where it should be available.\n- Replace the deterministic model provider with a real internal model gateway.\n- Add hosted Knowledge, Memory, or embedding providers using the same SDK registration pattern.\n- Expand the Hook to inject policy context or reject requests before a provider call.\n- Add a second command that runs headless as part of a larger script or CI task.\n- Change `trace.content` from `redacted` to `full` only for local debugging; secret-keyed values are still redacted, but full traces can contain more operational detail.\n\nThe TUI requires a real interactive terminal. In CI, prefer this SDK machine app or `agentpm harness --headless`.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-node/README.md#common-next-additions",
+            "heading_id": "common-next-additions",
+            "headings": ["app-harness-sdk-host-node", "Common next additions"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-node/README.md"
+          }
+        },
+        {
+          "score": 0.6590132347929277,
+          "source_id": "run.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/node",
+          "text": "Source: Node integration\nRole: official-product-guide\nPurpose: Invoke an installed Tool, inspect every Component kind, and host Harness in a Node app.\nSection: Use AgentPM with Node.js > 3. Host Harness from Node\n\n// This fixed model follows react-loop's authored outcomes without a model API.\nclient.registerModelProvider(\n  \"session-model\",\n  (payload) => {\n    const request = payload.request ?? payload;\n    const phase =\n      request.phase_id ?? request.phase?.phase_id ?? request.phase?.id;\n    const usage = { input_tokens: 0, output_tokens: 0, total_tokens: 0 };\n    if (phase === \"act\")\n      return {\n        assistant_content: \"The approved action phase completed.\",\n        actions: [],\n        usage,\n        finish_reason: \"stop\",\n      };\n    if (![\"reason\", \"reflect\"].includes(phase))\n      throw new Error(`Unexpected phase: ${phase}`);\n    return {\n      assistant_content: null,\n      actions: [\n        {\n          id: `finish-${phase}`,\n          action: {\n            type: \"phase_completion\",\n            outcome: phase === \"reason\" ? \"act\" : \"complete\",\n            output: { summary: \"The local SDK host completed its task.\" },\n          },\n        },\n      ],\n      usage,\n      finish_reason: \"tool_calls\",\n    };\n  },\n  { model: \"deterministic-session\", context_window_tokens: 8000 },\n);\n\nclient.onBeforeModelRequest(\n  () => {\n    callbacks.push(\"before_model_request\");\n    return { decision: \"continue\" };\n  },\n  { registryId: \"session-hook\" },\n);\nclient.onApproval(() => {\n  // Approve this controlled example; a real host should apply its own policy.\n  callbacks.push(\"approve-next-action\");\n  return \"approve\";\n});\n\nprocess.once(\"SIGINT\", () => {\n  void client.cancelRun().catch((error) => console.error(error.message));\n});",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/node#3-host-harness-from-node",
+            "heading_id": "3-host-harness-from-node",
+            "headings": [
+              "Use AgentPM with Node.js",
+              "3. Host Harness from Node"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/node.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python-host",
+      "query": "In app-harness-sdk-host-python, what setup commands run the deterministic Python SDK host with model and approval callbacks?",
+      "sources": ["example.app-harness-sdk-host-python"],
+      "terms": ["uv", "Harness"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6728547027214324,
+          "source_id": "example.app-harness-sdk-host-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md",
+          "text": "Source: app-harness-sdk-host-python guide\nRole: tested-example\nPurpose: Harness SDK Host Python is a Python SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from Python, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-python` workflow template and then kept in this repo as the canonical Python SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-python <target-dir>` instead of copying this directory. Template so\nSection: app-harness-sdk-host-python > What this workspace shows\n\n## What this workspace shows\n\n- `HarnessClient` driving `agentpm harness --machine`\n- a Python-hosted ModelRuntime named `python-host-model`\n- a `before_model_request` Hook implemented in the app\n- a host approval controller for the `approve-next-action` checkpoint in `@zack/react-loop`\n- SDK-supplied trusted scope override through `scopes`\n- event streaming, usage, report access, and deterministic shutdown\n- Ctrl+C cancellation through `cancel_run()`",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md#what-this-workspace-shows",
+            "heading_id": "what-this-workspace-shows",
+            "headings": [
+              "app-harness-sdk-host-python",
+              "What this workspace shows"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-python/README.md"
+          }
+        },
+        {
+          "score": 0.6545054645903562,
+          "source_id": "example.app-harness-sdk-host-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md",
+          "text": "Source: app-harness-sdk-host-python guide\nRole: tested-example\nPurpose: Harness SDK Host Python is a Python SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from Python, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-python` workflow template and then kept in this repo as the canonical Python SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-python <target-dir>` instead of copying this directory. Template so\nSection: app-harness-sdk-host-python > If it does not run\n\n## If it does not run\n\nStart with Harness preflight:\n\n```bash\nuv run python -m app.main --preflight-only\n```\n\nThis check goes through the SDK host path, so host model, Hook, and approval services are registered before preflight. If the SDK app cannot find the CLI, set `AGENTPM` in `.env.local`.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md#if-it-does-not-run",
+            "heading_id": "if-it-does-not-run",
+            "headings": ["app-harness-sdk-host-python", "If it does not run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-python/README.md"
+          }
+        },
+        {
+          "score": 0.6491954883755964,
+          "source_id": "example.app-harness-sdk-host-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md",
+          "text": "Source: app-harness-sdk-host-python guide\nRole: tested-example\nPurpose: Harness SDK Host Python is a Python SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from Python, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-python` workflow template and then kept in this repo as the canonical Python SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-python <target-dir>` instead of copying this directory. Template so\nSection: app-harness-sdk-host-python > SDK and CLI prerequisites\n\n## SDK and CLI prerequisites\n\nUse the latest compatible AgentPM CLI and SDK releases. This workspace's current\nlock contains APDS provenance fields and requires AgentPM CLI **0.1.47 or newer**;\nuse AgentPM SDK **0.1.17 or newer**. Install the CLI on PATH (or set `AGENTPM`\nto its executable). Every SDK Tool call delegates to the CLI, including legacy\nPython and Node Tools. Install the CLI in container images and CI jobs that run\nthis app.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md#sdk-and-cli-prerequisites",
+            "heading_id": "sdk-and-cli-prerequisites",
+            "headings": [
+              "app-harness-sdk-host-python",
+              "SDK and CLI prerequisites"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-python/README.md"
+          }
+        },
+        {
+          "score": 0.6438077610376713,
+          "source_id": "example.app-harness-sdk-host-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md",
+          "text": "Source: app-harness-sdk-host-python guide\nRole: tested-example\nPurpose: Harness SDK Host Python is a Python SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from Python, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-python` workflow template and then kept in this repo as the canonical Python SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-python <target-dir>` instead of copying this directory. Template so\nSection: app-harness-sdk-host-python > What to inspect\n\n## What to inspect\n\n- `app/main.py` for the hosted model, Hook, approval callback, cancellation handler, and event printing\n- `agentpm.harness.json` for the host model/provider/Hook/approval configuration\n- `agent.lock` for the installed `@zack/react-loop` dependency\n- `reports/` after you add your own report persistence or extend the app",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md#what-to-inspect",
+            "heading_id": "what-to-inspect",
+            "headings": ["app-harness-sdk-host-python", "What to inspect"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-python/README.md"
+          }
+        },
+        {
+          "score": 0.6430358104908908,
+          "source_id": "example.app-harness-sdk-host-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md",
+          "text": "Source: app-harness-sdk-host-python guide\nRole: tested-example\nPurpose: Harness SDK Host Python is a Python SDK host example for AgentPM Harness. The app launches `agentpm harness --machine`, registers host services from Python, runs the published `@zack/react-loop` Loop, approves its authored checkpoint, and prints the report summary and trace path at the end. This checked-in app was generated from the published `harness-sdk-host-python` workflow template and then kept in this repo as the canonical Python SDK-hosted Harness example. To create your own copy, run `agentpm new @zack/harness-sdk-host-python <target-dir>` instead of copying this directory. Template so\nSection: app-harness-sdk-host-python > Common next additions\n\n## Common next additions\n\n- Add an AgentPM Tool to the local Agent by editing `agent.json`, then run `agentpm install`. To make a Tool available only in one phase, update the Loop package or choose a Loop whose phase access rules expose that Tool only where it should be available.\n- Replace the deterministic model provider with a real internal model gateway.\n- Add hosted Knowledge, Memory, or embedding providers using the same SDK registration pattern.\n- Expand the Hook to inject policy context or reject requests before a provider call.\n- Add a second command that runs headless as part of a larger script or CI task.\n- Change `trace.content` from `redacted` to `full` only for local debugging; secret-keyed values are still redacted, but full traces can contain more operational detail.\n\nThe TUI requires a real interactive terminal. In CI, prefer this SDK machine app or `agentpm harness --headless`.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-sdk-host-python/README.md#common-next-additions",
+            "heading_id": "common-next-additions",
+            "headings": [
+              "app-harness-sdk-host-python",
+              "Common next additions"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-sdk-host-python/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mcp-bridge",
+      "query": "How does app-harness-mcp-bridge import a local MCP server and run the bridge model for the act phase?",
+      "sources": ["example.app-harness-mcp-bridge"],
+      "terms": ["MCP", "act"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.7440333894150145,
+          "source_id": "run.mcp",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp",
+          "text": "Source: MCP integration\nRole: official-product-guide\nPurpose: Use a phase-scoped MCP import in Harness, serve installed Tools to Codex, and expose authored MCP bindings.\nSection: Integrate with MCP > 1. Use an existing MCP server inside Harness\n\n**bridge.env**\n\nFile: `bridge.env` · SHA-256: `e97d4299d57ff790419179f9dc0103543143e52aa56a9d48c54233e8d259a8d5`\n\n```text\nMCP_BRIDGE_AUTHORIZATION=\"Bearer local-example\"\n```\n\nThe small server answers initialization, discovery and `lookup` requests:\n\n**lookup-server.mjs**\n\nFile: `lookup-server.mjs` · SHA-256: `f310761a90887cd05e0fa98d5a84b6a6449e879b519ee84a9497f2f2691117f5`\n\n```javascript\nimport http from \"node:http\";\n\nconst port = Number(process.env.MCP_BRIDGE_PORT || \"18241\");\nconst expectedAuthorization = process.env.MCP_BRIDGE_AUTHORIZATION || \"\";\n\nconst server = http.createServer(async (request, response) => {\n  if (request.method === \"GET\" && request.url === \"/health\") {\n    writeJson(response, 200, { ok: true });\n    return;\n  }\n\n  if (request.method !== \"POST\" || ![\"/\", \"/mcp\"].includes(request.url || \"\")) {\n    writeJson(response, 404, { error: \"not found\" });\n    return;\n  }\n\n  if (expectedAuthorization) {\n    const actual = request.headers.authorization || \"\";\n    if (actual !== expectedAuthorization) {\n      writeJson(response, 401, {\n        jsonrpc: \"2.0\",\n        id: null,\n        error: { code: -32001, message: \"unauthorized MCP bridge request\" },\n      });\n      return;\n    }\n  }\n\n  let body;\n  try {\n    body = JSON.parse(await readBody(request));\n  } catch {\n    writeJson(response, 400, {\n      jsonrpc: \"2.0\",\n      id: null,\n      error: { code: -32700, message: \"invalid JSON\" },\n    });\n    return;\n  }\n\n  const result = handleJsonRpc(body);\n  writeJson(response, 200, {\n    jsonrpc: \"2.0\",\n    id: body.id ?? null,\n    result,\n  });\n});",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp#1-use-an-existing-mcp-server-inside-harness",
+            "heading_id": "1-use-an-existing-mcp-server-inside-harness",
+            "headings": [
+              "Integrate with MCP",
+              "1. Use an existing MCP server inside Harness"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/mcp.md"
+          }
+        },
+        {
+          "score": 0.743838263480276,
+          "source_id": "run.mcp",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp",
+          "text": "Source: MCP integration\nRole: official-product-guide\nPurpose: Use a phase-scoped MCP import in Harness, serve installed Tools to Codex, and expose authored MCP bindings.\nSection: Integrate with MCP > 1. Use an existing MCP server inside Harness\n\n**agentpm.harness.json**\n\nFile: `agentpm.harness.json` · SHA-256: `6a7ec8a3c694c2520920d4516254b07c09fed5e71e5e4f54c495b37864791f0e`\n\n```json\n{\n  \"version\": 1,\n  \"model\": {\n    \"provider\": \"bridge-model\",\n    \"model\": \"deterministic-bridge\"\n  },\n  \"providers\": {\n    \"models\": {\n      \"bridge-model\": {\n        \"implementation\": {\n          \"type\": \"host\"\n        }\n      }\n    }\n  },\n  \"approvals\": {\n    \"controller\": {\n      \"implementation\": {\n        \"type\": \"host\"\n      }\n    }\n  },\n  \"mcp\": {\n    \"imports\": {\n      \"bridge-search\": {\n        \"transport\": \"http\",\n        \"url\": \"http://127.0.0.1:18241/mcp\",\n        \"headers\": {\n          \"Authorization\": {\n            \"env\": \"MCP_BRIDGE_AUTHORIZATION\"\n          }\n        },\n        \"scope\": {\n          \"mode\": \"phases\",\n          \"phases\": [\"act\"]\n        },\n        \"tools\": [\"lookup\"]\n      }\n    },\n    \"exports\": {\n      \"enabled\": false,\n      \"host\": \"127.0.0.1\"\n    }\n  },\n  \"runtime\": {\n    \"limits\": {\n      \"max_steps\": 6,\n      \"max_model_calls_per_phase\": 4\n    }\n  },\n  \"trace\": {\n    \"level\": \"normal\",\n    \"content\": \"full\"\n  }\n}\n```\n\nUnder `mcp.imports`, the `bridge-search` entry uses `tools` as an allowlist of names exposed by that server. Its `scope` restricts those Tools to `act`. The authorization header reads a value from the environment; the config contains its name, not the credential.\n\nFor this local server, save `bridge.env` with the example value below. Real server credentials belong in your own environment or secret store.\n\n**bridge.env**",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp#1-use-an-existing-mcp-server-inside-harness",
+            "heading_id": "1-use-an-existing-mcp-server-inside-harness",
+            "headings": [
+              "Integrate with MCP",
+              "1. Use an existing MCP server inside Harness"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/mcp.md"
+          }
+        },
+        {
+          "score": 0.7369914294596717,
+          "source_id": "run.mcp",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp",
+          "text": "Source: MCP integration\nRole: official-product-guide\nPurpose: Use a phase-scoped MCP import in Harness, serve installed Tools to Codex, and expose authored MCP bindings.\nSection: Integrate with MCP > 1. Use an existing MCP server inside Harness\n\nfunction readBody(request) {\n  return new Promise((resolve, reject) => {\n    let data = \"\";\n    request.setEncoding(\"utf8\");\n    request.on(\"data\", (chunk) => {\n      data += chunk;\n    });\n    request.on(\"end\", () => resolve(data));\n    request.on(\"error\", reject);\n  });\n}\n\nfunction writeJson(response, statusCode, value) {\n  const body = JSON.stringify(value);\n  response.writeHead(statusCode, {\n    \"content-type\": \"application/json\",\n    \"content-length\": Buffer.byteLength(body),\n  });\n  response.end(body);\n}\n```\n\nThe model chooses the Loop's `act` outcome, requests `bridge-search/lookup` in that phase, and completes after receiving its result:\n\n**bridge-model.mjs**\n\nFile: `bridge-model.mjs` · SHA-256: `b652d0f938f7ca6e2fe1cee1ad0ca3a3892412835b853193731680f208b9e7b3`",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/run/mcp#1-use-an-existing-mcp-server-inside-harness",
+            "heading_id": "1-use-an-existing-mcp-server-inside-harness",
+            "headings": [
+              "Integrate with MCP",
+              "1. Use an existing MCP server inside Harness"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/run/mcp.md"
+          }
+        },
+        {
+          "score": 0.7316318944343009,
+          "source_id": "example.app-harness-mcp-bridge",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-mcp-bridge/README.md",
+          "text": "Source: app-harness-mcp-bridge guide\nRole: tested-example\nPurpose: Harness MCP Bridge is a Harness MCP bridge workspace. It shows two different MCP directions that are easy to confuse: - **Harness-managed exports:** your authored AgentPM Tool dependencies can be exposed to external MCP clients by Harness. - **Runtime imports:** Harness augments a Run with an external MCP server configured in `agentpm.harness.json`. Those are separate surfaces. `mcp.exports` publishes selected AgentPM tools outward from Harness. `mcp.imports` makes external MCP tools available inside Harness Runs. This checked-in app was generated from the published `harness-mcp-bridge` workfl\nSection: app-harness-mcp-bridge > If It Does Not Run\n\n## If It Does Not Run\n\nRun:\n\n```bash\npnpm harness:json\n```\n\nIf the MCP import is unavailable, check:\n\n- `.env.local` exists and contains `MCP_BRIDGE_AUTHORIZATION`\n- no other process is using port `18241`\n- `agentpm.harness.json` still points at `http://127.0.0.1:18241/mcp`\n- `mcp.imports.bridge-search.scope.phases` includes `act`\n\nCredentials should stay in `.env.local` or your shell environment. Secret-keyed values are redacted in reports, traces, prompts, and stdout, including when trace content is `full`.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-mcp-bridge/README.md#if-it-does-not-run",
+            "heading_id": "if-it-does-not-run",
+            "headings": ["app-harness-mcp-bridge", "If It Does Not Run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-mcp-bridge/README.md"
+          }
+        },
+        {
+          "score": 0.7283240641311657,
+          "source_id": "example.app-harness-mcp-bridge",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-mcp-bridge/README.md",
+          "text": "Source: app-harness-mcp-bridge guide\nRole: tested-example\nPurpose: Harness MCP Bridge is a Harness MCP bridge workspace. It shows two different MCP directions that are easy to confuse: - **Harness-managed exports:** your authored AgentPM Tool dependencies can be exposed to external MCP clients by Harness. - **Runtime imports:** Harness augments a Run with an external MCP server configured in `agentpm.harness.json`. Those are separate surfaces. `mcp.exports` publishes selected AgentPM tools outward from Harness. `mcp.imports` makes external MCP tools available inside Harness Runs. This checked-in app was generated from the published `harness-mcp-bridge` workfl\nSection: app-harness-mcp-bridge > First Run: Harness Import\n\n## First Run: Harness Import\n\nThe local HTTP MCP import server must be running before Harness preflight. The package scripts start it for you.\n\nCheck readiness:\n\n```bash\npnpm harness:json\n```\n\nRun one headless prompt:\n\n```bash\npnpm run harness:headless -- \"Use the MCP bridge to verify the imported lookup tool.\"\n```\n\nThe successful run should include:\n\n- `mcp:bridge-search/lookup` available only in phase `act`\n- one external MCP tool invocation\n- one auto-approved checkpoint before `act`\n- terminal output confirming the imported lookup result",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-mcp-bridge/README.md#first-run-harness-import",
+            "heading_id": "first-run-harness-import",
+            "headings": ["app-harness-mcp-bridge", "First Run: Harness Import"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-mcp-bridge/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "langgraph",
+      "query": "How does agent-app-devwork-python inspect Devwork and use its Components in a LangGraph application outside Harness?",
+      "sources": ["example.agent-app-devwork-python"],
+      "terms": ["LangGraph", "agentpm"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6767534212255354,
+          "source_id": "example.agent-app-devwork-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md",
+          "text": "Source: agent-app-devwork-python guide\nRole: tested-example\nPurpose: Interactive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.\nSection: agent-app-devwork-python\n\n# agent-app-devwork-python\n\nInteractive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md#agent-app-devwork-python",
+            "heading_id": "agent-app-devwork-python",
+            "headings": ["agent-app-devwork-python"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/agent-app-devwork-python/README.md"
+          }
+        },
+        {
+          "score": 0.6686289291321053,
+          "source_id": "examples",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/examples",
+          "text": "Source: Browse by goal\nRole: official-product-guide\nPurpose: Browse AgentPM-maintained examples by goal, from standalone Components and Templates to hosted Harness and custom integrations.\nSection: Find a working example > Consume Devwork with LangGraph\n\n## Consume Devwork with LangGraph\n\nLoad an installed Agent Package in a Python application with its own stateful orchestration and approval gating.\n\n**Goals:** Integrations\n\n**Difficulty:** Intermediate\n\n**Example type:** Source definition or development example\n\n**Credentials:** Model and GitHub credentials for live use\n\nInspect Component metadata, run local tests and the no-model Skill-transitive Tool smoke; full LangGraph execution needs credentials.\n\nlive-executed · python-sdk · agentpm-dev\n\n- AgentPM CLI 0.1.49+\n- Python 3.11+ (compatible interpreter)\n- uv\n- Node.js 20+\n- OPENAI\\_API\\_KEY for real model requests (usage may be billed)\n- GITHUB\\_TOKEN for authorized live issue access; smoke uses an intentionally empty model key\n\nSource revision: f500a3e18d57b0b5bc3710ca6267d9fac1cfe5f3\n\n[View source](https://github.com/agentpm-dev/agentpm-examples/tree/f500a3e18d57b0b5bc3710ca6267d9fac1cfe5f3/agent-app-devwork-python)\n\n[Read the guide](/docs/v0.2/run/python)\n\nPackage reference: `@zack/devwork-copilot@0.1.12`\n\n[Choose an integration approach](/docs/v0.2/run/choose-integration)\n\n[Composition](/docs/v0.2/concepts/composition)\n\n2026-12-22; local CLI 0.1.49 candidate (not a published-release claim): Checked-in app installed devwork-copilot 0.1.12 through CLI and passed frozen replay, native tests and no-model SDK smoke. Its LangGraph supplied-note flow completed with Luna. No GitHub action was requested.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/examples#consume-devwork-with-langgraph",
+            "heading_id": "consume-devwork-with-langgraph",
+            "headings": [
+              "Find a working example",
+              "Consume Devwork with LangGraph"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/examples.md"
+          }
+        },
+        {
+          "score": 0.637071622047454,
+          "source_id": "example.agent-app-devwork-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md",
+          "text": "Source: agent-app-devwork-python guide\nRole: tested-example\nPurpose: Interactive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.\nSection: agent-app-devwork-python > Notes\n\n## Notes\n\n- This app intentionally uses an explicit graph with state and guarded transitions so it contrasts with the other example orchestration styles.\n- GitHub write actions are gated behind explicit user approval.\n- The graph keeps local conversational state across turns until `/reset`.\n- Tool calls and tool outputs are logged so the execution path is easy to inspect.\n- The current published agent package brings in `issue-triage-playbook`, so the workflow prompt includes the packaged triage manual as part of its maintainer guidance.\n- The current published agent package also brings in `devwork-maintainer-guide`, and the banner prints its installed vector-mode metadata so you can confirm the Knowledge dependency was resolved correctly.\n- The current published agent package also brings in `devwork-triage-loop`, and the banner prints its installed Loop metadata so you can confirm the Loop dependency was resolved correctly.\n- The current published agent package also brings in `devwork-maintainer-state`, and the banner prints its installed Memory Blueprint metadata so you can confirm the Memory dependency was resolved correctly.\n- The current published agent package also brings in `devwork-maintainer-style`, and the banner prints its installed Instruction Profile metadata so you can confirm the Profile dependency was resolved correctly.\n- The current published agent package also includes authored bindings, and the banner summarizes those bindings so you can see how the packaged agent scoped its context surfaces.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md#notes",
+            "heading_id": "notes",
+            "headings": ["agent-app-devwork-python", "Notes"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/agent-app-devwork-python/README.md"
+          }
+        },
+        {
+          "score": 0.6351283916141849,
+          "source_id": "example.agent-app-devwork-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md",
+          "text": "Source: agent-app-devwork-python guide\nRole: tested-example\nPurpose: Interactive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.\nSection: agent-app-devwork-python > What it does\n\n## What it does\n\nThis app installs the published `devwork-copilot` agent package, loads it with the AgentPM Python SDK, and uses the direct tools and Skill-backed tools resolved for that agent inside a graph-driven devwork loop.\n\nPublished agent package:\n\n- `@zack/devwork-copilot@0.1.12`, including `@zack/summarize-text@0.1.12`\n\nPackage source:\n\n- [`agent-packages/devwork-python`](https://github.com/agentpm-dev/agentpm-examples/tree/main/agent-packages/devwork-python)",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md#what-it-does",
+            "heading_id": "what-it-does",
+            "headings": ["agent-app-devwork-python", "What it does"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/agent-app-devwork-python/README.md"
+          }
+        },
+        {
+          "score": 0.6243923253360603,
+          "source_id": "example.agent-app-devwork-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md",
+          "text": "Source: agent-app-devwork-python guide\nRole: tested-example\nPurpose: Interactive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.\nSection: agent-app-devwork-python > Run\n\n## Run\n\n```bash\ncd agent-app-devwork-python\nuv run python -m dotenv -f .env.local run -- python -m app.main\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md#run",
+            "heading_id": "run",
+            "headings": ["agent-app-devwork-python", "Run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/agent-app-devwork-python/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "minimal-harness",
+      "query": "In app-harness-minimal-agent, how do I open the TUI or run the installed devwork-copilot headlessly?",
+      "sources": ["example.app-harness-minimal-agent"],
+      "terms": ["devwork-copilot", "headless"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.6761712926478476,
+          "source_id": "example.app-harness-minimal-agent",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md",
+          "text": "Source: app-harness-minimal-agent guide\nRole: tested-example\nPurpose: Minimal Harness Agent is a minimal AgentPM Harness workspace. It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal. This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory. Template source: - [`template-packages/harness-minimal-agent`](https://github.com/agentpm-dev/agentpm-\nSection: app-harness-minimal-agent > Cross-platform notes\n\n## Cross-platform notes\n\nThe TUI requires a real interactive terminal. CI jobs and non-interactive shells should use `--headless` or SDK `--machine` control.\n\nThe commands above use POSIX shell syntax. In PowerShell, set environment variables with:\n\n```powershell\n$env:OPENAI_API_KEY = \"...\"\n$env:GITHUB_TOKEN = \"...\"\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md#cross-platform-notes",
+            "heading_id": "cross-platform-notes",
+            "headings": ["app-harness-minimal-agent", "Cross-platform notes"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-minimal-agent/README.md"
+          }
+        },
+        {
+          "score": 0.6585518225441849,
+          "source_id": "example.app-harness-minimal-agent",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md",
+          "text": "Source: app-harness-minimal-agent guide\nRole: tested-example\nPurpose: Minimal Harness Agent is a minimal AgentPM Harness workspace. It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal. This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory. Template source: - [`template-packages/harness-minimal-agent`](https://github.com/agentpm-dev/agentpm-\nSection: app-harness-minimal-agent > Headless run\n\n## Headless run\n\nFor scripts, CI, or non-interactive terminals, use `--headless` instead of the TUI:\n\n```bash\nmkdir -p reports\nagentpm harness \\\n  --headless \\\n  --input \"Review this generated workspace and summarize what the installed Agent can do.\" \\\n  --report reports/first-run.json\n```\n\nInspect the report path and trace path:\n\n```bash\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nreport = json.loads(Path(\"reports/first-run.json\").read_text())\nprint(\"terminal_status:\", report.get(\"terminal_status\"))\nprint(\"trace_path:\", report.get(\"trace_path\"))\nPY\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md#headless-run",
+            "heading_id": "headless-run",
+            "headings": ["app-harness-minimal-agent", "Headless run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-minimal-agent/README.md"
+          }
+        },
+        {
+          "score": 0.6514831049683223,
+          "source_id": "example.app-harness-minimal-agent",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md",
+          "text": "Source: app-harness-minimal-agent guide\nRole: tested-example\nPurpose: Minimal Harness Agent is a minimal AgentPM Harness workspace. It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal. This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory. Template source: - [`template-packages/harness-minimal-agent`](https://github.com/agentpm-dev/agentpm-\nSection: app-harness-minimal-agent > First run\n\n## First run\n\nWhen using this checked-in source directory, first run `agentpm install` to restore its declared Agent Package and Components. A workspace created with `agentpm new` already installs them.\n\n\nCreate a local env file:\n\n```bash\ncp .env.local.example .env.local\n```\n\nSet `OPENAI_API_KEY` in `.env.local`, then export the file into your current shell before running Harness:\n\n```bash\nset -a\nsource .env.local\nset +a\n```\n\nCheck readiness:\n\n```bash\nagentpm harness --json\n```\n\nOpen the TUI:\n\n```bash\nagentpm harness\n```\n\nSend a prompt such as:\n\n```text\nReview this generated workspace and summarize what the installed Agent can do.\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md#first-run",
+            "heading_id": "first-run",
+            "headings": ["app-harness-minimal-agent", "First run"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-minimal-agent/README.md"
+          }
+        },
+        {
+          "score": 0.6259042883691207,
+          "source_id": "example.app-harness-minimal-agent",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md",
+          "text": "Source: app-harness-minimal-agent guide\nRole: tested-example\nPurpose: Minimal Harness Agent is a minimal AgentPM Harness workspace. It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal. This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory. Template source: - [`template-packages/harness-minimal-agent`](https://github.com/agentpm-dev/agentpm-\nSection: app-harness-minimal-agent > Common next additions\n\n## Common next additions\n\n- Change the model in `agentpm.harness.json`.\n- Use `agentpm.ollama.harness.json` for local model testing.\n- Raise `trace.level` to `verbose` when debugging.\n- Change `trace.content` from `redacted` to `full` only for local debugging or controlled environments. Secret-keyed fields are still redacted; credentials are never a phase handoff mechanism.\n- Add a second AgentPM Tool to the Agent package, publish it, then install the updated Agent.\n- Add an external MCP import once you want Harness to augment Agent-authored capabilities.\n- Move from the TUI to `--headless` for scripts or to `--machine` when an SDK host controls the session.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md#common-next-additions",
+            "heading_id": "common-next-additions",
+            "headings": ["app-harness-minimal-agent", "Common next additions"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-minimal-agent/README.md"
+          }
+        },
+        {
+          "score": 0.624449202696953,
+          "source_id": "example.app-harness-minimal-agent",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md",
+          "text": "Source: app-harness-minimal-agent guide\nRole: tested-example\nPurpose: Minimal Harness Agent is a minimal AgentPM Harness workspace. It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal. This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory. Template source: - [`template-packages/harness-minimal-agent`](https://github.com/agentpm-dev/agentpm-\nSection: app-harness-minimal-agent > What this workspace shows\n\n## What this workspace shows\n\n- `agentpm new` creates a normal consumer-owned workspace.\n- `agentpm.harness.json` realizes the installed Agent for local runtime execution.\n- `agentpm harness` opens the interactive TUI.\n- `agentpm harness --headless` runs the same Agent as a one-shot command and writes a report.\n- `.agentpm-state/` is runtime state. It is safe to inspect, but it is not part of the template.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/app-harness-minimal-agent/README.md#what-this-workspace-shows",
+            "heading_id": "what-this-workspace-shows",
+            "headings": [
+              "app-harness-minimal-agent",
+              "What this workspace shows"
+            ],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/app-harness-minimal-agent/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conformance-case",
+      "query": "What does the APDS binding-undeclared conformance fixture reject, and which graph context does its expected evaluation require?",
+      "sources": ["apds.representative-cases"],
+      "terms": ["binding-undeclared", "nonconformant"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.7369219878488493,
+          "source_id": "apds.representative-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixture-index.json",
+          "text": "Source: Representative APDS conformance cases\nRole: reference\nPurpose: These are published fixture expectations, not new semantic test results. The pinned schema and semantics remain normative. Resolved and packaged cases require their declared graph/content context.\nSection: Representative APDS 1.0.0 conformance cases > binding-undeclared\n\nExpected evaluation (with the declared context):\n```json\n{\n  \"status\": \"nonconformant\",\n  \"findings\": [\n    {\n      \"rule_id\": \"APDS-BIND-001\",\n      \"document\": \"fixtures/invalid/binding-undeclared.json\",\n      \"path\": \"/bindings/global/tools/1\",\n      \"severity\": \"error\"\n    }\n  ],\n  \"unevaluated\": []\n}\n```\n\n[Original fixture](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/binding-undeclared.json)",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/binding-undeclared.json",
+            "heading_id": "binding-undeclared",
+            "headings": [
+              "Representative APDS 1.0.0 conformance cases",
+              "binding-undeclared"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/representative-cases.md"
+          }
+        },
+        {
+          "score": 0.710305938187782,
+          "source_id": "apds.representative-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixture-index.json",
+          "text": "Source: Representative APDS conformance cases\nRole: reference\nPurpose: These are published fixture expectations, not new semantic test results. The pinned schema and semantics remain normative. Resolved and packaged cases require their declared graph/content context.\nSection: Representative APDS 1.0.0 conformance cases > binding-undeclared\n\n## binding-undeclared\n\nBinding undeclared.\n\nEvaluation level: standalone. Schema-valid expectation: True. Rules: APDS-BIND-001.",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/binding-undeclared.json",
+            "heading_id": "binding-undeclared",
+            "headings": [
+              "Representative APDS 1.0.0 conformance cases",
+              "binding-undeclared"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/representative-cases.md"
+          }
+        },
+        {
+          "score": 0.6946634275036255,
+          "source_id": "apds.representative-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixture-index.json",
+          "text": "Source: Representative APDS conformance cases\nRole: reference\nPurpose: These are published fixture expectations, not new semantic test results. The pinned schema and semantics remain normative. Resolved and packaged cases require their declared graph/content context.\nSection: Representative APDS 1.0.0 conformance cases > phase-without-loop\n\nExpected evaluation (with the declared context):\n```json\n{\n  \"status\": \"nonconformant\",\n  \"findings\": [\n    {\n      \"rule_id\": \"APDS-BIND-002\",\n      \"document\": \"fixtures/invalid/phase-without-loop.json\",\n      \"path\": \"/bindings/phases\",\n      \"severity\": \"error\"\n    }\n  ],\n  \"unevaluated\": []\n}\n```\n\n[Original fixture](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/phase-without-loop.json)",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/phase-without-loop.json",
+            "heading_id": "phase-without-loop",
+            "headings": [
+              "Representative APDS 1.0.0 conformance cases",
+              "phase-without-loop"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/representative-cases.md"
+          }
+        },
+        {
+          "score": 0.6932519244008563,
+          "source_id": "apds.representative-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixture-index.json",
+          "text": "Source: Representative APDS conformance cases\nRole: reference\nPurpose: These are published fixture expectations, not new semantic test results. The pinned schema and semantics remain normative. Resolved and packaged cases require their declared graph/content context.\nSection: Representative APDS 1.0.0 conformance cases > invalid-agent-required\n\n## invalid-agent-required\n\nInvalid agent required.\n\nEvaluation level: standalone. Schema-valid expectation: False. Rules: APDS-ID-002.\n\nFixture root manifest:\n```json\n{\n  \"$schema\": \"https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json\",\n  \"kind\": \"agent\",\n  \"name\": \"example\",\n  \"version\": \"0.1.0\",\n  \"tools\": [],\n  \"skills\": [],\n  \"knowledge\": [],\n  \"memory\": [],\n  \"profiles\": [],\n  \"examples\": [\n    {\n      \"title\": \"Example prompt\",\n      \"prompt\": \"Describe the user request this agent should handle.\"\n    }\n  ],\n  \"standard\": {\n    \"id\": \"agentpm\",\n    \"version\": \"1.0.0\"\n  }\n}\n```\n\nExpected evaluation (with the declared context):\n```json\n{\n  \"status\": \"nonconformant\",\n  \"findings\": [\n    {\n      \"rule_id\": \"APDS-ID-002\",\n      \"document\": \"fixtures/invalid/invalid-agent-required.json\",\n      \"path\": \"/description\",\n      \"severity\": \"error\"\n    }\n  ],\n  \"unevaluated\": []\n}\n```\n\n[Original fixture](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/invalid-agent-required.json)",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/invalid-agent-required.json",
+            "heading_id": "invalid-agent-required",
+            "headings": [
+              "Representative APDS 1.0.0 conformance cases",
+              "invalid-agent-required"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/representative-cases.md"
+          }
+        },
+        {
+          "score": 0.6918509718766751,
+          "source_id": "apds.representative-cases",
+          "source_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixture-index.json",
+          "text": "Source: Representative APDS conformance cases\nRole: reference\nPurpose: These are published fixture expectations, not new semantic test results. The pinned schema and semantics remain normative. Resolved and packaged cases require their declared graph/content context.\nSection: Representative APDS 1.0.0 conformance cases > loop-target-unknown\n\nExpected evaluation (with the declared context):\n```json\n{\n  \"status\": \"nonconformant\",\n  \"findings\": [\n    {\n      \"rule_id\": \"APDS-LOOP-002\",\n      \"document\": \"fixtures/invalid/loop-target-unknown.json\",\n      \"path\": \"/loop/transitions/0/to\",\n      \"severity\": \"error\"\n    }\n  ],\n  \"unevaluated\": []\n}\n```\n\n[Original fixture](https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/loop-target-unknown.json)",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/cli/blob/e308bfefb880f2a3a96cc08f4f87d61d3c55a76a/standards/agentpm/1.0.0/conformance/fixtures/invalid/loop-target-unknown.json",
+            "heading_id": "loop-target-unknown",
+            "headings": [
+              "Representative APDS 1.0.0 conformance cases",
+              "loop-target-unknown"
+            ],
+            "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+            "role": "reference",
+            "source_path": "knowledge/source-text/apds-1.0.0/representative-cases.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-agent-definition",
+      "query": "Node SDK loadAgent: what definition and resolved references are returned, and is execution a separate Harness operation?",
+      "sources": ["reference.sdk.node", "run.node"],
+      "terms": ["loadAgent"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.655530203270626,
+          "source_id": "reference.sdk.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node",
+          "text": "Source: Node SDK API\nRole: official-product-guide\nPurpose: Node SDK loader signatures, options, results, errors and public types.\nSection: Node SDK API > Functions > loadAgent > Returns\n\nThe matching `agent:name@version` lock root is required. Missing dependency payloads produce `null` for reference `root` and `manifestPath`; loading does not install them. `reserved` is not an execution plan.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1",
+            "heading_id": "returns-1",
+            "headings": ["Node SDK API", "Functions", "loadAgent", "Returns"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/sdk/node.md"
+          }
+        },
+        {
+          "score": 0.6455919224934002,
+          "source_id": "reference.sdk.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node",
+          "text": "Source: Node SDK API\nRole: official-product-guide\nPurpose: Node SDK loader signatures, options, results, errors and public types.\nSection: Node SDK API > Functions > loadAgent > Example\n\n#### Example\n\nShort inspection example (requires the exact installed definition and, for Agent Package/Skill, its lock):\n\n```typescript\nimport { loadAgent } from \"@agentpm/sdk\";\nconst agent = await loadAgent(\"@zack/devwork-copilot@0.1.12\");\nconsole.log(agent.resolvedTools);\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#example-1",
+            "heading_id": "example-1",
+            "headings": ["Node SDK API", "Functions", "loadAgent", "Example"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/sdk/node.md"
+          }
+        },
+        {
+          "score": 0.6359930873529216,
+          "source_id": "reference.sdk.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node",
+          "text": "Source: Node SDK API\nRole: official-product-guide\nPurpose: Node SDK loader signatures, options, results, errors and public types.\nSection: Node SDK API > Types > LoadedAgent\n\n### LoadedAgent\n\n```typescript\nexport type LoadedAgent = {\n  root: string;\n  manifestPath: string;\n  manifest: AgentMeta;\n  resolvedTools: ResolvedAgentToolRef[];\n  resolvedSkills: ResolvedAgentSkillRef[];\n  resolvedKnowledge: ResolvedAgentKnowledgeRef[];\n  resolvedMemory: ResolvedAgentMemoryRef[];\n  resolvedProfiles: ResolvedAgentProfileRef[];\n  resolvedLoop: ResolvedAgentLoopRef | null;\n  reserved: ReservedReferences;\n};\n```",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#loadedagent",
+            "heading_id": "loadedagent",
+            "headings": ["Node SDK API", "Types", "LoadedAgent"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/sdk/node.md"
+          }
+        },
+        {
+          "score": 0.6334285941718043,
+          "source_id": "reference.sdk.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node",
+          "text": "Source: Node SDK API\nRole: official-product-guide\nPurpose: Node SDK loader signatures, options, results, errors and public types.\nSection: Node SDK API > Functions > loadAgent > Returns\n\n| `resolvedLoop`      | [ResolvedAgentLoopRef](#resolvedagentloopref) or `null`   | Locked Loop reference, or `null` when none is selected.                              |\n| `reserved`          | [ReservedReferences](#reservedreferences)                 | Historical Knowledge/Memory/Profile declarations, separate from resolved references. |",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1",
+            "heading_id": "returns-1",
+            "headings": ["Node SDK API", "Functions", "loadAgent", "Returns"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/sdk/node.md"
+          }
+        },
+        {
+          "score": 0.6332265181940513,
+          "source_id": "reference.sdk.node",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node",
+          "text": "Source: Node SDK API\nRole: official-product-guide\nPurpose: Node SDK loader signatures, options, results, errors and public types.\nSection: Node SDK API > Functions > loadAgent > Returns\n\n#### Returns",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1",
+            "heading_id": "returns-1",
+            "headings": ["Node SDK API", "Functions", "loadAgent", "Returns"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/reference/sdk/node.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-run-key",
+      "query": "In Try an Agent Package, where do I set OPENAI_API_KEY for the first Run?",
+      "sources": ["start.try-an-agent-package"],
+      "terms": ["OPENAI_API_KEY"],
+      "passed": true,
+      "missing_terms": [],
+      "results": [
+        {
+          "score": 0.59278548889467,
+          "source_id": "start.from-a-template",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template",
+          "text": "Source: Start from a Template\nRole: official-product-guide\nPurpose: Scaffold a project you own from a published Template, then run its shell workflow using two individual Tools. This is not a Harness Agent Run.\nSection: Start a daily-brief project from a Template > Set OPENAI_API_KEY\n\n## Set OPENAI_API_KEY\n\nRequired step.\n\nUsed by the summarization Tool. Set it in this Bash/WSL terminal and keep it outside generated files.\n\n**Set OPENAI_API_KEY** · Command · bash\n\n```bash\nexport OPENAI_API_KEY=your-key\n```\n\nCheck: The variable is available to the generated workflow.\n\n<a id=\"run\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#credential-1",
+            "heading_id": "credential-1",
+            "headings": [
+              "Start a daily-brief project from a Template",
+              "Set OPENAI_API_KEY"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/from-a-template.md"
+          }
+        },
+        {
+          "score": 0.5803822859779482,
+          "source_id": "start.try-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package",
+          "text": "Source: Try an Agent Package\nRole: official-product-guide\nPurpose: Install a real, versioned Agent Package and use Harness—AgentPM's built-in Runner—to prepare a short maintainer handoff from supplied text. No repository access is needed.\nSection: Prepare your first maintainer handoff > Set the model credential\n\n## Set the model credential\n\nRequired step.\n\nSet the credential in the same terminal. Choose the syntax for your shell. Do not commit credentials.\n\n**Set the model credential** · Command · bash\n\n```bash\nexport OPENAI_API_KEY=your-key\n```\n\n**Set the model credential** · Command · powershell\n\n```powershell\n$env:OPENAI_API_KEY='your-key'\n```\n\nCheck: The selected provider can read the credential in this terminal.\n\n<a id=\"preflight\"></a>",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/try-an-agent-package#credential",
+            "heading_id": "credential",
+            "headings": [
+              "Prepare your first maintainer handoff",
+              "Set the model credential"
+            ],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/try-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.5323984712350904,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > Before you start\n\n## Before you start\n\nThis guide uses a Bash-compatible terminal on macOS/Linux or WSL, AgentPM CLI **0.1.49 or later**, Python 3.11+ and Node 20+. It uses an OpenAI API key with access to `gpt-6-luna`. The model and any invoked model-backed Tools can incur a small cost, depending on usage.\n\nInstall the CLI if you haven't already:\n\n```bash\nbrew tap agentpm-dev/tap\nbrew install agentpm\nagentpm --version\n```\n\nOn native Windows, install the CLI with Scoop instead. The remaining commands and file examples in this guide assume Bash/WSL; use a single consistent runtime and shell. [Install the CLI](/docs/v0.2/reference/cli/install-cli) covers all supported platforms.\n\nPublic Component installation requires no AgentPM account. Keep credentials out of your manifests, README and source files.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#before-you-start",
+            "heading_id": "before-you-start",
+            "headings": ["Build an Agent Package", "Before you start"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.5069368333476836,
+          "source_id": "start.build-an-agent-package",
+          "source_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package",
+          "text": "Source: Build an Agent Package\nRole: official-product-guide\nPurpose: Create and run a small Agent Package you own by gradually adding a Tool, Instruction Profile and Loop.\nSection: Build an Agent Package > 8. Configure Harness\n\n## 8. Configure Harness\n\nConfigure a supported model and local runtime environment by saving `agentpm.harness.json` in this workspace:\n\n```json\n{\n  \"version\": 1,\n  \"model\": { \"provider\": \"openai\", \"model\": \"gpt-6-luna\", \"options\": { \"reasoning_effort\": \"none\" } },\n  \"runtime\": {\n    \"limits\": {\n      \"max_steps\": 3,\n      \"max_model_calls_per_phase\": 3,\n      \"max_actions_per_phase\": 4,\n      \"max_tool_call_repairs\": 0,\n      \"max_structured_output_repairs\": 0,\n      \"max_memory_operation_repairs\": 0\n    }\n  },\n  \"trace\": { \"enabled\": true, \"level\": \"normal\", \"content\": \"redacted\" }\n}\n```\n\nThis trace policy redacts recognized content fields; it does not hide every string in the report or terminal answer. Review saved files before sharing them.\n\nSet the OpenAI credential **in your terminal**, not in `agent.json` or the config file. Choose the syntax for your shell.\n\n**Bash (macOS/Linux/WSL):**\n\n```bash title=\"Set model credential\"\nexport OPENAI_API_KEY='your-key'\n```\n\n**PowerShell (native Windows):**\n\n```powershell title=\"Set model credential\"\n$env:OPENAI_API_KEY='your-key'\n```\n\nThe PowerShell example shows credential syntax only. The complete Build workflow above uses Bash or WSL. Keep the credential in the terminal used to run Harness.\n\nCheck local readiness before executing:\n\n```bash\nagentpm harness --json\n```\n\nPreflight inspects the Runner's support and environment; it does **not** run the agent. Resolve missing-provider, model or interpreter diagnostics before proceeding.",
+          "chunk_metadata": {
+            "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/build-an-agent-package#8-configure-harness",
+            "heading_id": "8-configure-harness",
+            "headings": ["Build an Agent Package", "8. Configure Harness"],
+            "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+            "role": "official-product-guide",
+            "source_path": "knowledge/source-docs/v0.2/start/build-an-agent-package.md"
+          }
+        },
+        {
+          "score": 0.5047268187867607,
+          "source_id": "example.agent-app-devwork-python",
+          "source_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md",
+          "text": "Source: agent-app-devwork-python guide\nRole: tested-example\nPurpose: Interactive local GitHub maintainer copilot built on the AgentPM Python SDK and an explicit LangGraph workflow.\nSection: agent-app-devwork-python > Environment\n\n## Environment\n\nCreate a local env file:\n\n```bash\ncp .env.example .env.local\n```\n\nSet:\n\n- `OPENAI_API_KEY`\n- optionally `OPENAI_MODEL`\n- `GITHUB_TOKEN`",
+          "chunk_metadata": {
+            "citation_uri": "https://github.com/agentpm-dev/agentpm-examples/blob/693f813eabebf208677e7b36e74a08a0e4cca36e/agent-app-devwork-python/README.md#environment",
+            "heading_id": "environment",
+            "headings": ["agent-app-devwork-python", "Environment"],
+            "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+            "role": "tested-example",
+            "source_path": "knowledge/source-text/examples/agent-app-devwork-python/README.md"
+          }
+        }
+      ]
+    }
+  ]
+}
