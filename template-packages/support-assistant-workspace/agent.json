@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "support-assistant-workspace",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Multi-agent workspace starter that combines one published agent root, a support loop, support knowledge, support memory, one published support instruction profile, and local generated agent manifests.",
   "template": {
     "display_name": "Support Assistant Workspace",
@@ -33,7 +33,7 @@
       "tools": [
         {
           "name": "@zack/summarize-text",
-          "version": "0.1.11"
+          "version": "0.1.12"
         }
       ],
       "knowledge": [
@@ -48,7 +48,7 @@
           "version": "0.1.1"
         }
       ],
-      "loop": "@zack/support-escalation-loop@0.1.0",
+      "loop": "@zack/support-escalation-loop@0.1.1",
       "profiles": [
         {
           "name": "@zack/support-response-style",

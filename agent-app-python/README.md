@@ -41,7 +41,11 @@ agentpm install
 
 ### Quirks
 
-- Uses the standard ReAct agent. LLM may shorten very long intermediate text; acceptable for demo purposes.
+- Uses a local ReAct prompt, with no prompt-service account or remote prompt
+  download. Formatting errors are returned to the model for another attempt;
+  output and external website/image availability can vary.
+- Check the callback output for the Tools actually invoked. A final answer does
+  not establish that the model used all five Tools in the example flow.
 - Tool calls use `agentpm run --machine`; the CLI owns subprocess execution,
   JSON output handling and timeouts.
 
@@ -53,6 +57,12 @@ uv sync --directory agent-app-python
 uv run --directory agent-app-python \
 python -m dotenv -f .env.local run -- \
 python -m app.main
+```
+
+From the app directory, test the local ReAct protocol without model requests:
+
+```bash
+uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ### Example output
@@ -159,10 +169,10 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
 - `@zack/wikipedia-scrape@0.1.5`
-- `@zack/translate-text@0.1.5`
+- `@zack/translate-text@0.1.6`
 - `@zack/resize-image@0.1.7`
 - `@zack/sentiment-analysis@0.1.6`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 
 This legacy app uses LangChain’s 0.x `AgentExecutor`/ReAct APIs. Its Python
 requirements are bounded below 1.0 to preserve that existing orchestration;

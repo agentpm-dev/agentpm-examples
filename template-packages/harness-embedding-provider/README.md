@@ -1,6 +1,6 @@
 # harness-embedding-provider
 
-Version **0.1.3** declares APDS **agentpm / 1.0.0**.
+Version **0.1.4** declares APDS **agentpm / 1.0.0**.
 
 `harness-embedding-provider` is a publishable AgentPM workflow template for users who want to run Harness with a local SDK-hosted embedding provider.
 

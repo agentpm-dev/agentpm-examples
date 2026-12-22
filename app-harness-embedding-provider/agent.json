@@ -20,7 +20,9 @@
   "bindings": {
     "phases": {
       "reason": {
-        "knowledge": ["@zack/agentpm-docs"]
+        "knowledge": [
+          "@zack/agentpm-docs"
+        ]
       }
     }
   },

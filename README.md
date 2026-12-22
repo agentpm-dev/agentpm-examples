@@ -157,7 +157,7 @@ The current recommended agent examples in this repo are:
   - Best for showing stateful workflows and safe write actions
 - `app-harness-minimal-agent`
   - Minimal `agentpm harness` workspace
-  - Generated from the `@zack/harness-minimal-agent` workflow template; this checked-in workspace now selects the verified `@zack/devwork-copilot@0.1.11` release
+  - Generated from the `@zack/harness-minimal-agent` workflow template; this checked-in workspace now selects the verified `@zack/devwork-copilot@0.1.12` release
   - Best for learning the shortest Harness path: install one Agent package, check preflight, open the TUI, or run one headless prompt with a report
 - `app-harness-sdk-host-node`
   - Node SDK-hosted Harness workspace
@@ -335,7 +335,7 @@ overwrite an existing configured `.env.local`.
 (cd agent-app-research-node && pnpm dev)
 (cd agent-app-ops-python && agentpm install && uv sync && uv run python -m dotenv -f .env.local run -- python -m app.main)
 (cd agent-app-support-assistant-workspace && cp .env.example .env.local && agentpm install && uv sync && uv run python app/main.py)
-(cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.11 && uv run python -m dotenv -f .env.local run -- python -m app.main)
+(cd agent-app-devwork-python && agentpm install @zack/devwork-copilot@0.1.12 && uv run python -m dotenv -f .env.local run -- python -m app.main)
 (cd app-cli-automation-worker && cp .env.example .env.local && agentpm install && bash scripts/run-daily-brief.sh)
 (cd app-mcp-tool-server && cp .env.example .env.local && agentpm install && set -a && source .env.local && set +a && agentpm serve --mcp)
 ```
@@ -375,8 +375,8 @@ published Component/Agent versions. All seven Template versions are now publishe
 `0.1.9` with the repaired `sentiment-analysis@0.1.6` dependency. Previously generated apps keep their
 existing versions until updated independently.
 
-- `@zack/cli-automation-worker@0.1.1`
-- `@zack/harness-minimal-agent@0.1.2`
+- `@zack/cli-automation-worker@0.1.2`
+- `@zack/harness-minimal-agent@0.1.3`
 - `@zack/harness-provider-lab@0.1.2`
 - `@zack/mcp-tool-server@0.1.1`
 - `@zack/research-assistant-node@0.1.2`

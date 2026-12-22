@@ -100,7 +100,7 @@ uv run python -m unittest discover -s tests -p 'test_*.py'
 
 ## Release dependency pins
 
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 - `@zack/ops-console@0.1.7`
 
 These are the exact published package versions requested by this Template.

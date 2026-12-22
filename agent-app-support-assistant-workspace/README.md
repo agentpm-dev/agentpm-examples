@@ -167,7 +167,7 @@ Authored package requests (the CLI-generated lock records the complete resolved 
 - `@zack/support-customer-state@0.1.1`
 - `@zack/support-escalation-loop@0.1.1`
 - `@zack/support-response-style@0.1.1`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 - `@zack/ops-console@0.1.7`
 - `@zack/sentiment-analysis@0.1.6`
-- `@zack/translate-text@0.1.5`
+- `@zack/translate-text@0.1.6`

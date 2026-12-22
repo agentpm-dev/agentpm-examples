@@ -2,11 +2,11 @@
 
 [![@zack/devwork-copilot - Agent Package Card](https://agentpackagemanager.com/packages/3199cd1c-dfe1-4f08-92a9-fdebef838c86/latest/card.png)](https://agentpackagemanager.com/agents/3199cd1c-dfe1-4f08-92a9-fdebef838c86/vlatest/overview)
 
-`devwork-copilot` is an Agent Package for maintainer and repository review workflows. Version **0.1.11** declares APDS **agentpm / 1.0.0** and pins the following Components:
+`devwork-copilot` is an Agent Package for maintainer and repository review workflows. Version **0.1.12** declares APDS **agentpm / 1.0.0** and pins the following Components:
 
 | Component                        | Exact version | Purpose                                                    |
 | -------------------------------- | ------------- | ---------------------------------------------------------- |
-| `@zack/summarize-text`           | `0.1.11`      | Condense supplied issue text and maintainer notes          |
+| `@zack/summarize-text`           | `0.1.12`      | Condense supplied issue text and maintainer notes          |
 | `@zack/issue-triage-playbook`    | `0.1.1`       | Issue triage procedure; inherits `github-issues@0.1.2`     |
 | `@zack/devwork-maintainer-guide` | `0.1.1`       | Maintainer guidance with illustrative retrieval vectors    |
 | `@zack/devwork-maintainer-state` | `0.1.1`       | Maintainer preferences, active threads and follow-up notes |
@@ -25,7 +25,7 @@ Use the current released AgentPM CLI (at least **0.1.46** for declared README/li
 mkdir devwork-check
 cd devwork-check
 agentpm init --name devwork-check
-agentpm install @zack/devwork-copilot@0.1.11
+agentpm install @zack/devwork-copilot@0.1.12
 agentpm install --frozen
 ```
 
@@ -42,22 +42,22 @@ EOF
 cat > agentpm.harness.json <<'EOF'
 {
   "version": 1,
-  "model": {"provider": "openai", "model": "gpt-4o-mini"},
+  "model": {"provider": "openai", "model": "gpt-6-luna", "options": {"reasoning_effort": "none"}},
   "scopes": {"user": "local-maintainer", "repository": "example/repository"},
   "runtime": {"state_dir": ".agentpm-state"},
   "trace": {"enabled": true, "level": "normal", "content": "redacted"}
 }
 EOF
 export OPENAI_API_KEY='your-key'
-agentpm harness @zack/devwork-copilot@0.1.11 --json
+agentpm harness @zack/devwork-copilot@0.1.12 --json
 ```
 
 Preflight reports local readiness without starting a Run. Resolve any reported requirements before execution. The Knowledge package's example vectors and the Memory Blueprint alone do not provision compatible providers. The following direct Tool call and Harness Run use OpenAI and can incur charges:
 
 ```bash
-agentpm run @zack/summarize-text@0.1.11 --input '{"text":"The maintainer reproduced the bug and requested a regression test before merging.","max_words":60}'
+agentpm run @zack/summarize-text@0.1.12 --input '{"text":"The maintainer reproduced the bug and requested a regression test before merging.","max_words":60}'
 mkdir -p reports
-agentpm harness @zack/devwork-copilot@0.1.11 --headless --input 'During inspection, call summarize-text on this supplied note with a 60-word budget: The maintainer reproduced the bug and requested a regression test before merging. Hand off when the summary is complete.' --report reports/summarizer-check.json
+agentpm harness @zack/devwork-copilot@0.1.12 --headless --input 'During inspection, call summarize-text on this supplied note with a 60-word budget: The maintainer reproduced the bug and requested a regression test before merging. Hand off when the summary is complete.' --report reports/summarizer-check.json
 ```
 
 Confirm the report/trace contains an actual `summarize-text` call, rather than only a model-written summary. The supplied-text check may hand off after inspection without entering later phases. `GITHUB_TOKEN` is needed for live GitHub actions; it is not needed to summarize supplied text. This package is a candidate for a configurable first-run example; it is not a permanent starter selection or a measured cost/success guarantee.

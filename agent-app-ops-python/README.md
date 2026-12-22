@@ -145,7 +145,7 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 - `@zack/ops-console@0.1.7`
 
 ## Available Tools

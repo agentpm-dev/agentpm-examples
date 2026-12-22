@@ -124,11 +124,11 @@ function makeTool(
 async function loadAllTools() {
   console.log("Loading tools from AgentPM…");
   const scrape = await load("@zack/wikipedia-scrape@0.1.5", { withMeta: true });
-  const summarize = await load("@zack/summarize-text@0.1.11", {
+  const summarize = await load("@zack/summarize-text@0.1.12", {
     withMeta: true,
     env: { OPENAI_API_KEY },
   });
-  const translate = await load("@zack/translate-text@0.1.5", {
+  const translate = await load("@zack/translate-text@0.1.6", {
     withMeta: true,
     env: { OPENAI_API_KEY },
   });
@@ -157,8 +157,9 @@ async function main() {
 
   // LLM
   const llm = new ChatOpenAI({
-    model: "gpt-4o-mini",
-    temperature: 0.2,
+    model: "gpt-6-luna",
+    temperature: undefined,
+    modelKwargs: { reasoning_effort: "none" },
     apiKey: OPENAI_API_KEY,
   });
 

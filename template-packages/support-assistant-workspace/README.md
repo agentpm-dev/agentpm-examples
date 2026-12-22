@@ -17,7 +17,7 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.10** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+Version **0.1.11** generates apps with SDK **0.1.17+** and requires AgentPM CLI
 **0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Workspace shape
@@ -82,12 +82,12 @@ agentpm new . ../support-assistant-workspace-test --var workspace_label="Support
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/support-assistant-workspace@0.1.10 my-support-workspace --var workspace_label="Support Workspace"
+agentpm new @zack/support-assistant-workspace@0.1.11 my-support-workspace --var workspace_label="Support Workspace"
 ```
 
 ## Release dependency pins
 
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 - `@zack/support-response-handbook@0.1.1`
 - `@zack/support-customer-state@0.1.1`
 - `@zack/support-escalation-loop@0.1.1`
@@ -96,7 +96,7 @@ agentpm new @zack/support-assistant-workspace@0.1.10 my-support-workspace --var 
 
 The packaged local Agent definitions also select:
 
-- `answer-drafter`: `@zack/translate-text@0.1.5`
+- `answer-drafter`: `@zack/translate-text@0.1.6`
 - `escalation-reviewer`: `@zack/sentiment-analysis@0.1.6`
 
 The local role definitions retain their own `0.1.0` versions. Workspace

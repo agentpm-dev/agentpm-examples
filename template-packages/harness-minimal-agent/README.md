@@ -2,7 +2,7 @@
 
 `harness-minimal-agent` is the smallest Harness starter in this template family.
 
-It generates a workspace that installs one published Agent package, `@zack/devwork-copilot@0.1.11`, and runs that Agent through `agentpm harness`.
+It generates a workspace that installs one published Agent package, `@zack/devwork-copilot@0.1.12`, and runs that Agent through `agentpm harness`.
 
 ## What gets generated
 
@@ -23,7 +23,7 @@ The scaffold includes:
 
 This template has one direct Template dependency:
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`
 
 That Agent package pulls in the rest of the package graph:
 
@@ -34,7 +34,7 @@ That Agent package pulls in the rest of the package graph:
 - Memory: `@zack/devwork-maintainer-state@0.1.1`
 - Profile: `@zack/devwork-maintainer-style@0.1.1`
 
-The Agent also declares the direct Tool `@zack/summarize-text@0.1.11`. It is model-backed and requires `OPENAI_API_KEY` when invoked.
+The Agent also declares the direct Tool `@zack/summarize-text@0.1.12`. It is model-backed and requires `OPENAI_API_KEY` when invoked.
 
 ## Local development
 
@@ -53,14 +53,14 @@ agentpm new . ../../harness-minimal-agent-test
 After this Template version is published:
 
 ```bash
-agentpm new @zack/harness-minimal-agent@0.1.2 my-harness-agent
+agentpm new @zack/harness-minimal-agent@0.1.3 my-harness-agent
 cd my-harness-agent
 agentpm harness --json
 ```
 
 ## Release dependency pins
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

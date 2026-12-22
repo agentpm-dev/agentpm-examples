@@ -83,7 +83,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ## Release dependency pins
 
 - `@zack/document-convert@0.1.1`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

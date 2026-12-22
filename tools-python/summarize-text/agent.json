@@ -6,7 +6,7 @@
   },
   "kind": "tool",
   "name": "summarize-text",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Summarize long text to a concise abstract.",
   "files": [
     "summarize_text/__init__.py",
@@ -29,6 +29,11 @@
       "OPENAI_API_KEY": {
         "required": true,
         "description": "API key for OpenAI"
+      },
+      "OPENAI_MODEL": {
+        "required": false,
+        "description": "OpenAI model supporting reasoning_effort none; defaults to gpt-6-luna",
+        "default": "gpt-6-luna"
       }
     }
   },

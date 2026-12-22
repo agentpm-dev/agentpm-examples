@@ -28,7 +28,9 @@ def print_banner(manifest_name: str, metas: list[dict]) -> None:
     print(f"Model: {OPENAI_MODEL}")
     print(f"Loaded tools: {len(metas)}")
     for meta in metas:
-        print(f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}")
+        print(
+            f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}"
+        )
     print("\nCommands: /help /tools /reset /quit\n")
 
 
@@ -63,7 +65,12 @@ def build_agent():
     )
 
     agent = create_agent(
-        model=ChatOpenAI(model=OPENAI_MODEL, temperature=0.2, api_key=OPENAI_API_KEY),
+        model=ChatOpenAI(
+            model=OPENAI_MODEL,
+            temperature=None,
+            api_key=OPENAI_API_KEY,
+            reasoning_effort="none",
+        ),
         tools=tools,
         system_prompt=system_prompt,
     )
@@ -79,7 +86,16 @@ def extract_final_text(result: dict) -> str:
                 if isinstance(content, str):
                     return content
                 if isinstance(content, list):
-                    parts = [part for part in content if isinstance(part, str)]
+                    parts = [
+                        part if isinstance(part, str) else part["text"]
+                        for part in content
+                        if isinstance(part, str)
+                        or (
+                            isinstance(part, dict)
+                            and part.get("type") == "text"
+                            and isinstance(part.get("text"), str)
+                        )
+                    ]
                     if parts:
                         return "\n".join(parts)
     return str(result)
@@ -87,7 +103,9 @@ def extract_final_text(result: dict) -> str:
 
 def main() -> None:
     if not OPENAI_API_KEY:
-        raise RuntimeError("Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key.")
+        raise RuntimeError(
+            "Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key."
+        )
 
     loaded_agent, agent, metas = build_agent()
     history: list[BaseMessage] = []
@@ -118,8 +136,14 @@ def main() -> None:
 
         print("\n[thinking]\n")
         try:
-            current_messages = [*history, HumanMessage(content=augment_user_prompt(line))]
-            result = agent.invoke({"messages": current_messages}, config={"callbacks": [TriageVerboseHandler()]})
+            current_messages = [
+                *history,
+                HumanMessage(content=augment_user_prompt(line)),
+            ]
+            result = agent.invoke(
+                {"messages": current_messages},
+                config={"callbacks": [TriageVerboseHandler()]},
+            )
             output = extract_final_text(result)
             history.append(HumanMessage(content=line))
             history.append(AIMessage(content=output))

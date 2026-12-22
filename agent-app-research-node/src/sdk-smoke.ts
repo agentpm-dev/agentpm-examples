@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { load, loadSkill } from "@agentpm/sdk";
 
 if (process.argv[2]) process.chdir(resolve(process.argv[2]));
-const skill = await loadSkill("@zack/research-brief-playbook@0.1.1");
+const skill = await loadSkill("@zack/research-brief-playbook@0.1.2");
 const refs = [...skill.resolvedTools];
 const expected = new Map([
   ["@zack/web-page-extract", "0.1.4"],
@@ -11,7 +11,7 @@ const expected = new Map([
   ["@zack/document-convert", "0.1.1"],
   ["@zack/table-extract", "0.1.1"],
   ["@zack/markdown-chunk", "0.1.2"],
-  ["@zack/summarize-text", "0.1.11"],
+  ["@zack/summarize-text", "0.1.12"],
 ]);
 if (
   refs.length !== expected.size ||

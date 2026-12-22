@@ -6,7 +6,7 @@
   },
   "kind": "template",
   "name": "harness-embedding-provider",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "AgentPM Harness starter that hosts a local embedding provider for the published AgentPM docs Knowledge package.",
   "template": {
     "display_name": "Harness Embedding Provider",
@@ -37,7 +37,7 @@
         "name": "openai_model",
         "description": "Default OpenAI model identifier used by agentpm.harness.json. Set credentials at runtime, not as a template variable.",
         "required": true,
-        "default": "gpt-4o-mini"
+        "default": "gpt-6-luna"
       }
     ],
     "dependencies": {

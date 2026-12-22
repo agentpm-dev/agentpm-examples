@@ -124,10 +124,10 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
 - `@zack/wikipedia-scrape@0.1.5`
-- `@zack/translate-text@0.1.5`
+- `@zack/translate-text@0.1.6`
 - `@zack/resize-image@0.1.7`
 - `@zack/sentiment-analysis@0.1.6`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 
 The manifest now matches the five Tools this app actually loads. Unused
 `html-to-markdown`, `http-fetch` and `pdf-to-text` declarations were removed;

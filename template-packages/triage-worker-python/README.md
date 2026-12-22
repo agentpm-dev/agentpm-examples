@@ -12,7 +12,7 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.6** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+Version **0.1.7** generates apps with SDK **0.1.17+** and requires AgentPM CLI
 **0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Runtime story
@@ -61,7 +61,7 @@ This template intentionally demonstrates both dependency paths:
 - published agent root:
   - `@zack/ops-console@0.1.7`
 - extra direct tool:
-  - `@zack/summarize-text@0.1.11`
+  - `@zack/summarize-text@0.1.12`
 
 That means the published agent package still matters here:
 
@@ -87,12 +87,12 @@ agentpm new . ../triage-worker-python-test --var worker_label="Local Triage Work
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/triage-worker-python@0.1.6 my-triage-app --var worker_label="Local Triage Worker"
+agentpm new @zack/triage-worker-python@0.1.7 my-triage-app --var worker_label="Local Triage Worker"
 ```
 
 ## Release dependency pins
 
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 - `@zack/ops-console@0.1.7`
 
 These are the exact published package versions requested by this Template.

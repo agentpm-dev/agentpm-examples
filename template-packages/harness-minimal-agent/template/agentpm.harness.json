@@ -2,7 +2,10 @@
   "version": 1,
   "model": {
     "provider": "openai",
-    "model": "{{ openai_model }}"
+    "model": "{{ openai_model }}",
+    "options": {
+      "reasoning_effort": "none"
+    }
   },
   "scopes": {
     "user": "{{ default_user_scope }}",

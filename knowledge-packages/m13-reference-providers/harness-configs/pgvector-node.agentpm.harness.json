@@ -2,7 +2,10 @@
   "version": 1,
   "model": {
     "provider": "openai",
-    "model": "gpt-4o-mini"
+    "model": "gpt-6-luna",
+    "options": {
+      "reasoning_effort": "none"
+    }
   },
   "knowledge": {
     "runtimes": {

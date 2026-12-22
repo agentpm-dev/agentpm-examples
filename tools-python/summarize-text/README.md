@@ -1,14 +1,18 @@
 # summarize-text
 
-Summarize text to a target word budget using OpenAI's `gpt-4o-mini`. The Tool
+Summarize text to a target word budget using OpenAI's `gpt-6-luna`. The Tool
 reads one JSON object from stdin and writes one JSON object to stdout. Its
 existing `ok`/`summary` and `ok`/`error` interface is unchanged.
 
-Version **0.1.11** declares `openai>=1.51.0,<2` in `agent.json`, keeping the OpenAI 1.x
+Version **0.1.12** declares `openai>=1.51.0,<2` in `agent.json`, keeping the OpenAI 1.x
 interface. The prepared `agent.lock` records the complete exact dependency set,
 including native dependencies such as `pydantic-core` and `jiter`. Consumers
 need AgentPM CLI **0.1.40 or newer** and Python **3.11 or newer** for this release format.
 AgentPM runs the `summarize_text` Python module from the Tool's root directory.
+
+The default model is `gpt-6-luna`, using `reasoning_effort: "none"`. Set the optional
+`OPENAI_MODEL` environment variable to select another model that supports that
+request setting. An unset or empty value uses Luna. Model output can vary.
 
 ## Develop and Test
 
@@ -19,7 +23,7 @@ uv sync
 uv run python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Tests use a local HTTP mock transport with the real OpenAI client and import
+Tests cover the Luna request, model override and error contracts using a local HTTP mock transport with the real OpenAI client and import
 the native Pydantic extension. They make no network requests or paid model calls.
 The developer's `.venv` is separate from consumers' AgentPM-managed environments.
 `python-dotenv[cli]` is a development convenience, not a Tool runtime dependency.
@@ -66,9 +70,9 @@ With a suitable Python selected, use the namespace where the Tool was published
 (the commands below use `@zack`):
 
 ```bash
-agentpm install @zack/summarize-text@0.1.11
+agentpm install @zack/summarize-text@0.1.12
 export OPENAI_API_KEY='your-key'
-agentpm run @zack/summarize-text@0.1.11 --input '{"text":"Alan Turing was a computer scientist","max_words":60}'
+agentpm run @zack/summarize-text@0.1.12 --input '{"text":"Alan Turing was a computer scientist","max_words":60}'
 ```
 
 If `python` is absent or too old, set `AGENTPM_PYTHON` to an absolute Python 3.11+

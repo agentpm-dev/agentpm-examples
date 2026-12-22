@@ -20,7 +20,7 @@ load_dotenv(ROOT / ".env.local", override=False)
 
 WORKSPACE_LABEL = "zack-workspace"
 SAMPLE_THREAD_PATH = ROOT / "sample-inputs/support-thread.md"
-SUMMARY_SPEC = "@zack/summarize-text@0.1.11"
+SUMMARY_SPEC = "@zack/summarize-text@0.1.12"
 SUPPORT_ESCALATION_LOOP_SPEC = "@zack/support-escalation-loop@0.1.1"
 SUPPORT_HANDBOOK_SPEC = "@zack/support-response-handbook@0.1.1"
 SUPPORT_CUSTOMER_STATE_SPEC = "@zack/support-customer-state@0.1.1"

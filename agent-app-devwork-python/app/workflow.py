@@ -37,7 +37,12 @@ def latest_user_text(state: DevworkState) -> str:
 
 
 def build_graph(tools: list[Any], skill_manuals: str = "", profile_guidance: str = ""):
-    llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0.2, api_key=OPENAI_API_KEY).bind_tools(tools)
+    llm = ChatOpenAI(
+        model=OPENAI_MODEL,
+        temperature=None,
+        api_key=OPENAI_API_KEY,
+        reasoning_effort="none",
+    ).bind_tools(tools)
     tool_node = ToolNode(tools)
 
     def assistant_node(state: DevworkState) -> dict[str, Any]:
@@ -59,9 +64,7 @@ def build_graph(tools: list[Any], skill_manuals: str = "", profile_guidance: str
                 "\n\nFollow these packaged Instruction Profiles when they are relevant to the user's request:\n\n"
                 f"{profile_guidance}"
             )
-        system = AIMessage(
-            content=system_content
-        )
+        system = AIMessage(content=system_content)
         response = llm.invoke([system, *state["messages"]])
         return {"messages": [response]}
 
@@ -89,7 +92,9 @@ def build_graph(tools: list[Any], skill_manuals: str = "", profile_guidance: str
         pending = state.get("pending_tool_calls") or []
         return {
             "pending_tool_calls": None,
-            "messages": [AIMessage(content="Executing approved action.", tool_calls=pending)],
+            "messages": [
+                AIMessage(content="Executing approved action.", tool_calls=pending)
+            ],
         }
 
     def cancel_pending_node(state: DevworkState) -> dict[str, Any]:

@@ -2,7 +2,7 @@
 
 [![@zack/research-console - Agent Package Card](https://agentpackagemanager.com/packages/f5ce78b4-384e-4611-b6ed-ea599dafc85e/latest/card.png)](https://agentpackagemanager.com/agents/f5ce78b4-384e-4611-b6ed-ea599dafc85e/vlatest/overview)
 
-`research-console` is an Agent Package for gathering public sources, extracting structured content and producing research briefs. Version **0.1.3** declares APDS **agentpm / 1.0.0** and selects `@zack/research-brief-playbook@0.1.1`.
+`research-console` is an Agent Package for gathering public sources, extracting structured content and producing research briefs. Version **0.1.4** declares APDS **agentpm / 1.0.0** and selects `@zack/research-brief-playbook@0.1.2`.
 
 ## Composition
 
@@ -15,9 +15,9 @@ The research Skill supplies the authored procedure and these exact inherited Too
 | `@zack/document-convert`   | `0.1.1`  |
 | `@zack/table-extract`      | `0.1.1`  |
 | `@zack/markdown-chunk`     | `0.1.2`  |
-| `@zack/summarize-text`     | `0.1.11` |
+| `@zack/summarize-text`     | `0.1.12` |
 
-The direct `@zack/translate-text@0.1.5` Tool remains available for multilingual output. Example tasks include summarizing a public article and assembling a brief from a small set of public sources, documents and tables.
+The direct `@zack/translate-text@0.1.6` Tool remains available for multilingual output. Example tasks include summarizing a public article and assembling a brief from a small set of public sources, documents and tables.
 
 This Agent deliberately has **no Loop**. It is a valid composition definition, but the built-in Harness cannot run it. Use a consumer that provides its own compatible orchestration; installing the package or its Skill does not start research or configure model credentials.
 
@@ -29,9 +29,9 @@ Use the current released AgentPM CLI, Node **20+** and Python **3.11+**. After t
 mkdir research-check
 cd research-check
 agentpm init --name research-check
-agentpm install @zack/research-console@0.1.3
+agentpm install @zack/research-console@0.1.4
 agentpm install --frozen
-agentpm harness @zack/research-console@0.1.3 --json
+agentpm harness @zack/research-console@0.1.4 --json
 ```
 
 The last command is a diagnostic: expect a no-Loop/not-runnable result, not a successful execution. Inspect the installed Agent/Skill manifests, Skill manual and `agent.lock` for the exact selected graph. The [Node research consumer](../../agent-app-research-node/README.md) demonstrates independent model orchestration and Skill loading; its own pins are updated separately.

@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "cli-automation-worker",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shell-first automation starter that chains AgentPM tools with agentpm run --input-file.",
   "template": {
     "display_name": "CLI Automation Worker",
@@ -43,7 +43,7 @@
         },
         {
           "name": "@zack/summarize-text",
-          "version": "0.1.11"
+          "version": "0.1.12"
         }
       ],
       "agents": []
