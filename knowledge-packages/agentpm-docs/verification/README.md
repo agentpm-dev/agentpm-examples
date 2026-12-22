@@ -23,7 +23,7 @@ APDS governs portable semantics; versioned product documentation governs its pro
 
 The accepted documentation baseline was `44f630988a96fc12a6790d6a8b4b3342695721ea20c7b6086629d25e66752c1b`. Retrieval exposed one stale authored command: Run with Harness linked Template 0.1.3 but invoked 0.1.2. Local Registry commit `370e52149e722864cecf1eca4ad4b183c3e19979` fixes only that command to the already verified published 0.1.3. The owner still needs to push that local correction. Two API guide tests and 62 Web docs SSR/Markdown tests pass; the Web edition fixture was refreshed.
 
-Current frozen edition: `b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e`. This records a factual amendment; the original owner/Claude approval is not silently reassigned to the new digest. Include this amendment in Knowledge review.
+Current frozen edition: `b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e`. This records a factual amendment; the original owner/Claude approval is not silently reassigned to the new digest. The subsequent Knowledge handoff review is recorded in [review.json](review.json). Final release/promotion approval remains separate.
 
 ## Actual preparation and archive checks
 
@@ -33,7 +33,7 @@ Current frozen edition: `b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97
 - Real CLI `knowledge build`, `lint`, `knowledge inspect`, source `publish --dry-run` and `package` pass. The real extracted archive also passes packaged-scope APDS lint and fresh-index inspection.
 - All bundled source hashes and original normative content hashes agree; actual source/archive query results are identical. Archive members contain no private environment/cache/operation files or actual local embedding credential.
 - Fifteen credential-free unit contracts pass. They cover source paths/drift, compiler heading completeness and code fences, original/normalized source completeness, actual citation targets, duplicate accessibility-copy removal, response row order/dimensions/finiteness, vector layout, hashes and normalization.
-- The new Examples Knowledge-contract workflow runs those tests without private repositories or credentials. Hosted CI for this new work and independent Knowledge review remain pending; prior all-passed CI predates it.
+- The new Examples Knowledge-contract workflow runs those tests without private repositories or credentials. Independent Knowledge review has passed (owner-reported); hosted CI for this new work remains pending. Prior all-passed CI predates it.
 
 Tested archive: `.verification/build/agentpm-docs-0.1.2.tar.gz`, **12,273,898 bytes**.
 
@@ -107,7 +107,7 @@ uv run python scripts/verify_published.py \
   --query-vectors .verification/queries-final
 ```
 
-Knowledge-specific owner/Claude review and new hosted CI remain open. The v0.2
+The owner reports Knowledge-specific review passed; [review.json](review.json) binds that report to the verified release and edition. New hosted CI remains open. The v0.2
 citation destinations become public with the coordinated docs publication;
 staged/private API URLs are not published as citations. CLI/SDK distribution
 checks, actual status dates, explicit documentation deployment/promotion,
