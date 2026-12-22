@@ -400,6 +400,10 @@ CLI worker pipeline were checked without live model or SaaS calls. Running
 model-backed workflows still requires the documented credentials and runtime
 configuration. These consumer updates require no Registry publication.
 
+## Contributing and support
+
+Shared community guidance: [Contributing](https://github.com/agentpm-dev/.github/blob/main/CONTRIBUTING.md) · [Security reporting](https://github.com/agentpm-dev/.github/blob/main/SECURITY.md) · [Support](https://github.com/agentpm-dev/.github/blob/main/SUPPORT.md).
+
 ## License
 
 [MIT](LICENSE) for AgentPM-owned repository source. Existing separate license notices apply to their respective materials.
