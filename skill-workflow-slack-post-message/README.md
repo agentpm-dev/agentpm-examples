@@ -35,30 +35,20 @@ From this directory, install the published tool pinned in `agent.json`:
 agentpm install
 ```
 
-Required environment variable:
-
-```bash
-export SLACK_BOT_TOKEN=xoxb-...
-```
-
-Optional:
-
-```bash
-export SLACK_API_BASE_URL=https://slack.com/api
-```
+Generating and inspecting the scaffold does not require Slack credentials.
 
 ## Generate the skill scaffold
 
 Export the starter Skill from the installed tool:
 
 ```bash
-agentpm export --skill @zack/slack-post-message
+agentpm export --skill @zack/slack-post-message@0.1.3 --output skills/slack-post-message-starter
 ```
 
 That generates:
 
 ```text
-skills/slack-post-message/
+skills/slack-post-message-starter/
   SKILL.md
   references/
     tool-contract.md
@@ -82,7 +72,7 @@ skills/
       run.sh
 ```
 
-This example keeps only the setup and guidance in version control. The `skills/slack-post-message/` directory is meant to be generated locally by following the documented flow above.
+A tailored sample is checked in under `skills/slack-post-message/`. The command above creates a fresh `skills/slack-post-message-starter/` scaffold beside it so you can compare the generated contract and helper files without overwriting that sample.
 
 Once generated, those files show the shape of a tailored Skill:
 
@@ -118,6 +108,16 @@ This pattern scales better than exposing every tool contract directly to an agen
   all stay canonical in AgentPM
 
 That split matters because a JSON schema tells an agent what fields exist, but a Skill tells the agent why to use those fields in a particular workflow.
+
+## Before sending a message
+
+Set the token for your authorized Slack workspace before running the message examples:
+
+```bash
+export SLACK_BOT_TOKEN=your-bot-token
+```
+
+`SLACK_API_BASE_URL` is optional and defaults to `https://slack.com/api`.
 
 ## Manual command examples
 

@@ -15,7 +15,7 @@ from summarize_text import ToolError, summarize
 
 
 class SummarizeTests(unittest.TestCase):
-    def test_real_client_parses_response_without_network(self):
+    def check_request(self, model_override=None):
         requests = []
 
         def respond(request):
@@ -26,7 +26,7 @@ class SummarizeTests(unittest.TestCase):
                     "id": "chatcmpl-fixture",
                     "object": "chat.completion",
                     "created": 0,
-                    "model": "gpt-4o-mini",
+                    "model": "gpt-6-luna",
                     "choices": [
                         {
                             "index": 0,
@@ -42,17 +42,31 @@ class SummarizeTests(unittest.TestCase):
 
         with httpx.Client(transport=httpx.MockTransport(respond)) as http:
             with OpenAI(api_key="test-not-a-real-key", http_client=http) as client:
-                with patch.dict(os.environ, OPENAI_API_KEY="test-not-a-real-key"):
+                with patch.dict(
+                    os.environ,
+                    {
+                        "OPENAI_API_KEY": "test-not-a-real-key",
+                        "OPENAI_MODEL": model_override or "",
+                    },
+                ):
                     with patch("summarize_text.OpenAI", return_value=client):
                         self.assertEqual(
                             summarize("Fixture text", max_words=60),
                             {"summary": "A short summary."},
                         )
         self.assertEqual(len(requests), 1)
-        self.assertEqual(requests[0]["model"], "gpt-4o-mini")
+        self.assertEqual(requests[0]["model"], model_override or "gpt-6-luna")
+        self.assertEqual(requests[0]["reasoning_effort"], "none")
+        self.assertNotIn("temperature", requests[0])
         self.assertIn("<= 60 words", requests[0]["messages"][1]["content"])
         # Import and use the compiled dependency instead of trusting a manifest claim.
         self.assertEqual(pydantic_core.from_json(b'{"native":true}'), {"native": True})
+
+    def test_real_client_parses_response_without_network(self):
+        self.check_request()
+
+    def test_model_override_is_sent_with_compatible_options(self):
+        self.check_request("fixture-compatible-model")
 
     def test_missing_key_is_value_error(self):
         with patch.dict(os.environ, {}, clear=True):

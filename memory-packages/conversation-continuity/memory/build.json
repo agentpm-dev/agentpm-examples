@@ -1,13 +1,13 @@
 {
-  "agentpm_version": "0.1.23",
-  "built_at": "2026-08-22T23:48:36Z",
+  "agentpm_version": "0.1.48",
+  "built_at": "2026-12-19T01:57:39Z",
   "contract_count": 3,
-  "contracts_hash": "sha256:1f1d176e5fe5947f1f0b297c53c8fff5312e8ef44c4b9d202ede7658cb067d4d",
-  "contracts_index_hash": "sha256:2e1464ca634e5833b3b67856d288ad6947dd25d7ceefbe6b1fe9e5c089441143",
+  "contracts_hash": "sha256:cb02cabcf2cbee2acbb81944d6d18870238968603414b8c7819af3dddc898ab0",
+  "contracts_index_hash": "sha256:b075580741b40539cc9d07f57e189d8a0eb1b975d8957d57851ca25d08379dbf",
   "format_version": 1,
   "manifest_path": "agent.json",
   "source_contract_inputs_hash": "sha256:96d4f7a6d32038bdc7b10707cd6b366d2226e547e0393f50e2ce1848f7b1af15",
-  "source_manifest_hash": "sha256:4cad97e557ad628f32dbdf175bb39f036c19883c615fa5971a0aa302dda6b731",
+  "source_manifest_hash": "sha256:b7056ae2995ef4bb07fef2c1c8d07beca550a5df94022ba49d456e1198936fa3",
   "source_schemas": [
     {
       "path": "schemas/conversation-summary.schema.json",

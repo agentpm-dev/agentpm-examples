@@ -6,10 +6,12 @@ This template is about workspace structure first, not built-in recursive orchest
 
 ## SDK and CLI prerequisites
 
-Use AgentPM SDK **0.1.17 or newer** and install AgentPM CLI **0.1.43 or newer**
-on PATH (or set `AGENTPM` to its executable). Every SDK Tool call delegates to
-the CLI, including legacy Python and Node Tools. Install the CLI in container
-images and CI jobs that run this app.
+Use the latest compatible AgentPM CLI and SDK releases. This workspace's current
+lock contains APDS provenance fields and requires AgentPM CLI **0.1.47 or newer**;
+use AgentPM SDK **0.1.17 or newer**. Install the CLI on PATH (or set `AGENTPM`
+to its executable). Every SDK Tool call delegates to the CLI, including legacy
+Python and Node Tools. Install the CLI in container images and CI jobs that run
+this app.
 
 ## What this workspace shows
 
@@ -161,11 +163,11 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
-- `@zack/support-response-handbook@0.1.0`
-- `@zack/support-customer-state@0.1.0`
-- `@zack/support-escalation-loop@0.1.0`
-- `@zack/support-response-style@0.1.0`
-- `@zack/summarize-text@0.1.11`
-- `@zack/ops-console@0.1.6`
+- `@zack/support-response-handbook@0.1.1`
+- `@zack/support-customer-state@0.1.1`
+- `@zack/support-escalation-loop@0.1.1`
+- `@zack/support-response-style@0.1.1`
+- `@zack/summarize-text@0.1.12`
+- `@zack/ops-console@0.1.7`
 - `@zack/sentiment-analysis@0.1.6`
-- `@zack/translate-text@0.1.5`
+- `@zack/translate-text@0.1.6`

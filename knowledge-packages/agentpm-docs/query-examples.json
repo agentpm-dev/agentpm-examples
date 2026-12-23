@@ -1,0 +1,126 @@
+[
+  {
+    "id": "first-run",
+    "query": "Quickstart: how do I install and run my first AgentPM Agent Package, including the API key, Harness configuration and preflight?",
+    "sources": ["start.try-an-agent-package"],
+    "terms": ["agentpm", "OPENAI_API_KEY"]
+  },
+  {
+    "id": "build",
+    "query": "How do I create my own Agent Package with agentpm init and add a summarization Tool, an Instruction Profile and a Loop?",
+    "sources": ["start.build-an-agent-package"],
+    "terms": ["agentpm init", "summarize-text"]
+  },
+  {
+    "id": "template",
+    "query": "How do I scaffold a project from the CLI Automation Worker Template with agentpm new and run the daily brief script?",
+    "sources": ["start.from-a-template", "templates.use"],
+    "terms": ["agentpm new", "daily-brief"]
+  },
+  {
+    "id": "component-choice",
+    "query": "Which Component should hold executable code, reusable procedures, prepared retrieval context, memory record contracts or behavioral guidance?",
+    "sources": ["concepts.choose-a-component", "concepts.artifact-types"],
+    "terms": ["Tool", "Skill", "Knowledge"]
+  },
+  {
+    "id": "composition",
+    "query": "How do Agent Package dependencies differ from global and phase bindings, and how are a Skill's inherited Tools bound?",
+    "sources": ["concepts.composition", "reference.manifest"],
+    "terms": ["bindings", "Skill"]
+  },
+  {
+    "id": "load-versus-run",
+    "query": "Does loadAgent execute an Agent Package, or do I need HarnessClient to start a Run separately?",
+    "sources": ["reference.sdk.node", "run.node", "reference.sdk.harness"],
+    "terms": ["loadAgent", "Harness"]
+  },
+  {
+    "id": "knowledge-memory",
+    "query": "How does prepared Knowledge differ from a Memory Blueprint and the live Memory records stored by a runtime?",
+    "sources": [
+      "concepts.choose-a-component",
+      "components.memory",
+      "components.knowledge",
+      "reference.memory-contracts"
+    ],
+    "terms": ["Knowledge", "Memory"]
+  },
+  {
+    "id": "package-publish",
+    "query": "What is the difference between agentpm package, agentpm publish --dry-run and agentpm publish --build?",
+    "sources": [
+      "reference.cli.package",
+      "reference.cli.publish",
+      "workflows.publish-from-ci",
+      "workflows.publish"
+    ],
+    "terms": ["--dry-run", "--build"]
+  },
+  {
+    "id": "apds-no-loop",
+    "query": "Under APDS 1.0.0, can an Agent Package omit a Loop, and does conformance prove that a Runner can execute it?",
+    "sources": ["apds.README", "apds.semantics"],
+    "terms": ["Loop", "Runner"]
+  },
+  {
+    "id": "apds-selector",
+    "query": "In normative APDS, does agent.json standard select the definition standard independently of $schema, and can unsupported standards silently fall back?",
+    "sources": ["apds.README", "apds.semantics"],
+    "terms": ["standard", "schema"]
+  },
+  {
+    "id": "category",
+    "query": "Why should the complete agent be an identifiable versioned software artifact instead of only reusing its individual tools?",
+    "sources": ["category.agent-package-management"],
+    "terms": ["agent", "package"]
+  },
+  {
+    "id": "node-host",
+    "query": "In app-harness-sdk-host-node, what setup commands run the deterministic Node SDK host with model and approval callbacks?",
+    "sources": ["example.app-harness-sdk-host-node"],
+    "terms": ["pnpm", "Harness"]
+  },
+  {
+    "id": "python-host",
+    "query": "In app-harness-sdk-host-python, what setup commands run the deterministic Python SDK host with model and approval callbacks?",
+    "sources": ["example.app-harness-sdk-host-python"],
+    "terms": ["uv", "Harness"]
+  },
+  {
+    "id": "mcp-bridge",
+    "query": "How does app-harness-mcp-bridge import a local MCP server and run the bridge model for the act phase?",
+    "sources": ["example.app-harness-mcp-bridge"],
+    "terms": ["MCP", "act"]
+  },
+  {
+    "id": "langgraph",
+    "query": "How does agent-app-devwork-python inspect Devwork and use its Components in a LangGraph application outside Harness?",
+    "sources": ["example.agent-app-devwork-python"],
+    "terms": ["LangGraph", "agentpm"]
+  },
+  {
+    "id": "minimal-harness",
+    "query": "In app-harness-minimal-agent, how do I open the TUI or run the installed devwork-copilot headlessly?",
+    "sources": ["example.app-harness-minimal-agent"],
+    "terms": ["devwork-copilot", "headless"]
+  },
+  {
+    "id": "conformance-case",
+    "query": "What does the APDS binding-undeclared conformance fixture reject, and which graph context does its expected evaluation require?",
+    "sources": ["apds.representative-cases"],
+    "terms": ["binding-undeclared", "nonconformant"]
+  },
+  {
+    "id": "load-agent-definition",
+    "query": "Node SDK loadAgent: what definition and resolved references are returned, and is execution a separate Harness operation?",
+    "sources": ["reference.sdk.node", "run.node"],
+    "terms": ["loadAgent"]
+  },
+  {
+    "id": "first-run-key",
+    "query": "In Try an Agent Package, where do I set OPENAI_API_KEY for the first Run?",
+    "sources": ["start.try-an-agent-package"],
+    "terms": ["OPENAI_API_KEY"]
+  }
+]

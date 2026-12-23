@@ -13,8 +13,8 @@ load_dotenv(ROOT / ".env.local", override=False)
 
 WORKSPACE_LABEL = "{{ workspace_label }}"
 SAMPLE_THREAD_PATH = ROOT / "{{ sample_thread_path }}"
-SUMMARY_SPEC = "@zack/summarize-text@0.1.11"
-SUPPORT_LOOP_SPEC = "@zack/support-escalation-loop@0.1.0"
+SUMMARY_SPEC = "@zack/summarize-text@0.1.12"
+SUPPORT_LOOP_SPEC = "@zack/support-escalation-loop@0.1.1"
 
 
 def collect_string_env() -> dict[str, str]:

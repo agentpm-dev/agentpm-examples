@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
   "kind": "template",
   "name": "mcp-tool-server",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Starter MCP tool server backed by a curated local AgentPM tool set.",
   "template": {
     "display_name": "MCP Tool Server",
@@ -37,11 +37,11 @@
         },
         {
           "name": "@zack/summarize-text",
-          "version": "0.1.11"
+          "version": "0.1.12"
         },
         {
           "name": "@zack/translate-text",
-          "version": "0.1.5"
+          "version": "0.1.6"
         }
       ],
       "agents": []

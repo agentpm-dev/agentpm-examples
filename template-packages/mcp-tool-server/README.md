@@ -54,14 +54,14 @@ agentpm new . ../mcp-tool-server-test --var server_label="Local MCP Tools"
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/mcp-tool-server@0.1.1 my-mcp-tools --var server_label="Local MCP Tools"
+agentpm new @zack/mcp-tool-server@0.1.2 my-mcp-tools --var server_label="Local MCP Tools"
 ```
 
 ## Release dependency pins
 
 - `@zack/document-convert@0.1.1`
-- `@zack/summarize-text@0.1.11`
-- `@zack/translate-text@0.1.5`
+- `@zack/summarize-text@0.1.12`
+- `@zack/translate-text@0.1.6`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

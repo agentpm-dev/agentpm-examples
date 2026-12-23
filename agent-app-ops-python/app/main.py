@@ -49,7 +49,9 @@ def print_banner(
         )
     print(f"Loaded tools: {len(metas)}")
     for meta in metas:
-        print(f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}")
+        print(
+            f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}"
+        )
     print(f"Loaded loop packages: {1 if loop_package else 0}")
     if loop_package:
         loaded_loop = loop_package["loaded"]
@@ -71,7 +73,10 @@ def print_banner(
             space="conversation_state",
             record_type="conversation_summary",
         )
-        print("  Conversation summary contract required fields: " + ", ".join(required_fields))
+        print(
+            "  Conversation summary contract required fields: "
+            + ", ".join(required_fields)
+        )
     print(f"Loaded profile packages: {len(profile_packages)}")
     for package in profile_packages:
         loaded_profile = package["loaded"]
@@ -84,17 +89,24 @@ def print_banner(
         print(f"  Constraints: {len(profile.get('constraints', []))}")
         tone = communication.get("tone", [])
         if isinstance(tone, list) and tone:
-            print("  Tone: " + ", ".join(value for value in tone if isinstance(value, str)))
+            print(
+                "  Tone: "
+                + ", ".join(value for value in tone if isinstance(value, str))
+            )
     if isinstance(bindings, dict):
         print("Authored bindings:")
         consumer_context = bindings.get("consumer_context")
-        if isinstance(consumer_context, dict) and isinstance(consumer_context.get("file"), str):
+        if isinstance(consumer_context, dict) and isinstance(
+            consumer_context.get("file"), str
+        ):
             print(f"- Consumer context: {consumer_context['file']}")
         global_bindings = bindings.get("global")
         if isinstance(global_bindings, dict):
             global_profiles = global_bindings.get("profiles")
             if isinstance(global_profiles, list) and global_profiles:
-                print(f"- Global profiles: {', '.join(value for value in global_profiles if isinstance(value, str))}")
+                print(
+                    f"- Global profiles: {', '.join(value for value in global_profiles if isinstance(value, str))}"
+                )
             global_memory = global_bindings.get("memory")
             if isinstance(global_memory, list) and global_memory:
                 print(f"- Global memory bindings: {len(global_memory)}")
@@ -182,37 +194,58 @@ def build_agent():
             objectives = profile.get("objectives", [])
             if isinstance(objectives, list) and objectives:
                 section_lines.append(
-                    "Objectives: " + "; ".join(value for value in objectives if isinstance(value, str))
+                    "Objectives: "
+                    + "; ".join(value for value in objectives if isinstance(value, str))
                 )
             tone = communication.get("tone", [])
             if isinstance(tone, list) and tone:
-                section_lines.append("Tone: " + ", ".join(value for value in tone if isinstance(value, str)))
+                section_lines.append(
+                    "Tone: "
+                    + ", ".join(value for value in tone if isinstance(value, str))
+                )
             guidelines = communication.get("guidelines", [])
             if isinstance(guidelines, list) and guidelines:
                 section_lines.append(
-                    "Guidelines: " + "; ".join(value for value in guidelines if isinstance(value, str))
+                    "Guidelines: "
+                    + "; ".join(value for value in guidelines if isinstance(value, str))
                 )
             constraints = profile.get("constraints", [])
             if isinstance(constraints, list) and constraints:
                 instructions = [
                     item.get("instruction")
                     for item in constraints
-                    if isinstance(item, dict) and isinstance(item.get("instruction"), str)
+                    if isinstance(item, dict)
+                    and isinstance(item.get("instruction"), str)
                 ]
                 if instructions:
                     section_lines.append("Constraints: " + "; ".join(instructions))
-            profile_sections.append("\n".join(line for line in section_lines if line.strip()))
+            profile_sections.append(
+                "\n".join(line for line in section_lines if line.strip())
+            )
         system_prompt += (
             "\n\nFollow these packaged Instruction Profiles when they are relevant to the user's request:\n\n"
             + "\n\n".join(profile_sections)
         )
 
     agent = create_agent(
-        model=ChatOpenAI(model=OPENAI_MODEL, temperature=0.2, api_key=OPENAI_API_KEY),
+        model=ChatOpenAI(
+            model=OPENAI_MODEL,
+            temperature=None,
+            api_key=OPENAI_API_KEY,
+            reasoning_effort="none",
+        ),
         tools=tools,
         system_prompt=system_prompt,
     )
-    return loaded_agent, loaded_skills, loop_package, memory_packages, profile_packages, agent, metas
+    return (
+        loaded_agent,
+        loaded_skills,
+        loop_package,
+        memory_packages,
+        profile_packages,
+        agent,
+        metas,
+    )
 
 
 def extract_final_text(result: dict) -> str:
@@ -224,7 +257,16 @@ def extract_final_text(result: dict) -> str:
                 if isinstance(content, str):
                     return content
                 if isinstance(content, list):
-                    parts = [part for part in content if isinstance(part, str)]
+                    parts = [
+                        part if isinstance(part, str) else part["text"]
+                        for part in content
+                        if isinstance(part, str)
+                        or (
+                            isinstance(part, dict)
+                            and part.get("type") == "text"
+                            and isinstance(part.get("text"), str)
+                        )
+                    ]
                     if parts:
                         return "\n".join(parts)
     return str(result)
@@ -232,9 +274,19 @@ def extract_final_text(result: dict) -> str:
 
 def main() -> None:
     if not OPENAI_API_KEY:
-        raise RuntimeError("Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key.")
+        raise RuntimeError(
+            "Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key."
+        )
 
-    loaded_agent, loaded_skills, loop_package, memory_packages, profile_packages, agent, metas = build_agent()
+    (
+        loaded_agent,
+        loaded_skills,
+        loop_package,
+        memory_packages,
+        profile_packages,
+        agent,
+        metas,
+    ) = build_agent()
     history: list[BaseMessage] = []
     bindings = loaded_agent["manifest"].get("bindings")
 
@@ -280,8 +332,14 @@ def main() -> None:
 
         print("\n[thinking]\n")
         try:
-            current_messages = [*history, HumanMessage(content=augment_user_prompt(line))]
-            result = agent.invoke({"messages": current_messages}, config={"callbacks": [TriageVerboseHandler()]})
+            current_messages = [
+                *history,
+                HumanMessage(content=augment_user_prompt(line)),
+            ]
+            result = agent.invoke(
+                {"messages": current_messages},
+                config={"callbacks": [TriageVerboseHandler()]},
+            )
             output = extract_final_text(result)
             history.append(HumanMessage(content=line))
             history.append(AIMessage(content=output))

@@ -2,9 +2,9 @@
 
 Minimal Harness Agent is a minimal AgentPM Harness workspace.
 
-It installs one published Agent package, `@zack/devwork-copilot@0.1.11`, then lets the AgentPM reference Harness run that Agent from the terminal.
+It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal.
 
-This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.2 <target-dir>` instead of copying this directory.
+This checked-in app was generated from the published `harness-minimal-agent` workflow template and then kept in this repo as the canonical minimal Harness example. To create your own copy, run `agentpm new @zack/harness-minimal-agent@0.1.3 <target-dir>` instead of copying this directory.
 
 Template source:
 
@@ -22,7 +22,7 @@ Template source:
 
 The Template depends directly on:
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`
 
 That Agent package brings in the broader package graph:
 
@@ -33,9 +33,12 @@ That Agent package brings in the broader package graph:
 - Memory: `@zack/devwork-maintainer-state@0.1.1`
 - Profile: `@zack/devwork-maintainer-style@0.1.1`
 
-The Agent directly includes `@zack/summarize-text@0.1.11`, which requires model credentials when invoked.
+The Agent directly includes `@zack/summarize-text@0.1.12`, which requires model credentials when invoked.
 
 ## First run
+
+When using this checked-in source directory, first run `agentpm install` to restore its declared Agent Package and Components. A workspace created with `agentpm new` already installs them.
+
 
 Create a local env file:
 
@@ -124,7 +127,7 @@ agentpm harness --json
 
 Look at:
 
-- `readiness`
+- `status`, `harness_support` and `local_readiness`
 - `diagnostics`
 - configured Agent, Loop, model, scope, Knowledge, Memory, and Tool entries
 
@@ -187,4 +190,4 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`

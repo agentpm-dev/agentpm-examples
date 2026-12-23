@@ -1,6 +1,6 @@
 # translate-text
 
-Translate text into a target language using OpenAI. Version **0.1.5** declares APDS **agentpm / 1.0.0** and runs on Node **20+**.
+Translate text into a target language using OpenAI. Version **0.1.6** declares APDS **agentpm / 1.0.0** and runs on Node **20+**.
 
 ## Interface
 
@@ -8,7 +8,11 @@ Translate text into a target language using OpenAI. Version **0.1.5** declares A
 - Success output: `ok: true` and `translated`.
 - Failure output: `ok: false` with an `error` object. Unexpected/transport failures also return a nonzero process status.
 
-The entrypoint reads JSON from standard input and emits one JSON object on standard output. Its provider, model and translation behavior are unchanged. `OPENAI_API_KEY` is required; real translation requests can incur OpenAI charges.
+The entrypoint reads JSON from standard input and emits one JSON object on standard output. `OPENAI_API_KEY` is required; real translation requests can incur OpenAI charges.
+
+The default model is `gpt-6-luna`, using `reasoning_effort: "none"`. Set the optional
+`OPENAI_MODEL` environment variable to select another model that supports that
+request setting. An unset or empty value uses Luna. Model output can vary.
 
 ## Develop and build
 
@@ -16,9 +20,9 @@ From this package directory:
 
 ```bash
 pnpm install
-pnpm build
+pnpm test
 agentpm lint --strict
-agentpm lint --strict --apds packaged --package-root .
+agentpm lint --strict --scope packaged --package-root .
 agentpm package --strict --machine --output /tmp/translate-text-build
 ```
 
@@ -29,7 +33,7 @@ The archive contains the bundled `dist/index.js`, this README and the declared [
 After this version is published, run from a consumer workspace:
 
 ```bash
-agentpm install @zack/translate-text@0.1.5
+agentpm install @zack/translate-text@0.1.6
 ```
 
 Create `input.json`:
@@ -42,7 +46,7 @@ The following makes a real provider request and can incur charges:
 
 ```bash
 export OPENAI_API_KEY='your-key'
-agentpm run @zack/translate-text@0.1.5 --input-file input.json
+agentpm run @zack/translate-text@0.1.6 --input-file input.json
 ```
 
 For local source execution after building, use the same input with:

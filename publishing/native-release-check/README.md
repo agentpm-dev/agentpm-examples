@@ -4,7 +4,10 @@ This small publication fixture compiles a C helper on each native runner. Its
 Python entrypoint invokes that helper and returns the input integer plus one.
 The compiled helper makes each payload target-specific; no target is relabeled.
 
-For a local build, using a CLI with `agentpm package` support:
+The current source version, **0.1.1**, declares APDS 1.0.0 and is prepared for a
+future publication. The published 0.1.0 version remains unchanged.
+
+For a local build, use AgentPM CLI 0.1.48+ and Python 3.11+:
 
 ```bash
 python build.py

@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-11T03:30:17.632808Z",
+  "generated": "2026-12-22T20:17:21.591265Z",
   "lockfile_version": 4,
   "packages": {
-    "agent:@zack/devwork-copilot@0.1.11": {
-      "integrity": "cbe7f0d3bab5641605f54aa5f79768c276e9f2ab2e6468a0ac8710020114a082",
+    "agent:@zack/devwork-copilot@0.1.12": {
+      "integrity": "d585824562762b9970033342df6dc5105457d0889f016316a8baae2f638b3af7",
       "kind": "agent",
       "name": "@zack/devwork-copilot",
       "standard": {
@@ -11,7 +11,7 @@
         "version": "1.0.0"
       },
       "standard_origin": "declared",
-      "version": "0.1.11"
+      "version": "0.1.12"
     },
     "knowledge:@zack/devwork-maintainer-guide@0.1.1": {
       "integrity": "2b44da130675ae34cbf49032c1145e4d2631989cfdff6dd7ad078d4ae1daeef0",
@@ -79,8 +79,8 @@
       "standard_origin": "declared",
       "version": "0.1.2"
     },
-    "tool:@zack/summarize-text@0.1.11": {
-      "integrity": "96d000097411d07263e8ba0daf126f2e82529c6577aa39aa2ca1f644450d2b89",
+    "tool:@zack/summarize-text@0.1.12": {
+      "integrity": "417e0481ca7b0f02a9ed5aac0f1109ac4b966e146d942310d4adc7ce19e22fa6",
       "kind": "tool",
       "name": "@zack/summarize-text",
       "python_resolution": {
@@ -105,12 +105,12 @@
           },
           {
             "hashes": [
-              "sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd",
-              "sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+              "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+              "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
             ],
             "marker": "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')",
             "name": "certifi",
-            "version": "2026.10.23"
+            "version": "2026.11.20"
           },
           {
             "hashes": [
@@ -150,68 +150,68 @@
           },
           {
             "hashes": [
-              "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc",
-              "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+              "sha256:6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+              "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
             ],
             "marker": "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')",
             "name": "httpx",
-            "version": "0.28.1"
+            "version": "0.29.0"
           },
           {
             "hashes": [
-              "sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44",
-              "sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+              "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed",
+              "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
             ],
             "marker": "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')",
             "name": "idna",
-            "version": "3.20"
+            "version": "3.22"
           },
           {
             "hashes": [
-              "sha256:0282eae10bbccfabcb6001ced6a20abc5e05e26c6316e7729c8fc1510bd3b8e1",
-              "sha256:050dd505e407c028aa76b9b4a379a06f79f484c3b256d99a7fea118d863c9a79",
-              "sha256:093add0b9c12cfa04920cb9fcdc9845ff580fb374ca6a645f6d74f471a5d25f7",
-              "sha256:0956b5f58b804221dfb929c120e6d4032138fed20c1cc0ef683a2d1326255e46",
-              "sha256:1427fd34cf36db7c13d9643465a9fe00bfcc9ba969d8a633e43a4e2525afb565",
-              "sha256:1433a914536ac5da69f91cc7743ac2f64d3705db2de52f0715ecd00fed2c95fa",
-              "sha256:1c77841a8e98c7c765fcc804f9c1c4f66905340cab7a81c3ebdca5c4d68bfe4a",
-              "sha256:1ed2bfe0518f584fb0dc22b36412d7c6d19529b5682de79e67b44666034938bd",
-              "sha256:2c82005ee84b348cee72a8df6672b5d6c9fe9db4b81c98b84a28155d447d2348",
-              "sha256:3b27d6bec319dc17cdced13e495f90ce066676ca296fc56f2dd2128f6a7599ed",
-              "sha256:50f9e5bde6bef0eef6a12315088e635b19d50cbceec745615eb8614f6bf4b52c",
-              "sha256:707b8194222a343c4a5e1574df95f5ade03e3f1cbdba77d8c89c6af0f40d92cd",
-              "sha256:730b0387fbea21b71b86b6975e20da7a364b04c4428eba0d15e6f0a7b20aa59b",
-              "sha256:76cb5b95b07f853911a39835de285da6954f44634890c26dd6ecdfc465fc977c",
-              "sha256:7981d17671689181d8b6806fac508ba6a794381f9486e62c598ead75ac857704",
-              "sha256:7b9107bb4ec6889f943c948d69cee0f0ef64f5c5a7f6a8a6a6c5f23e8ff5f557",
-              "sha256:885673d25907536b3bce8d61accd67a534eb3ad5fa2dc7ebfa67c4842b3b0060",
-              "sha256:8b9d75a51df8f3b6fa7e25a0c0d7c4735e9d2196d6441e5a7c5b4ef1b76cd8bd",
-              "sha256:9e1773b9a58b76c6c5398557f9beeddc64fdbb31ba66ef940280a6d603e0b989",
-              "sha256:9ea284d5a9391fa7b6bec676569a91463325298532887d3b324b27d541f6ffc1",
-              "sha256:af3ee9471733f88d1f13061fc58e4731a6b0141bf47e08c39a95a9bb391c3955",
-              "sha256:ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195",
-              "sha256:baab631aa2a8bd139db09e56bd2f6358aebb5d7dddcac0713d07ac7fb0861ebb",
-              "sha256:bee08505baeb38c891d884e977b20924ec13bbedfc3ff1d32cfd66a867f8e9b1",
-              "sha256:c3c3099dff0565e08ad503f2f9cf1ab8ec4a5b474042264c72517afc652e3285",
-              "sha256:c528273371289b506762bfda85094b55e298082b7cc2259f0d01ee30d61b771c",
-              "sha256:ca0bb11753d4e24d07f579ec4b62413bb43f88d8736216b57996f4011906b20c",
-              "sha256:cc4a2b70ecd4f102583344c1f8cc5dc11618665b1889286bb3b4279c19b337dd",
-              "sha256:cfcf2473b941e8695b496ce9dc155f772ad97d98be5071ebf1e4e4bbfe00f632",
-              "sha256:d0b16e19a7ea17ab0fc6089ded12040d46afbd9681c7978012044dc7ff0073aa",
-              "sha256:daa5bd8317d7b9a56d95af3b0b054f0d06c94a8cb68e332943d4532ef8611eef",
-              "sha256:def1f12b5cef4f53c30ec89d1644c6c5500b343f1ec5e9ac8010dad8c0a41d7b",
-              "sha256:e7682cfd9561bcdc47dbd10d2546b5b37640b4bef407f76fb434c30e4cb0ae81",
-              "sha256:e8dc4fb0fe3a5e36a373933340f4353da816c6de684a57908633504df3c2c90b",
-              "sha256:ee63ba51f837d5a4bc2d79f6255ef0e754922519b172099fe4b9e8b1a6c85513",
-              "sha256:f2531f55026fca2c448148c7d9371117f801e0df7a084af62133b3d775564ebd",
-              "sha256:f64154096d9aa5462ef3c4f48d624492602d0073d54d30c20c08793387f67e42",
-              "sha256:f7cf95dcab93e61fb58f395eedd4924557c8b08cc044933a4b7918c3d20751d7",
-              "sha256:fa03bfa89a25915283cb748153db3da0fbd8fb298ed55abfba32bf3bf23d2b68",
-              "sha256:fe16c8e0caf7513c6b4e1c6466761b153aa16c4e18a84ddcf6dcf731b2bace1a"
+              "sha256:0542dc87a68ba438e743a8403fbbe2fc9991a6532ee0ef3b64211012f93fcee7",
+              "sha256:05eb20fe3b8bad7bc4f3b75b24c102e17c8b5017f6cda99aa1c930331e47cf1b",
+              "sha256:0ba2d79af76f67e0bfd4565021663d750b9c6124951d869b0a436797e3092917",
+              "sha256:11113db89ad2f4c8803fc6643de1cd6afd2cf431e6cad162fa8424d9b874bc36",
+              "sha256:1314c2d5e9fee1f451f22861a672691c94a10dee5fbb2839fc10b7bc73860fd2",
+              "sha256:1531af600bb3440496044774dfd2df8a4191ab0e76e65abd0b14344dc4982417",
+              "sha256:1cf35d6d3d3544d7d5d167d5ae05fe08eaa6d02ce5046c9969ca9e5146d930ca",
+              "sha256:23e328ed2bd55f591b4effead7c30889c9801ed44759301254b0a72ed071d530",
+              "sha256:29bd75ebd8774dda308dd5f34798cd132229a2b727afa067226c85067322e8aa",
+              "sha256:309927ffadb9182296363febf872d75a9c184cfe0585126410e446a5e607746a",
+              "sha256:33b5a283e2b5d374a4b2eb09bcef2af67f81f71bd2493c872b0e948b86c44160",
+              "sha256:3aed5172504a9aec344ec00b11fafb82ee9a12b287d61725a3913f4af93c0afb",
+              "sha256:4e9eb639b65132c02b1f5674a822c1e66eb7a1965f36a052a5a01ebceb4001a5",
+              "sha256:4f5a08fe89229dfe7ebacd565010c5dcd3e9342169e5d587f73458db415a53e9",
+              "sha256:51899918c355b4abf80fb92eb131dc3d25baf0e5b653d5c967464d80faba2543",
+              "sha256:62911d2a974bd97a0231760d472a4c4b5fa103be1b231c6f90b8649a1030b253",
+              "sha256:639f1350d49ac9f8c1ffcce5cc722ea4abe250b57ca1780e0e0c4abb37740ff2",
+              "sha256:6acae06af42c0f3eac8876d44360483c44c6bde36c9484347cb2590c8900e259",
+              "sha256:6d7910f6da47069a842eb41bfbb986b2a121dd397e956a8e1f625d67b0c77bbf",
+              "sha256:6d8368507c5cb22421a31475bafb95a1594c54c28d0e40edda20d2f8636e76c0",
+              "sha256:6f2f2486281e303ca736b48f00079e8c7b7c56ed970ea11c9cca4cfa66642dba",
+              "sha256:710d81d56fd6285b2c4a5f244e2e2c7fc1ee743d3174afc9fd3902fc4c27ac09",
+              "sha256:948631fbd1bd964a076dc39d6356bc6effb2b274c9f8b9ea214bb9040d6d2513",
+              "sha256:a17440274da134ae6f5ca49d886f62c6f52b4b26021bb6fc758dd3045a99e282",
+              "sha256:a7b0e9dcae90f30e27032c35b7733f44a304a2cb3b2de0ee56326c12e15e49f8",
+              "sha256:ae7a829bcfc9524430f801e3c389de1318cc3fdd3f18178112be1878296628b1",
+              "sha256:b30aa3a65ae8251ff148b3b87a6d8e98a582b8d2cc44779f6cb4e499a9662e43",
+              "sha256:b33a38ff18ef7bf69eebd3e59fa5c743215bd36de207df487ad74ff153a44bb0",
+              "sha256:bbf33b3449dfce61d0f61902347b550cce19c19a194c5a52be37d689fc8127f8",
+              "sha256:c7462a586b7b2eb7621e87c303c0363ac8906467ce66743fddd7883ca78dae89",
+              "sha256:c8f62fb3a5a357863b955d591aaed9176d357b4e6dae400ada7058ec6d3abcfc",
+              "sha256:d1ecc1a486a7b360cdc06f986487b1646855323fe374db8ef93cca299651674e",
+              "sha256:d2073b006e862a5b0b027d9a553b690e18eef06ee3caf914c25b286fc778d8a6",
+              "sha256:d86b9760c850989f3d60decb9f2af84dd9960cd729146206b346a2dbc95629c2",
+              "sha256:e48904b80ecba5910c286af1681544b965ba9189649906ac4aef1a2974b7d986",
+              "sha256:e804461274a74d047e7ab3778d9634334370667e586dd122c8aaad4d0dde7297",
+              "sha256:f4b366c673cda93c12b95a597d149ea470bc605113dde082edbc8e7f07860af5",
+              "sha256:fa409dbb1b0c8fac150cc8c64804dd3fbd320b53e898b33c431b2c7facd6004e",
+              "sha256:fbf610024b5e0b65fce598d272c5ec05e24dd6424266025a1437c639284ae982",
+              "sha256:fedc18775ad215453a1c7dc7c118c0e3320ff9bd155f2c99e9cb09e34b2474b7"
             ],
             "marker": "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')",
             "name": "jiter",
-            "version": "0.19.0"
+            "version": "0.20.1"
           },
           {
             "hashes": [
@@ -300,12 +300,12 @@
           },
           {
             "hashes": [
-              "sha256:c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
-              "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+              "sha256:5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e",
+              "sha256:ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
             ],
             "marker": "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')",
             "name": "tqdm",
-            "version": "4.70.1"
+            "version": "4.70.2"
           },
           {
             "hashes": [
@@ -339,11 +339,11 @@
         "version": "1.0.0"
       },
       "standard_origin": "declared",
-      "version": "0.1.11"
+      "version": "0.1.12"
     }
   },
   "roots": {
-    "agent:@zack/devwork-copilot@0.1.11": {
+    "agent:@zack/devwork-copilot@0.1.12": {
       "knowledge": [
         "knowledge:@zack/devwork-maintainer-guide@0.1.1"
       ],
@@ -358,7 +358,7 @@
         "skill:@zack/issue-triage-playbook@0.1.1"
       ],
       "tools": [
-        "tool:@zack/summarize-text@0.1.11"
+        "tool:@zack/summarize-text@0.1.12"
       ]
     }
   }

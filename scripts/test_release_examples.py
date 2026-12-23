@@ -1,9 +1,9 @@
 import importlib.util
-from pathlib import Path
+import json
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
-import json
 
 SPEC = importlib.util.spec_from_file_location(
     "release_examples", Path(__file__).with_name("release_examples.py")
@@ -13,6 +13,21 @@ SPEC.loader.exec_module(release)
 
 
 class ReleaseExamplesTests(unittest.TestCase):
+    def test_publishing_sources_declare_the_supported_standard_and_pinned_schema(self):
+        for directory in release.PACKAGES.values():
+            with self.subTest(package=directory):
+                manifest = json.loads(
+                    (release.ROOT / directory / "agent.json").read_text()
+                )
+                self.assertEqual(
+                    manifest["standard"], {"id": "agentpm", "version": "1.0.0"}
+                )
+                self.assertEqual(
+                    manifest["$schema"],
+                    "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/"
+                    "apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+                )
+
     def test_each_tag_selects_only_its_package_and_exact_version(self):
         for name, path in release.PACKAGES.items():
             manifest = json.loads((release.ROOT / path / "agent.json").read_text())

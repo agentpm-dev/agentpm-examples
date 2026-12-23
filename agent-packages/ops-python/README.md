@@ -2,15 +2,15 @@
 
 [![@zack/ops-console - Agent Package Card](https://agentpackagemanager.com/packages/7d07cc2a-4a6f-4b38-8726-f06dc5ca9c67/latest/card.png)](https://agentpackagemanager.com/agents/7d07cc2a-4a6f-4b38-8726-f06dc5ca9c67/vlatest/overview)
 
-`ops-console` is an Agent Package for incident assessment, execution and review. Version **0.1.6** declares APDS **agentpm / 1.0.0** and selects `@zack/issue-triage-playbook@0.1.1`, which inherits `@zack/github-issues@0.1.2`.
+`ops-console` is an Agent Package for incident assessment, execution and review. Version **0.1.7** declares APDS **agentpm / 1.0.0** and selects `@zack/issue-triage-playbook@0.1.1`, which inherits `@zack/github-issues@0.1.2`.
 
 ## Composition and workflow
 
-- `incident-response-loop@0.1.0` declares assess → execute → review, with revision and handoff paths.
+- `incident-response-loop@0.1.1` declares assess → execute → review, with revision and handoff paths.
 - Direct Tools are `csv-query@0.1.5` and `json-transform@0.1.2`.
-- Skills are `incident-handoff-checklist@0.1.0`, `slack-status-update@0.1.1`, and the corrected `issue-triage-playbook@0.1.1`. Their inherited Tools include `github-issues@0.1.2` and `slack-post-message@0.1.3`.
-- `conversation-continuity@0.1.0` describes conversation state, recent interactions and saved notes.
-- `incident-operator-style@0.1.0` provides authored communication guidance and boundaries.
+- Skills are `incident-handoff-checklist@0.1.1`, `slack-status-update@0.1.1`, and the corrected `issue-triage-playbook@0.1.1`. Their inherited Tools include `github-issues@0.1.2` and `slack-post-message@0.1.3`.
+- `conversation-continuity@0.1.2` describes conversation state, recent interactions and saved notes.
+- `incident-operator-style@0.1.1` provides authored communication guidance and boundaries.
 
 The existing bindings retain global Profile and Memory-operation capabilities, phase-specific Tools/Skills/Memory spaces, and named `incident-data` / `incident-updates` MCP surfaces. `ops-context.md` is context supplied by the consuming workspace. A binding is not authorization, and an MCP grouping does not itself start a server.
 
@@ -24,9 +24,9 @@ Use the current released AgentPM CLI, Python **3.11+** and Node **20+** for the 
 mkdir ops-check
 cd ops-check
 agentpm init --name ops-check
-agentpm install @zack/ops-console@0.1.6
+agentpm install @zack/ops-console@0.1.7
 agentpm install --frozen
-agentpm harness @zack/ops-console@0.1.6 --json
+agentpm harness @zack/ops-console@0.1.7 --json
 ```
 
 Review the installed manifests and generated `agent.lock`. Harness preflight does not execute a Run; missing local setup is reported separately from definition conformance. Execution requires a compatible configured Runner/model, appropriate user/conversation scopes, and supported Memory/provider capabilities. Supply `ops-context.md` with the intended local incident context; it does not grant capabilities. Installing a Memory Blueprint does not create stored conversations or schedule lifecycle operations.

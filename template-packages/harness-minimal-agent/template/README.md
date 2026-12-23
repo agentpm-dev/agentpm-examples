@@ -2,7 +2,7 @@
 
 {{ workspace_label }} is a minimal AgentPM Harness workspace.
 
-It installs one published Agent package, `@zack/devwork-copilot@0.1.11`, then lets the AgentPM reference Harness run that Agent from the terminal.
+It installs one published Agent package, `@zack/devwork-copilot@0.1.12`, then lets the AgentPM reference Harness run that Agent from the terminal.
 
 ## What this workspace shows
 
@@ -16,7 +16,7 @@ It installs one published Agent package, `@zack/devwork-copilot@0.1.11`, then le
 
 The Template depends directly on:
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`
 
 That Agent package brings in the broader package graph:
 
@@ -27,7 +27,7 @@ That Agent package brings in the broader package graph:
 - Memory: `@zack/devwork-maintainer-state@0.1.1`
 - Profile: `@zack/devwork-maintainer-style@0.1.1`
 
-The Agent also declares the direct Tool `@zack/summarize-text@0.1.11`. It is model-backed and requires `OPENAI_API_KEY` when invoked.
+The Agent also declares the direct Tool `@zack/summarize-text@0.1.12`. It is model-backed and requires `OPENAI_API_KEY` when invoked.
 
 ## First run
 
@@ -161,7 +161,7 @@ $env:GITHUB_TOKEN = "..."
 
 ## Release dependency pins
 
-- `@zack/devwork-copilot@0.1.11`
+- `@zack/devwork-copilot@0.1.12`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

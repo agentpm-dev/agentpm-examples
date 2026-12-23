@@ -16,10 +16,10 @@ The deterministic model intentionally calls each provider path during a normal r
 
 This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace. That local Agent depends on:
 
-- `@zack/react-loop@0.1.0`
+- `@zack/react-loop@0.1.1`
 - `@zack/agentpm-docs@0.1.1`
 - `@zack/devwork-maintainer-guide@0.1.1`
-- `@zack/support-customer-state@0.1.0`
+- `@zack/support-customer-state@0.1.1`
 
 The generated workspace then runs `scripts/configure-agent-bindings.mjs` to bind both Knowledge packages and the Memory package into the `reason` phase. They are intentionally not bound into every phase, so later phases can use the prior phase output instead of repeating provider calls.
 
@@ -50,6 +50,8 @@ Useful optional values:
 - `PROVIDER_LAB_MODEL_ID`, `PROVIDER_LAB_KNOWLEDGE_RUNTIME_ID`, and `PROVIDER_LAB_MEMORY_RUNTIME_ID` to relabel the reference services
 
 ## First Run
+
+The model is deterministic, but the embedding process uses OpenAI. Set `OPENAI_API_KEY` in `.env.local`; embedding requests may incur charges.
 
 Check readiness:
 
@@ -120,8 +122,8 @@ pnpm test
 
 - `@zack/agentpm-docs@0.1.1`
 - `@zack/devwork-maintainer-guide@0.1.1`
-- `@zack/support-customer-state@0.1.0`
-- `@zack/react-loop@0.1.0`
+- `@zack/support-customer-state@0.1.1`
+- `@zack/react-loop@0.1.1`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

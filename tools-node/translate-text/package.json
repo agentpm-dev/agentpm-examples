@@ -1,16 +1,17 @@
 {
   "name": "@agentpm-examples/translate-text",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "type": "module",
   "private": true,
   "main": "dist/index.mjs",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --inject:require-shim.js --outfile=dist/index.js",
-    "dev": "tsx src/index.ts"
+    "dev": "tsx src/index.ts",
+    "test": "pnpm build && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.0",
-    "openai": "^4.58.0"
+    "openai": "^6.49.0"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",

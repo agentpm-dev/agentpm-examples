@@ -1,0 +1,27 @@
+{
+  "package": "@zack/agentpm-docs@0.1.2",
+  "artifact_sha256": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+  "artifact_bytes": 12273898,
+  "cli": "agentpm 0.1.49",
+  "build": {
+    "chunk_count": 2222,
+    "corpus_hash": "sha256:dce98196a37f7ea4048ebd7a53c8cea10c791bd07a3d36abc1807fb8736c97d3",
+    "dimensions": 1536,
+    "source_count": 98,
+    "vector_count": 2222,
+    "vectors_hash": "sha256:5c94380a9a98f887214d833152190379d24d2d2d57f9252eed41ec22176eb8cc"
+  },
+  "edition_digest": "b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e",
+  "source_count": 98,
+  "queries": 19,
+  "direct_expectations_met": 17,
+  "needs_query_refinement": ["first-run", "load-versus-run"],
+  "source_archive_query_parity": true,
+  "complete_packaged_source_bundle_verified": true,
+  "packaged_apds": "conformant",
+  "publish_dry_run": "passed",
+  "published": true,
+  "post_publication_clean_install": "passed",
+  "published_artifact_sha256": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+  "published_release_receipt": "published-release.json"
+}

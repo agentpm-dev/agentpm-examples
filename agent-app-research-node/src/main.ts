@@ -45,11 +45,13 @@ type AgentManifest = {
 
 const MAX_TOOL_RESULT_CHARS = 8000;
 const MAX_LOG_RESULT_CHARS = 1800;
-const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+const MODEL = process.env.OPENAI_MODEL || "gpt-6-luna";
 
 function collectStringEnv(): Record<string, string> {
   return Object.fromEntries(
-    Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] => typeof entry[1] === "string",
+    ),
   );
 }
 
@@ -61,7 +63,11 @@ function refToSpec(ref: PackageReference): string {
 }
 
 function formatToolParameters(meta: ToolMeta) {
-  const parameters = (meta.inputs && typeof meta.inputs === "object" ? meta.inputs : { type: "object", properties: {} }) as Record<string, unknown>;
+  const parameters = (
+    meta.inputs && typeof meta.inputs === "object"
+      ? meta.inputs
+      : { type: "object", properties: {} }
+  ) as Record<string, unknown>;
   return {
     type: "function" as const,
     function: {
@@ -72,12 +78,21 @@ function formatToolParameters(meta: ToolMeta) {
   };
 }
 
-function stringifyForLog(value: unknown, maxChars = MAX_LOG_RESULT_CHARS): string {
-  const raw = typeof value === "string" ? value : JSON.stringify(value, null, 2);
-  return raw.length <= maxChars ? raw : `${raw.slice(0, maxChars)}\n...<truncated>`;
+function stringifyForLog(
+  value: unknown,
+  maxChars = MAX_LOG_RESULT_CHARS,
+): string {
+  const raw =
+    typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  return raw.length <= maxChars
+    ? raw
+    : `${raw.slice(0, maxChars)}\n...<truncated>`;
 }
 
-function stringifyForModel(value: unknown, maxChars = MAX_TOOL_RESULT_CHARS): string {
+function stringifyForModel(
+  value: unknown,
+  maxChars = MAX_TOOL_RESULT_CHARS,
+): string {
   const raw = typeof value === "string" ? value : JSON.stringify(value);
   if (raw.length <= maxChars) return raw;
   return JSON.stringify({
@@ -91,21 +106,31 @@ function printBanner(manifestName: string, tools: LoadedTool[]) {
   console.log(`Model: ${MODEL}`);
   console.log(`Loaded tools: ${tools.length}`);
   for (const tool of tools) {
-    console.log(`- ${tool.meta.name}@${tool.meta.version}: ${tool.meta.description ?? "No description"}`);
+    console.log(
+      `- ${tool.meta.name}@${tool.meta.version}: ${tool.meta.description ?? "No description"}`,
+    );
   }
   console.log("\nCommands: /help /tools /reset /quit\n");
 }
 
-function printBannerWithSkills(manifestName: string, skills: LoadedSkill[], tools: LoadedTool[]) {
+function printBannerWithSkills(
+  manifestName: string,
+  skills: LoadedSkill[],
+  tools: LoadedTool[],
+) {
   console.log(`\nResearch Assistant: ${manifestName}`);
   console.log(`Model: ${MODEL}`);
   console.log(`Loaded skills: ${skills.length}`);
   for (const skill of skills) {
-    console.log(`- ${skill.name}@${skill.version}: ${skill.description ?? "No description"}`);
+    console.log(
+      `- ${skill.name}@${skill.version}: ${skill.description ?? "No description"}`,
+    );
   }
   console.log(`Loaded tools: ${tools.length}`);
   for (const tool of tools) {
-    console.log(`- ${tool.meta.name}@${tool.meta.version}: ${tool.meta.description ?? "No description"}`);
+    console.log(
+      `- ${tool.meta.name}@${tool.meta.version}: ${tool.meta.description ?? "No description"}`,
+    );
   }
   console.log("\nCommands: /help /tools /reset /quit\n");
 }
@@ -114,7 +139,11 @@ async function readLocalManifest(): Promise<AgentManifest> {
   const manifestPath = resolve(process.cwd(), "agent.json");
   const raw = await readFile(manifestPath, "utf8");
   const parsed = JSON.parse(raw) as AgentManifest;
-  if (!parsed || typeof parsed !== "object" || typeof parsed.name !== "string") {
+  if (
+    !parsed ||
+    typeof parsed !== "object" ||
+    typeof parsed.name !== "string"
+  ) {
     throw new Error("agent.json is missing a valid name field.");
   }
   return parsed;
@@ -122,11 +151,20 @@ async function readLocalManifest(): Promise<AgentManifest> {
 
 function renderSkillManuals(skills: LoadedSkill[]): string {
   return skills
-    .map((skill) => [`Skill: ${skill.name}@${skill.version}`, skill.entrypointContent.trim()].join("\n"))
+    .map((skill) =>
+      [
+        `Skill: ${skill.name}@${skill.version}`,
+        skill.entrypointContent.trim(),
+      ].join("\n"),
+    )
     .join("\n\n");
 }
 
-async function loadToolsFromLocalManifest(): Promise<{ manifestName: string; skills: LoadedSkill[]; tools: LoadedTool[] }> {
+async function loadToolsFromLocalManifest(): Promise<{
+  manifestName: string;
+  skills: LoadedSkill[];
+  tools: LoadedTool[];
+}> {
   const manifest = await readLocalManifest();
   const env = collectStringEnv();
   const directRefs = manifest.tools ?? [];
@@ -192,7 +230,10 @@ async function runAgentTurn(
 
   const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
     { role: "system", content: systemPrompt },
-    ...history.map((message) => ({ role: message.role, content: message.content })),
+    ...history.map((message) => ({
+      role: message.role,
+      content: message.content,
+    })),
     { role: "user", content: userPrompt },
   ];
 
@@ -202,7 +243,7 @@ async function runAgentTurn(
       messages,
       tools: toolDefinitions,
       tool_choice: "auto",
-      temperature: 0.2,
+      reasoning_effort: "none",
     });
 
     const choice = completion.choices[0];
@@ -219,12 +260,21 @@ async function runAgentTurn(
       });
 
       for (const toolCall of message.tool_calls) {
+        if (toolCall.type !== "function") {
+          throw new Error(
+            "Only function Tool calls are supported by this example.",
+          );
+        }
         const tool = toolMap.get(toolCall.function.name);
         if (!tool) {
-          throw new Error(`Unknown tool requested by model: ${toolCall.function.name}`);
+          throw new Error(
+            `Unknown tool requested by model: ${toolCall.function.name}`,
+          );
         }
 
-        const toolArgs = toolCall.function.arguments ? JSON.parse(toolCall.function.arguments) : {};
+        const toolArgs = toolCall.function.arguments
+          ? JSON.parse(toolCall.function.arguments)
+          : {};
         console.log(`\n[tool selected] ${tool.meta.name}`);
         console.log("[tool args]");
         console.log(stringifyForLog(toolArgs, 1200));
@@ -273,7 +323,9 @@ function printHelp() {
 
 async function main() {
   if (!process.env.OPENAI_API_KEY) {
-    throw new Error("Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key.");
+    throw new Error(
+      "Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key.",
+    );
   }
 
   const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -309,7 +361,13 @@ async function main() {
 
       console.log("\n[thinking]\n");
       try {
-        const answer = await runAgentTurn(client, tools, systemPrompt, history, line);
+        const answer = await runAgentTurn(
+          client,
+          tools,
+          systemPrompt,
+          history,
+          line,
+        );
         console.log("\n[assistant]\n");
         console.log(answer);
         console.log("");

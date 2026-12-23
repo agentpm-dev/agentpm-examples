@@ -11,7 +11,7 @@ It generates a local project that:
 
 ## SDK compatibility update
 
-Version **0.1.2** generates apps with SDK **0.1.17+** and requires AgentPM CLI
+Version **0.1.3** generates apps with SDK **0.1.17+** and requires AgentPM CLI
 **0.1.43+** on PATH (or configured through `AGENTPM`). This release preserves the SDK interfaces and updates the declared package dependencies.
 
 ## Generated project shape
@@ -56,7 +56,7 @@ agentpm new . ../research-assistant-node-test
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/research-assistant-node@0.1.2 my-research-app
+agentpm new @zack/research-assistant-node@0.1.3 my-research-app
 ```
 
 ## Release dependency pins
@@ -66,8 +66,8 @@ agentpm new @zack/research-assistant-node@0.1.2 my-research-app
 - `@zack/document-convert@0.1.1`
 - `@zack/table-extract@0.1.1`
 - `@zack/markdown-chunk@0.1.2`
-- `@zack/summarize-text@0.1.11`
-- `@zack/translate-text@0.1.5`
+- `@zack/summarize-text@0.1.12`
+- `@zack/translate-text@0.1.6`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

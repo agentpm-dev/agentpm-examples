@@ -1,5 +1,5 @@
 {
-  "$id": "agentpm://memory/support-customer-state/0.1.0/customer_state/customer_state/1.0.0",
+  "$id": "agentpm://memory/support-customer-state/0.1.1/customer_state/customer_state/1.0.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "Resolved Memory record contract for package `support-customer-state` space `customer_state` and record type `customer_state`.",

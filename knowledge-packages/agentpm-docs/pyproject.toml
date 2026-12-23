@@ -1,0 +1,13 @@
+[project]
+name = "agentpm-docs-corpus"
+version = "0.1.2"
+description = "Maintainer source-freeze, corpus and retrieval checks for agentpm-docs"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-text-splitters>=0.3,<1",
+  "markdown-it-py>=3,<5",
+  "markdownify>=1.2,<2",
+]
+
+[tool.black]
+target-version = ["py311"]

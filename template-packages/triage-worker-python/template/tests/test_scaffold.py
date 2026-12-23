@@ -12,7 +12,7 @@ class ScaffoldTests(unittest.TestCase):
         self,
     ) -> None:
         source = (ROOT / "app" / "tooling.py").read_text(encoding="utf-8")
-        self.assertIn('AGENT_SPEC = "@zack/ops-console@0.1.6"', source)
+        self.assertIn('AGENT_SPEC = "@zack/ops-console@0.1.7"', source)
         self.assertIn('EXTRA_TOOL_NAME = "@zack/summarize-text"', source)
         self.assertIn("load_agent(AGENT_SPEC)", source)
         self.assertIn("def _spec_from_entry(entry: dict[str, Any]) -> str:", source)
@@ -21,7 +21,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('loaded_agent.get("resolvedSkills", [])', source)
         self.assertIn('loaded_skill.get("resolvedTools", [])', source)
         self.assertIn("resolve_extra_tool_spec()", source)
-        self.assertIn("load(extra_spec, with_meta=True, env=env)", source)
+        self.assertIn("_load_configured_tool(extra_spec, env)", source)
         self.assertIn("_normalize_csv_query_payload", source)
 
     def test_runtime_adds_fixture_schema_hint_for_incident_prompts(self) -> None:

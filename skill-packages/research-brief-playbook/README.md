@@ -10,13 +10,14 @@ dependencies are:
 - `@zack/document-convert@0.1.1`
 - `@zack/table-extract@0.1.1`
 - `@zack/markdown-chunk@0.1.2`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 
 This package is intentionally a multi-tool Skill. The point is to show that a Skill can capture a repeatable workflow across several tools without turning into a separate app runtime.
 
 Installing it resolves these dependencies; it does not crawl sources or execute
 the procedure. Summarizing calls OpenAI and requires `OPENAI_API_KEY`, with
-provider usage charges. The fetch/crawl helpers make network requests only when
+provider usage charges. The summarization Tool defaults to `gpt-6-luna`;
+its optional `OPENAI_MODEL` override selects a model supporting `reasoning_effort: "none"`. The fetch/crawl helpers make network requests only when
 explicitly invoked. Use a consumer that supports the required Tool interfaces;
 the declared compatibility hints are not a runtime-readiness check.
 
@@ -42,7 +43,7 @@ From this directory:
 
 ```bash
 agentpm lint --strict
-agentpm lint --strict --apds packaged --package-root .
+agentpm lint --strict --scope packaged --package-root .
 agentpm package --strict --machine
 ```
 
@@ -53,7 +54,7 @@ exact installed versions; keep that lock rather than replacing digests by hand.
 After publication, install the exact Skill in a consumer workspace:
 
 ```bash
-agentpm install @zack/research-brief-playbook@0.1.1
+agentpm install @zack/research-brief-playbook@0.1.2
 ```
 
 Bind the Skill in an Agent Package or explicitly follow its manual with the

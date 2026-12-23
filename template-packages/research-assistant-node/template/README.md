@@ -37,7 +37,7 @@ cp .env.example .env.local
 Set:
 
 - `OPENAI_API_KEY`
-- optionally `OPENAI_MODEL` if you do not want the default `gpt-4o-mini`
+- optionally `OPENAI_MODEL` if you do not want the default `gpt-6-luna`
 
 ## Run in dev mode
 
@@ -80,8 +80,8 @@ pnpm start
 - `@zack/document-convert@0.1.1`
 - `@zack/table-extract@0.1.1`
 - `@zack/markdown-chunk@0.1.2`
-- `@zack/summarize-text@0.1.11`
-- `@zack/translate-text@0.1.5`
+- `@zack/summarize-text@0.1.12`
+- `@zack/translate-text@0.1.6`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

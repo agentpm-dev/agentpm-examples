@@ -20,12 +20,13 @@ def summarize(text: str, max_words: int = 200) -> dict:
         sys = "You are a precise technical summarizer. Output within the requested word budget."
         user = f"Summarize in <= {max_words} words:\n\n{text}"
         resp = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=os.getenv("OPENAI_MODEL") or "gpt-6-luna",
             messages=[
                 {"role": "system", "content": sys},
                 {"role": "user", "content": user},
             ],
-            temperature=0.2,
+            # extra_body keeps the declared OpenAI 1.x client range compatible.
+            extra_body={"reasoning_effort": "none"},
         )
     except Exception as e:
         raise ToolError("MODEL_CALL_FAILED", "OpenAI request failed", {"cause": str(e)})

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "package_version": "0.1.2",
+  "policy_source": "M17A owner-approved general-purpose corpus source list; documentation review and hosted CI accepted 2026-12-22; Knowledge preparation explicitly authorized afterward.",
+  "docs": {
+    "repository": "agentpm-dev/registry",
+    "revision": "370e52149e722864cecf1eca4ad4b183c3e19979",
+    "path": "docs/v0.2",
+    "role": "official-product-guide",
+    "permission": "Owner-authorized redistribution of approved public documentation text in agentpm-docs. This permission does not include private Registry source or operations.",
+    "reviewed_baseline_digest": "44f630988a96fc12a6790d6a8b4b3342695721ea20c7b6086629d25e66752c1b",
+    "post_review_correction": "One authored Harness guide command now uses already verified published harness-minimal-agent 0.1.3 instead of 0.1.2, matching its link. Two runtime-guide regressions pass; no other canonical page content changed."
+  },
+  "explainer": {
+    "repository": "agentpm-dev/website",
+    "revision": "cf87620539424e788b9815236dce65929f8b748c",
+    "path": "src/app/agent-package-management/page.tsx",
+    "role": "category-explainer",
+    "permission": "Owner-authorized redistribution of the static public explainer text; private website implementation and live featured state are excluded."
+  },
+  "apds": {
+    "repository": "agentpm-dev/cli",
+    "revision": "e308bfefb880f2a3a96cc08f4f87d61d3c55a76a",
+    "immutable_ref": "apds-v1.0.0",
+    "path": "standards/agentpm/1.0.0",
+    "role": "normative",
+    "license": "MIT",
+    "files": [
+      "README.md",
+      "manifest.schema.json",
+      "semantics.md",
+      "conformance/rule-index.md",
+      "conformance/README.md",
+      "conformance/semantic-cases.md"
+    ],
+    "representative_cases": [
+      "valid-agent",
+      "valid-tool",
+      "valid-skill",
+      "valid-knowledge",
+      "valid-memory",
+      "valid-profile",
+      "valid-loop",
+      "valid-template",
+      "invalid-agent-required",
+      "binding-undeclared",
+      "phase-without-loop",
+      "loop-target-unknown"
+    ]
+  },
+  "examples": {
+    "repository": "agentpm-dev/agentpm-examples",
+    "revision": "693f813eabebf208677e7b36e74a08a0e4cca36e",
+    "role": "tested-example",
+    "license": "MIT",
+    "paths": [
+      "app-harness-minimal-agent/README.md",
+      "app-harness-sdk-host-node/README.md",
+      "app-harness-sdk-host-python/README.md",
+      "agent-app-devwork-python/README.md",
+      "app-harness-mcp-bridge/README.md"
+    ],
+    "verification": "M17C Batch 7 and M17D README/source verification, final M17F Luna migration, deterministic Node/Python hosts and CLI consumer receipts. Reuse unchanged bodies; the freeze checks exact source pins and public package identities."
+  },
+  "authority": {
+    "portable_contract": "Pinned APDS schema and semantics are normative. Fixture expectations and normalized representations cannot override them.",
+    "product_usage": "Approved v0.2 documentation and released implementation behavior govern their stated versions. Unreleased 0.1.49/0.1.19 examples remain explicitly identified in verification.",
+    "tutorial_steps": "The edition-pinned compiled recipe is authoritative for its steps. Consume complete compiler Markdown; do not scrape JSX or maintain a parallel recipe renderer.",
+    "category": "The explainer supplies non-normative framing.",
+    "examples": "Tested examples illustrate contracts; they do not define them.",
+    "conflicts": "Resolve conflicts within the relevant scope before inclusion. Never choose authority by embedding score. Identical normalized passages have one canonical source and aliases."
+  },
+  "exclusions": [
+    "Archived v0.1 guidance as current instructions",
+    "Raw JSX and live selectors/featured cards",
+    "Private Registry/website implementation, operations and environment files",
+    "Credentials, analytics and transient runtime traces",
+    "Arbitrary third-party or publisher-controlled Registry READMEs",
+    "Opaque fixture trees beyond the approved curated APDS representation",
+    "CLI/SDK implementation trees and the deferred AgentPM Developer-specific corpus"
+  ],
+  "expected_edition_digest": "b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e"
+}

@@ -17,16 +17,18 @@ Template source:
 
 ## SDK and CLI prerequisites
 
-Use AgentPM SDK **0.1.17 or newer** and install AgentPM CLI **0.1.43 or newer**
-on PATH (or set `AGENTPM` to its executable). Every SDK Tool call delegates to
-the CLI, including legacy Python and Node Tools. Install the CLI in container
-images and CI jobs that run this app.
+Use the latest compatible AgentPM CLI and SDK releases. This workspace's current
+lock contains APDS provenance fields and requires AgentPM CLI **0.1.47 or newer**;
+use AgentPM SDK **0.1.17 or newer**. Install the CLI on PATH (or set `AGENTPM`
+to its executable). Every SDK Tool call delegates to the CLI, including legacy
+Python and Node Tools. Install the CLI in container images and CI jobs that run
+this app.
 
 ## Package Shape
 
 This template does not install a published Agent package. `agentpm new` creates the root `agent.json` locally in the generated workspace. That local Agent depends on:
 
-- `@zack/react-loop@0.1.0`
+- `@zack/react-loop@0.1.1`
 - `@zack/agentpm-docs@0.1.1`
 
 The binding in `agentpm.harness.json` is a standalone runtime-service binding:
@@ -56,6 +58,12 @@ That is the intended quick-start shape: local Agent, published Loop and Knowledg
 
 ## Setup
 
+From this checked-in app directory, install its declared AgentPM dependencies first. This restores the packages referenced by `agent.lock`; copying or cloning source does not include installed state. A new project created with `agentpm new` already performs this dependency installation.
+
+```bash
+agentpm install
+```
+
 ```bash
 cp .env.local.example .env.local
 pnpm install
@@ -76,6 +84,14 @@ Configure the local Agent bindings once:
 
 ```bash
 pnpm setup:bindings
+```
+
+For standalone CLI or TUI use, load the credential into the same terminal first (Bash):
+
+```bash
+set -a
+source .env.local
+set +a
 ```
 
 Start with standalone preflight:

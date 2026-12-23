@@ -58,13 +58,13 @@ agentpm new . ../cli-automation-worker-test --var workflow_label="Daily Brief Wo
 After publish, generate a test project with:
 
 ```bash
-agentpm new @zack/cli-automation-worker@0.1.1 my-automation-worker --var workflow_label="Daily Brief Worker"
+agentpm new @zack/cli-automation-worker@0.1.2 my-automation-worker --var workflow_label="Daily Brief Worker"
 ```
 
 ## Release dependency pins
 
 - `@zack/document-convert@0.1.1`
-- `@zack/summarize-text@0.1.11`
+- `@zack/summarize-text@0.1.12`
 
 These are the exact published package versions requested by this Template.
 `agentpm new` installs dependencies and records the resolved workspace; it does

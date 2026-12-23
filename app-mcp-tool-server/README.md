@@ -180,5 +180,5 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
 - `@zack/document-convert@0.1.1`
-- `@zack/summarize-text@0.1.11`
-- `@zack/translate-text@0.1.5`
+- `@zack/summarize-text@0.1.12`
+- `@zack/translate-text@0.1.6`

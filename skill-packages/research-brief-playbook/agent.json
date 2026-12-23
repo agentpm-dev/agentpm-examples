@@ -6,7 +6,7 @@
   },
   "kind": "skill",
   "name": "research-brief-playbook",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Multi-step workflow guidance for gathering sources and producing a concise research brief.",
   "tools": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "name": "@zack/summarize-text",
-      "version": "0.1.11"
+      "version": "0.1.12"
     }
   ],
   "skill": {
@@ -47,7 +47,7 @@
       "scripts/summarize-brief.sh"
     ],
     "compatibility": {
-      "model_families": ["gpt-4o", "gpt-4.1"],
+      "model_families": ["gpt-6"],
       "runtimes": ["agentpm-run"]
     }
   },

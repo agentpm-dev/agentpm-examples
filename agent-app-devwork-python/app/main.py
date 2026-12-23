@@ -78,17 +78,24 @@ def print_banner(
         print(f"  Constraints: {len(profile.get('constraints', []))}")
         tone = communication.get("tone", [])
         if isinstance(tone, list) and tone:
-            print("  Tone: " + ", ".join(value for value in tone if isinstance(value, str)))
+            print(
+                "  Tone: "
+                + ", ".join(value for value in tone if isinstance(value, str))
+            )
     if isinstance(bindings, dict):
         print("Authored bindings:")
         consumer_context = bindings.get("consumer_context")
-        if isinstance(consumer_context, dict) and isinstance(consumer_context.get("file"), str):
+        if isinstance(consumer_context, dict) and isinstance(
+            consumer_context.get("file"), str
+        ):
             print(f"- Consumer context: {consumer_context['file']}")
         global_bindings = bindings.get("global")
         if isinstance(global_bindings, dict):
             global_profiles = global_bindings.get("profiles")
             if isinstance(global_profiles, list) and global_profiles:
-                print(f"- Global profiles: {', '.join(value for value in global_profiles if isinstance(value, str))}")
+                print(
+                    f"- Global profiles: {', '.join(value for value in global_profiles if isinstance(value, str))}"
+                )
             global_memory = global_bindings.get("memory")
             if isinstance(global_memory, list) and global_memory:
                 print(f"- Global memory bindings: {len(global_memory)}")
@@ -106,7 +113,9 @@ def print_banner(
                 print(f"- MCP surfaces: {', '.join(mcp_ids)}")
     print(f"Loaded tools: {len(metas)}")
     for meta in metas:
-        print(f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}")
+        print(
+            f"- {meta.get('name')}@{meta.get('version')}: {meta.get('description') or 'No description'}"
+        )
     print("\nCommands: /help /tools /approve /cancel /reset /quit\n")
 
 
@@ -127,6 +136,19 @@ def extract_assistant_text(messages: list[BaseMessage], prior_count: int) -> str
         if isinstance(message, AIMessage) and not message.tool_calls:
             if isinstance(message.content, str) and message.content.strip():
                 parts.append(message.content)
+            elif isinstance(message.content, list):
+                text = "\n".join(
+                    block if isinstance(block, str) else block["text"]
+                    for block in message.content
+                    if isinstance(block, str)
+                    or (
+                        isinstance(block, dict)
+                        and block.get("type") == "text"
+                        and isinstance(block.get("text"), str)
+                    )
+                ).strip()
+                if text:
+                    parts.append(text)
     return "\n\n".join(parts).strip()
 
 
@@ -161,15 +183,19 @@ def render_profile_guidance(loaded_profiles: list[dict]) -> str:
         objectives = profile.get("objectives", [])
         if isinstance(objectives, list) and objectives:
             lines.append(
-                "Objectives: " + "; ".join(value for value in objectives if isinstance(value, str))
+                "Objectives: "
+                + "; ".join(value for value in objectives if isinstance(value, str))
             )
         tone = communication.get("tone", [])
         if isinstance(tone, list) and tone:
-            lines.append("Tone: " + ", ".join(value for value in tone if isinstance(value, str)))
+            lines.append(
+                "Tone: " + ", ".join(value for value in tone if isinstance(value, str))
+            )
         guidelines = communication.get("guidelines", [])
         if isinstance(guidelines, list) and guidelines:
             lines.append(
-                "Guidelines: " + "; ".join(value for value in guidelines if isinstance(value, str))
+                "Guidelines: "
+                + "; ".join(value for value in guidelines if isinstance(value, str))
             )
         constraints = profile.get("constraints", [])
         if isinstance(constraints, list) and constraints:
@@ -186,7 +212,9 @@ def render_profile_guidance(loaded_profiles: list[dict]) -> str:
 
 def main() -> None:
     if not OPENAI_API_KEY:
-        raise RuntimeError("Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key.")
+        raise RuntimeError(
+            "Missing OPENAI_API_KEY. Create .env.local from .env.example and set the key."
+        )
 
     (
         loaded_agent,

@@ -5,28 +5,28 @@
   "knowledge": [
     {
       "name": "@zack/support-response-handbook",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "memory": [
     {
       "name": "@zack/support-customer-state",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
-  "loop": "@zack/support-escalation-loop@0.1.0",
+  "loop": "@zack/support-escalation-loop@0.1.1",
   "name": "agent-app-support-assistant-workspace",
   "profiles": [
     {
       "name": "@zack/support-response-style",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "skills": [],
   "tools": [
     {
       "name": "@zack/summarize-text",
-      "version": "0.1.11"
+      "version": "0.1.12"
     }
   ],
   "version": "0.1.0",

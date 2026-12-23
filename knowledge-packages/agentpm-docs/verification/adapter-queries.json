@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Node SDK loadAgent: what definition and resolved references are returned?",
+    "adapter": "uv run python scripts/openai_embeddings.py adapter",
+    "target": "local candidate (not a published installation)",
+    "passed": true,
+    "hits": [
+      {
+        "source_id": "reference.sdk.node",
+        "score": 0.7169085396636041,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#loadedagent"
+      },
+      {
+        "source_id": "reference.sdk.node",
+        "score": 0.7105133118359681,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1"
+      },
+      {
+        "source_id": "reference.sdk.node",
+        "score": 0.709205043043077,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#example-1"
+      },
+      {
+        "source_id": "reference.sdk.node",
+        "score": 0.7069364319591217,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1"
+      },
+      {
+        "source_id": "reference.sdk.node",
+        "score": 0.7068624621835291,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/sdk/node#returns-1"
+      }
+    ]
+  },
+  {
+    "question": "How do I scaffold a project from a Template?",
+    "adapter": "uv run python scripts/openai_embeddings.py adapter",
+    "target": "local candidate (not a published installation)",
+    "passed": true,
+    "hits": [
+      {
+        "source_id": "templates.author",
+        "score": 0.6167072437168383,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/templates/author#3-declare-the-template"
+      },
+      {
+        "source_id": "start.from-a-template",
+        "score": 0.6103412337890908,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/start/from-a-template#next-steps"
+      },
+      {
+        "source_id": "templates.author",
+        "score": 0.609357261452342,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/templates/author#generation-variables"
+      },
+      {
+        "source_id": "reference.cli.new",
+        "score": 0.5993107260413789,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/reference/cli/new#agentpm-new"
+      },
+      {
+        "source_id": "templates.author",
+        "score": 0.5979414097307046,
+        "citation_uri": "https://agentpackagemanager.com/docs/v0.2/templates/author#1-scaffold-the-template-package"
+      }
+    ]
+  }
+]

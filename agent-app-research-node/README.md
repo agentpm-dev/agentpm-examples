@@ -65,7 +65,7 @@ cp .env.example .env.local
 Set:
 
 - `OPENAI_API_KEY`
-- optionally `OPENAI_MODEL` if you do not want the default `gpt-4o-mini`
+- optionally `OPENAI_MODEL` if you do not want the default `gpt-6-luna`
 
 ## Run in dev mode
 
@@ -99,14 +99,16 @@ pnpm start
 
 - This checked-in example was originally scaffolded with `agentpm new`.
 - `agentpm new` already installed the declared tool dependencies and wrote `agent.lock`.
-- The current local app manifest depends on `@zack/research-brief-playbook@0.1.1` plus a direct `@zack/translate-text` tool.
+- The current local app manifest depends on `@zack/research-brief-playbook@0.1.2` plus a direct `@zack/translate-text` tool.
 - If you later edit `agent.json`, rerun `agentpm install` to regenerate `agent.lock`.
 - This app keeps conversational history across prompts until you run `/reset`.
 
 ## Calling a managed Python Tool from Node
 
-Use Node SDK **0.1.17+** and AgentPM CLI **0.1.43+**. Every Tool call goes
-through `agentpm run --machine`; CLI install provisions Python dependencies.
+Use the latest compatible Node SDK and AgentPM CLI releases. This workspace's
+current lock contains APDS provenance fields and requires CLI **0.1.47+**; use
+Node SDK **0.1.17+**. Every Tool call goes through `agentpm run --machine`;
+CLI install provisions Python dependencies.
 The app's normal Node Tool calls use the same bridge.
 
 To verify this app’s installed research Skill and a Python Tool without a model
@@ -147,5 +149,5 @@ Tool runtime. Runtime caches and provider state stay out of source control.
 
 Authored package requests (the CLI-generated lock records the complete resolved graph):
 
-- `@zack/research-brief-playbook@0.1.1`
-- `@zack/translate-text@0.1.5`
+- `@zack/research-brief-playbook@0.1.2`
+- `@zack/translate-text@0.1.6`

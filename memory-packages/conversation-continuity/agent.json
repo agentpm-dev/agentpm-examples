@@ -1,5 +1,9 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
   "description": "Flagship multi-space Memory Blueprint for durable conversation continuity across recent interactions, summaries, and saved notes.",
   "kind": "memory",
   "memory": {
@@ -32,14 +36,9 @@
       "recent_interactions": {
         "description": "Short-term ordered interaction history for one active conversation.",
         "model": "sequence",
-        "record_types": [
-          "interaction"
-        ],
+        "record_types": ["interaction"],
         "retrieval": {
-          "modes": [
-            "chronological",
-            "semantic"
-          ]
+          "modes": ["chronological", "semantic"]
         },
         "retention": {
           "on_expire": "delete",
@@ -51,43 +50,27 @@
         "constraints": {
           "append_only": true
         },
-        "scope": [
-          "user",
-          "conversation"
-        ]
+        "scope": ["user", "conversation"]
       },
       "conversation_state": {
         "description": "The current durable continuity snapshot for one conversation.",
         "model": "document",
-        "record_types": [
-          "conversation_summary"
-        ],
+        "record_types": ["conversation_summary"],
         "retrieval": {
-          "modes": [
-            "key",
-            "semantic"
-          ]
+          "modes": ["key", "semantic"]
         },
         "retention": {
           "on_expire": "archive",
           "ttl": "P90D"
         },
-        "scope": [
-          "user",
-          "conversation"
-        ]
+        "scope": ["user", "conversation"]
       },
       "saved_notes": {
         "description": "Sharable notes and follow-up facts for a conversation.",
         "model": "collection",
-        "record_types": [
-          "saved_note"
-        ],
+        "record_types": ["saved_note"],
         "retrieval": {
-          "modes": [
-            "filter",
-            "semantic"
-          ]
+          "modes": ["filter", "semantic"]
         },
         "retention": {
           "on_expire": "archive",
@@ -96,10 +79,7 @@
         "constraints": {
           "append_only": true
         },
-        "scope": [
-          "user",
-          "conversation"
-        ]
+        "scope": ["user", "conversation"]
       }
     },
     "operations": {
@@ -171,5 +151,5 @@
   "license": {
     "spdx": "MIT"
   },
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

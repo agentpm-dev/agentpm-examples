@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-22",
+  "source": "owner report",
+  "statement": "Review is passed",
+  "scope": "Knowledge preparation and published clean-consumer verification",
+  "package": "@zack/agentpm-docs@0.1.2",
+  "artifact_sha256": "e905a4cfd369804b7a75d38b3fb3da875c077c070c85dafd37f7be768677feeb",
+  "edition_digest": "b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97e1585be3e",
+  "independent_review": "passed",
+  "hosted_ci": "pending",
+  "final_stage2_release_approval": false
+}

@@ -1,8 +1,12 @@
 {
-  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/heads/main/schemas/agentpm.manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/agentpm-dev/cli/refs/tags/apds-v1.0.0/standards/agentpm/1.0.0/manifest.schema.json",
+  "standard": {
+    "id": "agentpm",
+    "version": "1.0.0"
+  },
   "kind": "template",
   "name": "harness-embedding-provider",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "AgentPM Harness starter that hosts a local embedding provider for the published AgentPM docs Knowledge package.",
   "template": {
     "display_name": "Harness Embedding Provider",
@@ -33,7 +37,7 @@
         "name": "openai_model",
         "description": "Default OpenAI model identifier used by agentpm.harness.json. Set credentials at runtime, not as a template variable.",
         "required": true,
-        "default": "gpt-4o-mini"
+        "default": "gpt-6-luna"
       }
     ],
     "dependencies": {
@@ -45,7 +49,7 @@
         }
       ],
       "agents": [],
-      "loop": "@zack/react-loop@0.1.0"
+      "loop": "@zack/react-loop@0.1.1"
     },
     "entrypoints": [
       {

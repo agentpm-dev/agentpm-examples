@@ -1,18 +1,28 @@
 {
-  "generated": "2026-09-27T17:47:56.951388Z",
-  "lockfile_version": 3,
+  "generated": "2026-12-19T02:48:06.822045Z",
+  "lockfile_version": 4,
   "packages": {
-    "loop:@zack/react-loop@0.1.0": {
-      "integrity": "6f5b639b35a617c3a9cea3195da89c616df94766c897b28b1ecf62679b44d828",
+    "loop:@zack/react-loop@0.1.1": {
+      "integrity": "4ad7fa769f10495a52311abbaa80cdced0a4a18a962d0bf2824af0fd91964533",
       "kind": "loop",
       "name": "@zack/react-loop",
-      "version": "0.1.0"
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
+      "version": "0.1.1"
     }
   },
   "roots": {
     "local:agent": {
-      "loop": "loop:@zack/react-loop@0.1.0",
+      "loop": "loop:@zack/react-loop@0.1.1",
       "name": "app-harness-sdk-host-python",
+      "standard": {
+        "id": "agentpm",
+        "version": "1.0.0"
+      },
+      "standard_origin": "declared",
       "tools": [],
       "version": "0.1.0"
     }
