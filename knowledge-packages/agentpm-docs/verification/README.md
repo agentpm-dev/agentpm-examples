@@ -33,7 +33,7 @@ Current frozen edition: `b0992a2103aa0afb1071dc356aeef5120741bf6f69f129083550e97
 - Real CLI `knowledge build`, `lint`, `knowledge inspect`, source `publish --dry-run` and `package` pass. The real extracted archive also passes packaged-scope APDS lint and fresh-index inspection.
 - All bundled source hashes and original normative content hashes agree; actual source/archive query results are identical. Archive members contain no private environment/cache/operation files or actual local embedding credential.
 - Fifteen credential-free unit contracts pass. They cover source paths/drift, compiler heading completeness and code fences, original/normalized source completeness, actual citation targets, duplicate accessibility-copy removal, response row order/dimensions/finiteness, vector layout, hashes and normalization.
-- The new Examples Knowledge-contract workflow runs those tests without private repositories or credentials. Independent Knowledge review has passed (owner-reported); hosted CI for this new work remains pending. Prior all-passed CI predates it.
+- The new Examples Knowledge-contract workflow runs those tests without private repositories or credentials. Independent Knowledge review and all hosted CI for the current work have passed (owner-reported).
 
 Tested archive: `.verification/build/agentpm-docs-0.1.2.tar.gz`, **12,273,898 bytes**.
 
@@ -107,7 +107,7 @@ uv run python scripts/verify_published.py \
   --query-vectors .verification/queries-final
 ```
 
-The owner reports Knowledge-specific review passed; [review.json](review.json) binds that report to the verified release and edition. New hosted CI remains open. The v0.2
+The owner reports Knowledge-specific review passed; [review.json](review.json) binds that report to the verified release and edition. All hosted CI has subsequently passed (owner-reported). The v0.2
 citation destinations become public with the coordinated docs publication;
 staged/private API URLs are not published as citations. CLI/SDK distribution
 checks, actual status dates, explicit documentation deployment/promotion,
